@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Approver" label="Approver" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Leave_Management" custom="true">
+      <text><![CDATA[SELECT [LeaveID], 
+      IIF([Type] IN (1,3), [LeaveType], [WFHType]) Leave_WFH_Type,
+       [Reason], 
+       [EmpID], 
+       [EmployeeName], 
+       [ApproverID], 
+       [ApproverName], 
+       [FromDate], 
+       [ToDate], 
+       [Days], 
+       [Remarks], 
+       [LeaveStatus], 
+       [Type]
+FROM [dbo].[Leave_Management]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="LeaveID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Leave#" readOnly="true" />
+    <field name="Leave_WFH_Type" type="String" label="Leave/ WFH  Type" length="150" showInSummary="true" allowNulls="false" />
+    <field name="Reason" type="String" allowQBE="false" allowSorting="false" label="Reason" showInSummary="true" allowNulls="false" />
+    <field name="EmpID" type="Int32" label="Emp#" showInSummary="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" />
+    <field name="ApproverID" type="Int32" label="Approver#" showInSummary="true" />
+    <field name="ApproverName" type="String" label="Approver Name" length="150" contextFields="UserID != EmpID" allowNulls="false">
+      <items style="Lookup" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" copy="ApproverID=UserID" />
+    </field>
+    <field name="FromDate" type="DateTime" label="From Date" allowNulls="false" />
+    <field name="ToDate" type="DateTime" label="To Date" allowNulls="false" />
+    <field name="Remarks" type="String" allowQBE="false" allowSorting="false" label="Remarks" />
+    <field name="LeaveStatus" type="String" label="Leave Status" length="150" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Draft" text="Draft" />
+        <item value="Send For Approval" text="Send For Approval" />
+        <item value="Approved" text="Approved" />
+        <item value="Rejected" text="Rejected" />
+      </items>
+    </field>
+    <field name="Type" type="Int16" label="Type">
+      <items style="DropDownList">
+        <item value="1" text="Leave" />
+        <item value="2" text="WFH" />
+        <item value="3" text="Extra Leave" />
+        <item value="4" text="Extar WFH" />
+      </items>
+    </field>
+    <field name="Days" type="Int16" label="Days" causesCalculate="true" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Leave Management" filter="ApproverID = @BusinessRules_UserID AND  LeaveStatus= 'Send For Approval'">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Type" columns="15" />
+        <dataField fieldName="EmployeeName" columns="20" />
+        <dataField fieldName="FromDate" columns="20" />
+        <dataField fieldName="ToDate" columns="20" />
+        <dataField fieldName="Days" columns="15" />
+        <dataField fieldName="Leave_WFH_Type" columns="20" />
+        <dataField fieldName="Reason" columns="20" />
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="ApproverID" columns="15" hidden="true" />
+        <dataField fieldName="ApproverName" columns="20" />
+        <dataField fieldName="Remarks" columns="20" />
+        <dataField fieldName="LeaveStatus" columns="20" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="ExtraLeave" test="$row.Type == 3 || $row.Type == 4" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Leave Management" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Leave Management">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmployeeName" columns="20" textMode="Static" />
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+            <dataField fieldName="Leave_WFH_Type" />
+            <dataField fieldName="Reason" rows="5" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="ApproverID" columns="15" hidden="true" />
+            <dataField fieldName="ApproverName" columns="20" />
+            <dataField fieldName="Remarks" rows="5" hidden="true" />
+            <dataField fieldName="LeaveStatus" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="SQL" headerText="Approve" whenClientScript="[LeaveStatus] == 'Send For Approval'" id="a100">
+        <data><![CDATA[UPDATE Leave_Management
+  SET 
+      LeaveStatus = 'Approved',
+	  Remarks=IIF (Type=1,'Leave Approved BY','WFH Approved BY')+'  '+ApproverName
+WHERE LeaveID = @LeaveID]]></data>
+      </action>
+      <action commandName="SQL" headerText="Rejected" id="a101" whenClientScript="[LeaveStatus] == 'Send For Approval'">
+        <data><![CDATA[UPDATE Leave_Management
+  SET 
+      LeaveStatus = 'Rejected', 
+      Remarks = IIF(Type = 1, 'Leave Rejected BY', 'WFH Rejected BY') + '  ' + ApproverName
+WHERE LeaveID = @LeaveID;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[LeaveStatus]=='Draft'" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules />
+</dataController>

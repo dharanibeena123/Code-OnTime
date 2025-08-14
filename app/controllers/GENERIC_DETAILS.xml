@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="GENERIC_DETAILS" conflictDetection="overwriteChanges" label="GENERIC_DETAILS" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="GENERIC_DETAILS" custom="true">
+      <text><![CDATA[SELECT *
+FROM GENERIC_DETAILS]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="GenID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Gen#" readOnly="true" />
+    <field name="Generic_Code" type="String" label="Generic Code" length="50" showInSummary="true" allowNulls="false" />
+    <field name="Gerneric_Name" type="String" allowQBE="false" allowSorting="false" label="Gerneric Name" showInSummary="true" allowNulls="false" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" showInSummary="true" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" showInSummary="true" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Generic Details" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Generic_Code" columns="50" />
+        <dataField fieldName="Gerneric_Name" rows="5" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Generic Details" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Generic Details">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Generic Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Generic_Code" columns="50" />
+            <dataField fieldName="Gerneric_Name" rows="5" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionBar" headerText="Import" flat="false">
+      <action commandName="Import" commandArgument="createForm1" id="a100" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Insert" type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT *
+    FROM [dbo].[Generic_Details]
+    WHERE [Gerneric_Name] = @Gerneric_Name
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'Gerneric_Name,Alredy Exists This Service Code.';
+    END;]]></rule>
+    <rule id="r101" commandName="Update" type="Sql" phase="Before"><![CDATA[DECLARE @It NVARCHAR(50);
+SELECT @It = [Gerneric_Name]
+FROM [dbo].[Generic_Details]
+WHERE [Gerneric_Name] = @Gerneric_Name;
+IF(@It != @Gerneric_Name)
+    BEGIN
+        IF
+        (
+            SELECT COUNT([GenID])
+            FROM [dbo].[Generic_Details]
+            WHERE [GenID] = @GenID
+        ) > 0
+            BEGIN
+                SET @BusinessRules_PreventDefault = 1;
+                SET @Result_Focus = 'Gerneric_Name,This ItemCode already is assigned to another Item';
+            END;
+    END;]]></rule>
+  </businessRules>
+</dataController>

@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Attachments" conflictDetection="overwriteChanges" label="Attachments" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Attachments" custom="true">
+      <text><![CDATA[select * from dbo.Attachments]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="Dct_ID" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Dct#" readOnly="true" />
+    <field name="Description" type="String" label="Description" length="100" showInSummary="true" />
+    <field name="PhotoFileName" type="String" label="Photo File Name" length="1500" showInSummary="true" />
+    <field name="PhotoContentType" type="String" label="Photo Content Type" length="150" showInSummary="true" />
+    <field name="PhotoLength" type="Int32" label="Photo Length" showInSummary="true" />
+    <field name="Photo" type="Byte[]" allowQBE="false" allowSorting="false" label="Photo" showInSummary="true" sourceFields="Dct_ID" onDemand="true" onDemandHandler="AttachmentsPhoto" onDemandStyle="Thumbnail" />
+    <field name="EmpID" type="Int64" label="Emp#" />
+    <field name="Comments" type="String" label="Comments" length="2000" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="GoalId" type="Int64" label="Goal#" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Attachments" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Description" />
+        <dataField fieldName="PhotoFileName" hidden="true" />
+        <dataField fieldName="PhotoContentType" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="Photo" rows="5" />
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="Comments" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="GoalId" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Attachments">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Attachments" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Description" />
+            <dataField fieldName="PhotoFileName" textMode="Static" />
+            <dataField fieldName="PhotoContentType" textMode="Static" />
+            <dataField fieldName="PhotoLength" columns="15" textMode="Static" />
+            <dataField fieldName="Photo" rows="5" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="Comments" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="GoalId" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Attachments">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Attachments" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Description" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="Comments" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="GoalId" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <blobAdapterConfig>Field: Photo
+Storage-System: File 
+Path-Template: D:\DocsFileData\Photos\{PhotoFileName}
+File-Name-Field: PhotoFileName
+Content-Type-Field: PhotoContentType
+Length-Field: PhotoLength</blobAdapterConfig>
+</dataController>

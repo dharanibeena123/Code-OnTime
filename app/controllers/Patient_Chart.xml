@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Patient_Chart" conflictDetection="overwriteChanges" label="Patient_Chart" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Patient_Master]" custom="true">
+      <text><![CDATA[SELECT  * FROM [dbo].[Patient_Master]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="PatientID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Patient#" readOnly="true" />
+    <field name="Nationality" type="String" label="Nationality" length="50" showInSummary="true" />
+    <field name="Religion" type="String" label="Religion" length="50" showInSummary="true" />
+    <field name="Martial_Status" type="String" label="Martial Status" length="50" showInSummary="true" />
+    <field name="Occupations" type="String" label="Occupations" length="50" showInSummary="true" />
+    <field name="Doc_Type_ID" type="Int32" label="Doc Type#" showInSummary="true" />
+    <field name="IDYN" type="Int32" label="Idyn" />
+    <field name="ID_Types" type="String" label="ID Types" length="50" />
+    <field name="IDNo" type="String" label="ID No" length="20" />
+    <field name="ReasonForNoID" type="String" label="Reason For No#" length="50" />
+    <field name="MobNo" type="Decimal" label="Mob No" />
+    <field name="MrNum" type="Int64" label="Mr No" length="150" />
+    <field name="Registration_Date" type="DateTime" label="Registration Date" />
+    <field name="Prefix" type="String" label="Prefix" length="10" />
+    <field name="FirstName" type="String" allowNulls="false" label="First Name" length="100" />
+    <field name="MiddleName" type="String" label="Middle Name" length="50" />
+    <field name="LastName" type="String" label="Last Name" length="100" />
+    <field name="Gender" type="String" label="Gender" length="20" />
+    <field name="DOB" type="DateTime" label="Dob" />
+    <field name="HijriDOB" type="String" label="Hijri DOB" length="20" />
+    <field name="Age" type="Int64" label="Age" />
+    <field name="Email" type="String" label="Email" length="50" />
+    <field name="HospitalName" type="String" label="Hospital Name" length="150" />
+    <field name="HID" type="Int32" label="Hid" />
+    <field name="PatientAddress" type="String" label="Patient Address" length="1000" />
+    <field name="Howdidyouhearaboutus" type="String" label="Howdidyouhearaboutus" length="500" />
+    <field name="PaymentMode" type="String" label="Payment Mode" length="100" />
+    <field name="PatientName" type="String" label="Patient Name" length="1000" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Patient Master" tags="view-style-grid-disabled&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="FirstName" />
+        <dataField fieldName="Nationality" columns="50" tag="pivot5-row1-donut&#xD;&#xA;pivot5-title:&quot;Nationality wise Lab Patient Count&quot;" />
+        <dataField fieldName="PatientName" tag="pivot2-val1&#xD;&#xA;pivot3-val1&#xD;&#xA;pivot4-val1&#xD;&#xA;pivot5-val1&#xD;&#xA;pivot6-val1" />
+        <dataField fieldName="Religion" columns="50" />
+        <dataField fieldName="Martial_Status" columns="50" tag="pivot4-row1-pie3d&#xD;&#xA;pivot4-title:&quot;Marital wise Lab Patient Count&quot;" />
+        <dataField fieldName="Occupations" columns="50" />
+        <dataField fieldName="PatientAddress" />
+        <dataField fieldName="Doc_Type_ID" columns="15" />
+        <dataField fieldName="IDYN" columns="15" />
+        <dataField fieldName="ID_Types" columns="50" />
+        <dataField fieldName="IDNo" columns="20" />
+        <dataField fieldName="ReasonForNoID" columns="50" />
+        <dataField fieldName="MobNo" columns="15" />
+        <dataField fieldName="MrNum" />
+        <dataField fieldName="Registration_Date" columns="10" tag="pivot1-row1-date-line&#xD;&#xA;pivot1-title:&quot;Date wise Lab Patient Count&quot;" />
+        <dataField fieldName="Prefix" columns="10" />
+        <dataField fieldName="MiddleName" columns="50" />
+        <dataField fieldName="LastName" />
+        <dataField fieldName="Gender" columns="20" tag="pivot3-row1-column&#xD;&#xA;pivot3-title:&quot;Gender wise Lab Patient Count&quot;" />
+        <dataField fieldName="DOB" columns="10" />
+        <dataField fieldName="HijriDOB" columns="20" />
+        <dataField fieldName="Age" columns="15" tag="pivot6-row1-pie-sortascbyvalue&#xD;&#xA;pivot6-title:&quot;Age wise Lab Patient Count&quot;" />
+        <dataField fieldName="Email" columns="50" />
+        <dataField fieldName="HospitalName" tag="pivot2-row1-pie&#xD;&#xA;pivot2-title:&quot;Lab wise Resgistred Patient Count&quot;" />
+        <dataField fieldName="HID" columns="15" />
+        <dataField fieldName="Howdidyouhearaboutus" />
+        <dataField fieldName="PaymentMode" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="PatientID" columns="15" tag="pivot1-val1-count" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review dbo Patient Master">
+      <headerText>$DefaultEditViewDescription</headerText>
+      <categories>
+        <category id="c1" headerText="dbo Patient Master" flow="NewColumn">
+          <description><![CDATA[$DefaultEditDescription]]></description>
+          <dataFields>
+            <dataField fieldName="Nationality" columns="50" />
+            <dataField fieldName="Religion" columns="50" />
+            <dataField fieldName="Martial_Status" columns="50" />
+            <dataField fieldName="Occupations" columns="50" />
+            <dataField fieldName="Doc_Type_ID" columns="15" />
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50" />
+            <dataField fieldName="IDNo" columns="20" />
+            <dataField fieldName="ReasonForNoID" columns="50" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="MrNum" />
+            <dataField fieldName="Registration_Date" columns="10" />
+            <dataField fieldName="Prefix" columns="10" />
+            <dataField fieldName="FirstName" />
+            <dataField fieldName="MiddleName" columns="50" />
+            <dataField fieldName="LastName" />
+            <dataField fieldName="Gender" columns="20" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="HijriDOB" columns="20" />
+            <dataField fieldName="Age" columns="15" />
+            <dataField fieldName="Email" columns="50" />
+            <dataField fieldName="HospitalName" />
+            <dataField fieldName="HID" columns="15" />
+            <dataField fieldName="PatientAddress" />
+            <dataField fieldName="Howdidyouhearaboutus" />
+            <dataField fieldName="PaymentMode" />
+            <dataField fieldName="PatientName" />
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New dbo Patient Master">
+      <headerText>$DefaultCreateViewDescription</headerText>
+      <categories>
+        <category id="c1" headerText="New dbo Patient Master" flow="NewColumn">
+          <description><![CDATA[$DefaultNewDescription]]></description>
+          <dataFields>
+            <dataField fieldName="Nationality" columns="50" />
+            <dataField fieldName="Religion" columns="50" />
+            <dataField fieldName="Martial_Status" columns="50" />
+            <dataField fieldName="Occupations" columns="50" />
+            <dataField fieldName="Doc_Type_ID" columns="15" />
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50" />
+            <dataField fieldName="IDNo" columns="20" />
+            <dataField fieldName="ReasonForNoID" columns="50" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="MrNum" />
+            <dataField fieldName="Registration_Date" columns="10" />
+            <dataField fieldName="Prefix" columns="10" />
+            <dataField fieldName="FirstName" />
+            <dataField fieldName="MiddleName" columns="50" />
+            <dataField fieldName="LastName" />
+            <dataField fieldName="Gender" columns="20" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="HijriDOB" columns="20" />
+            <dataField fieldName="Age" columns="15" />
+            <dataField fieldName="Email" columns="50" />
+            <dataField fieldName="HospitalName" />
+            <dataField fieldName="HID" columns="15" />
+            <dataField fieldName="PatientAddress" />
+            <dataField fieldName="Howdidyouhearaboutus" />
+            <dataField fieldName="PaymentMode" />
+            <dataField fieldName="PatientName" />
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a2" commandName="Edit" />
+      <action id="a3" commandName="Delete" />
+      <action id="a6" />
+      <action id="a7" commandName="New" commandArgument="grid1" />
+      <action id="a8" commandName="Duplicate" commandArgument="createForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a2" commandName="Delete" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Delete" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+      <action id="a2" whenKeySelected="true" commandName="Delete" cssClass="DeleteIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="User_Log" conflictDetection="overwriteChanges" label="User_Log" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" custom="true">
+      <text><![CDATA[SELECT L.LogID, 
+       L.CreatedBy, 
+       L.CreatedDateTime, 
+       L.UpdatedBy, 
+       L.UpdatedDateTime, 
+       L.DocID, 
+(
+    SELECT top 1 DocDesc
+    FROM DocumaentsType
+    WHERE DocType = l.DocType
+) DocDesc, 
+       L.DocType, 
+       L.VendorID, 
+       L.VendorName, 
+       L.ItemCode, 
+       L.ItemName, 
+       L.ItemType, 
+       L.UOM, 
+       L.Qty, 
+       L.BaseCurr, 
+       L.ItemPrice, 
+       L.TxnPrice, 
+       L.TxnCurr, 
+       L.TotalPrice, 
+       L.VATAmt, 
+       L.VATPr, 
+       L.DiscountAmt, 
+       L.DiscountPr, 
+       L.LineNetAmt, 
+       L.RecQty, 
+       L.BalQty, 
+       L.TxnUOM, 
+       L.TxnQty, 
+       L.DeliveryDate, 
+       L.DeptName, 
+       L.Comments,
+	   L.TxnNo
+FROM Log_Lines L]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="LogID" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Log#" readOnly="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" showInSummary="true" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" showInSummary="true" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" showInSummary="true" />
+    <field name="DocID" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="DocDesc" type="String" label="Doc Desc" readOnly="true" length="100" />
+    <field name="DocType" type="Int32" label="Doc Type" />
+    <field name="VendorID" type="Int32" label="Vendor#" />
+    <field name="VendorName" type="String" label="Vendor Name" length="200" />
+    <field name="ItemCode" type="String" label="Item Code" length="150" />
+    <field name="ItemName" type="String" label="Item Name" length="150" />
+    <field name="ItemType" type="String" label="Item Type" length="50" />
+    <field name="UOM" type="String" label="Uom" length="50" />
+    <field name="Qty" type="Decimal" label="Qty" />
+    <field name="BaseCurr" type="String" label="Base Curr" length="50" />
+    <field name="ItemPrice" type="Decimal" label="Item Price" dataFormatString="N3" />
+    <field name="TxnPrice" type="Decimal" label="Txn Price" dataFormatString="N3" />
+    <field name="TxnCurr" type="String" label="Txn Curr" length="50" />
+    <field name="TotalPrice" type="Decimal" label="Total Price" dataFormatString="N3" />
+    <field name="VATAmt" type="Decimal" label="VAT Amt" />
+    <field name="VATPr" type="Decimal" label="VAT Pr" />
+    <field name="DiscountAmt" type="Decimal" label="Discount Amt" />
+    <field name="DiscountPr" type="Decimal" label="Discount Pr" />
+    <field name="LineNetAmt" type="Decimal" label="Net Amt" dataFormatString="N3" />
+    <field name="RecQty" type="Decimal" label="Rec Qty" />
+    <field name="BalQty" type="Decimal" label="Bal Qty" />
+    <field name="TxnUOM" type="String" label="Txn UOM" length="50" />
+    <field name="TxnQty" type="Decimal" label="Txn Qty" />
+    <field name="DeliveryDate" type="DateTime" label="Delivery Date" />
+    <field name="DeptName" type="String" label="Dept Name" length="50" />
+    <field name="Comments" type="String" label="Comments" length="500" />
+    <field name="TxnNo" type="String" label="Txn No" length="20" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="User Log">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="TxnNo" columns="15" />
+        <dataField fieldName="DocDesc" columns="20" />
+        <dataField fieldName="CreatedBy" columns="20" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="25" />
+        <dataField fieldName="UpdatedBy" columns="20" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="25" />
+        <dataField fieldName="VendorName" columns="20" />
+        <dataField fieldName="ItemCode" columns="15" />
+        <dataField fieldName="ItemName" columns="20" />
+        <dataField fieldName="TxnQty" columns="15" />
+        <dataField fieldName="ItemType" columns="50" hidden="true" />
+        <dataField fieldName="UOM" columns="50" hidden="true" />
+        <dataField fieldName="Qty" columns="15" hidden="true" />
+        <dataField fieldName="BaseCurr" columns="50" hidden="true" />
+        <dataField fieldName="ItemPrice" columns="15" hidden="true" />
+        <dataField fieldName="TxnPrice" columns="15" hidden="true" />
+        <dataField fieldName="TotalPrice" columns="15" />
+        <dataField fieldName="TxnCurr" columns="50" hidden="true" />
+        <dataField fieldName="VATAmt" columns="15" hidden="true" />
+        <dataField fieldName="VATPr" columns="15" hidden="true" />
+        <dataField fieldName="DiscountAmt" columns="15" hidden="true" />
+        <dataField fieldName="DiscountPr" columns="15" hidden="true" />
+        <dataField fieldName="LineNetAmt" columns="15" hidden="true" />
+        <dataField fieldName="RecQty" columns="15" hidden="true" />
+        <dataField fieldName="BalQty" columns="15" hidden="true" />
+        <dataField fieldName="TxnUOM" columns="50" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="VendorID" columns="15" hidden="true" />
+        <dataField fieldName="DeliveryDate" columns="10" hidden="true" />
+        <dataField fieldName="DeptName" columns="50" hidden="true" />
+        <dataField fieldName="Comments" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review User Log">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="User _Log" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="DocID" columns="15" />
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="DocDesc" />
+            <dataField fieldName="TxnNo" columns="20" />
+            <dataField fieldName="VendorName" />
+            <dataField fieldName="ItemCode" />
+            <dataField fieldName="ItemName" />
+            <dataField fieldName="TxnQty" columns="15" />
+            <dataField fieldName="ItemType" columns="50" hidden="true" />
+            <dataField fieldName="UOM" columns="50" hidden="true" />
+            <dataField fieldName="Qty" columns="15" hidden="true" />
+            <dataField fieldName="BaseCurr" columns="50" hidden="true" />
+            <dataField fieldName="ItemPrice" columns="15" hidden="true" />
+            <dataField fieldName="TxnPrice" columns="15" hidden="true" />
+            <dataField fieldName="TotalPrice" columns="15" />
+            <dataField fieldName="TxnCurr" columns="50" hidden="true" />
+            <dataField fieldName="VATAmt" columns="15" hidden="true" />
+            <dataField fieldName="VATPr" columns="15" hidden="true" />
+            <dataField fieldName="DiscountAmt" columns="15" hidden="true" />
+            <dataField fieldName="DiscountPr" columns="15" hidden="true" />
+            <dataField fieldName="LineNetAmt" columns="15" hidden="true" />
+            <dataField fieldName="RecQty" columns="15" hidden="true" />
+            <dataField fieldName="BalQty" columns="15" hidden="true" />
+            <dataField fieldName="TxnUOM" columns="50" hidden="true" />
+            <dataField fieldName="DocType" columns="15" hidden="true" />
+            <dataField fieldName="VendorID" columns="15" hidden="true" />
+            <dataField fieldName="DeliveryDate" columns="10" hidden="true" />
+            <dataField fieldName="DeptName" columns="50" hidden="true" />
+            <dataField fieldName="Comments" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New User Log">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="New User Log" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="DocID" columns="15" />
+            <dataField fieldName="DocType" columns="15" />
+            <dataField fieldName="VendorID" columns="15" />
+            <dataField fieldName="VendorName" />
+            <dataField fieldName="ItemCode" />
+            <dataField fieldName="ItemName" />
+            <dataField fieldName="ItemType" columns="50" />
+            <dataField fieldName="UOM" columns="50" />
+            <dataField fieldName="Qty" columns="15" />
+            <dataField fieldName="BaseCurr" columns="50" />
+            <dataField fieldName="ItemPrice" columns="15" />
+            <dataField fieldName="TxnPrice" columns="15" />
+            <dataField fieldName="TxnCurr" columns="50" />
+            <dataField fieldName="TotalPrice" columns="15" />
+            <dataField fieldName="VATAmt" columns="15" />
+            <dataField fieldName="VATPr" columns="15" />
+            <dataField fieldName="DiscountAmt" columns="15" />
+            <dataField fieldName="DiscountPr" columns="15" />
+            <dataField fieldName="LineNetAmt" columns="15" />
+            <dataField fieldName="RecQty" columns="15" />
+            <dataField fieldName="BalQty" columns="15" />
+            <dataField fieldName="TxnUOM" columns="50" />
+            <dataField fieldName="TxnQty" columns="15" />
+            <dataField fieldName="DeliveryDate" columns="10" />
+            <dataField fieldName="DeptName" columns="50" />
+            <dataField fieldName="Comments" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="UserLog" type="Grid" commandId="command1" label="User Log Todays" filter="CAST(CreatedDateTime AS DATE) = CAST(GETDATE() AS DATE)">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="TxnNo" columns="20" />
+        <dataField fieldName="DocDesc" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="VendorName" />
+        <dataField fieldName="ItemCode" />
+        <dataField fieldName="ItemName" />
+        <dataField fieldName="TxnQty" columns="15" />
+        <dataField fieldName="ItemType" columns="50" hidden="true" />
+        <dataField fieldName="UOM" columns="50" hidden="true" />
+        <dataField fieldName="Qty" columns="15" hidden="true" />
+        <dataField fieldName="BaseCurr" columns="50" hidden="true" />
+        <dataField fieldName="ItemPrice" columns="15" hidden="true" />
+        <dataField fieldName="TxnPrice" columns="15" hidden="true" />
+        <dataField fieldName="TotalPrice" columns="15" />
+        <dataField fieldName="TxnCurr" columns="50" hidden="true" />
+        <dataField fieldName="VATAmt" columns="15" hidden="true" />
+        <dataField fieldName="VATPr" columns="15" hidden="true" />
+        <dataField fieldName="DiscountAmt" columns="15" hidden="true" />
+        <dataField fieldName="DiscountPr" columns="15" hidden="true" />
+        <dataField fieldName="LineNetAmt" columns="15" hidden="true" />
+        <dataField fieldName="RecQty" columns="15" hidden="true" />
+        <dataField fieldName="BalQty" columns="15" hidden="true" />
+        <dataField fieldName="TxnUOM" columns="50" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="VendorID" columns="15" hidden="true" />
+        <dataField fieldName="DeliveryDate" columns="10" hidden="true" />
+        <dataField fieldName="DeptName" columns="50" hidden="true" />
+        <dataField fieldName="Comments" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Delete" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

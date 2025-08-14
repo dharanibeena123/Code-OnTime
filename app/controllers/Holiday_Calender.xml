@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Holiday_Calender" label="Holiday_Calender" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Holiday_Calendar" custom="true">
+      <text><![CDATA[select * from dbo.Holiday_Calendar]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="HolidayId" type="Int64" label="Holiday#" showInSummary="true" isPrimaryKey="true" />
+    <field name="HolidayName" type="String" label="Holiday Name" length="50" showInSummary="true" allowNulls="false" />
+    <field name="Date" type="DateTime" label="Date" showInSummary="true" allowNulls="false" />
+    <field name="Priority" type="String" label="Priority" length="50" showInSummary="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Mandatory" text="Mandatory" />
+        <item value="Optional" text="Optional" />
+      </items>
+    </field>
+    <field name="Action" type="String" label="Action" length="50" showInSummary="true" />
+    <field name="Comments" type="String" label="Day" length="150" allowNulls="false" />
+    <field name="NextH" type="Int16" label="Next H" computed="true" isVirtual="true">
+      <formula />
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Holiday Calendar" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="HolidayId" columns="15" hidden="true" />
+        <dataField fieldName="HolidayName" columns="50" />
+        <dataField fieldName="Date" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="Comments" columns="50" />
+        <dataField fieldName="Priority" columns="50" />
+        <dataField fieldName="Action" columns="50" hidden="true" />
+        <dataField fieldName="NextH" columns="15" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="NextH" test="$row.NextH &gt; 0" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Edit Holiday ">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Holiday _Calender" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="HolidayId" columns="15" hidden="true" />
+            <dataField fieldName="HolidayName" columns="50" />
+            <dataField fieldName="Date" columns="10" />
+            <dataField fieldName="Priority" columns="50" />
+            <dataField fieldName="Action" columns="50" hidden="true" />
+            <dataField fieldName="Comments" columns="50" />
+            <dataField fieldName="NextH" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Holiday Calendar">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Holiday Calendar" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="HolidayId" columns="15" hidden="true" />
+            <dataField fieldName="HolidayName" columns="50" />
+            <dataField fieldName="Date" columns="10" />
+            <dataField fieldName="Priority" columns="50" />
+            <dataField fieldName="Action" columns="50" hidden="true" />
+            <dataField fieldName="Comments" columns="50" />
+            <dataField fieldName="NextH" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="SQL" headerText="Update Priority" id="a100" confirmation="_controller=ParameterForm&#xD;&#xA;_commandArgument=Priority&#xD;&#xA;_title=Visit Creation&#xD;&#xA;_width=500" whenKeySelected="true" roles="Administration">
+        <data><![CDATA[UPDATE Holiday_Calendar
+SET Priority=@Parameters_Priority
+WHERE HolidayId=@HolidayId]]></data>
+      </action>
+      <action id="a3" commandName="Delete" roles="Administration" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" roles="Administration" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" roles="Administration" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules />
+</dataController>

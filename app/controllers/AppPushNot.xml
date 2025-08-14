@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="AppPushNot" conflictDetection="overwriteChanges" label="AppPushNot" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" custom="true">
+      <text><![CDATA[Select *,DocID DocID2
+ from AppPushNot WHERE PINAction = 0]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="PNID" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Pnid" readOnly="true" />
+    <field name="NotID" type="Decimal" allowNulls="false" label="Not#" showInSummary="true" />
+    <field name="DocID" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="DocNo" type="Int64" allowNulls="false" label="Doc No" showInSummary="true" />
+    <field name="OrgID" type="Int32" allowNulls="false" label="Org#" showInSummary="true" />
+    <field name="StoreID" type="Int32" allowNulls="false" label="Store#" showInSummary="true" />
+    <field name="UserId" type="Int32" label="User#" />
+    <field name="UserName" type="String" allowNulls="false" label="User Name" length="150" />
+    <field name="CreatedBy" type="String" label="Mail From" length="100" />
+    <field name="CreatedDateTime" type="DateTime" label="Requested Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="100" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="NoteDescription" type="String" allowNulls="false" label="Subject" length="500" />
+    <field name="DocType" type="Int64" label="Doc Type" />
+    <field name="PINAction" type="Int16" label="PINAction" />
+    <field name="TxnNo" type="String" label="TXN No" length="50">
+      <formula />
+    </field>
+    <field name="ProjectName" type="String" label="Project Name" length="150" />
+    <field name="IsAttachmentYN" type="Int16" label="Doc Attachment YN">
+      <items style="DropDownList">
+        <item value="1" text="Yes" />
+        <item value="0" text="No" />
+      </items>
+    </field>
+    <field name="AcknowledgeYN" type="Int16" label="Acknowledge YN" />
+    <field name="DocID2" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="ProjectCode" type="String" label="Project Code" length="50" showInSummary="true" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Notifications" sortExpression="PNID desc" filter="UserId=@BusinessRules_UserId" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="CreatedBy" columns="20" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="20" />
+        <dataField fieldName="NoteDescription" columns="50" />
+        <dataField fieldName="TxnNo" columns="25" />
+        <dataField fieldName="NotID" columns="15" hidden="true" />
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="ProjectCode" columns="50" />
+        <dataField fieldName="ProjectName" columns="30" />
+        <dataField fieldName="DocNo" columns="15" hidden="true" />
+        <dataField fieldName="OrgID" columns="15" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="UserId" columns="15" hidden="true" />
+        <dataField fieldName="UserName" hidden="true" columns="20" />
+        <dataField fieldName="UpdatedBy" columns="20" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="20" hidden="true" />
+        <dataField fieldName="PNID" columns="15" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="PINAction" columns="15" hidden="true" />
+        <dataField fieldName="IsAttachmentYN" columns="15" />
+        <dataField fieldName="AcknowledgeYN" columns="15" hidden="true" />
+        <dataField fieldName="DocID2" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="PINClass" test="[PINAction] == 0" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Notifications" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Notifications">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="NoteDescription" />
+            <dataField fieldName="TxnNo" columns="25" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="NotID" columns="15" hidden="true" />
+            <dataField fieldName="DocID" columns="15" />
+            <dataField fieldName="ProjectName" columns="30" hidden="true" />
+            <dataField fieldName="DocNo" columns="15" />
+            <dataField fieldName="OrgID" columns="15" hidden="true" />
+            <dataField fieldName="StoreID" columns="15" hidden="true" />
+            <dataField fieldName="UserId" columns="15" hidden="true" />
+            <dataField fieldName="UserName" hidden="true" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="PNID" columns="15" hidden="true" />
+            <dataField fieldName="DocType" columns="15" hidden="true" />
+            <dataField fieldName="PINAction" columns="15" hidden="true" />
+            <dataField fieldName="IsAttachmentYN" columns="15" />
+            <dataField fieldName="AcknowledgeYN" columns="15" hidden="true" />
+            <dataField fieldName="DocID2" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="SQL" id="a103" headerText="Approve" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully  Approved.." roles="Approve,Administrators" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=Comments&#xD;&#xA;_title=Enter Comments">
+        <data><![CDATA[EXEC [dbo].ApprovedDoc 
+     @NotID, 
+     @DocID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName;
+UPDATE AppPushNot
+  SET 
+      PINAction = 1
+WHERE PNID = @PNID;
+IF @Parameters_Comments IS NOT NULL
+    BEGIN
+        UPDATE [dbo].[AppNotUser]
+          SET 
+              Remarks = @Parameters_Comments
+        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+    END;
+    ELSE
+    BEGIN
+        UPDATE [dbo].[AppNotUser]
+          SET 
+              Remarks = 'Document has been Approved ' + CAST(GETDATE() AS NVARCHAR(500))
+        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+    END;]]></data>
+      </action>
+      <action commandName="SQL" id="a104" headerText="Acknowledge" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]==0" notify="Document Successfully  Approved.." roles="Approve,Administrators">
+        <data><![CDATA[UPDATE AppPushNot
+  SET 
+      PINAction = 1, 
+      UpdatedBy = @BusinessRules_UserName, 
+      UpdatedDateTime = GETDATE()
+WHERE PNID = @PNID;]]></data>
+      </action>
+      <action commandName="SQL" id="a105" headerText="Reject" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=Remarks&#xD;&#xA;_title=Enter Remarks" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully Rejected..">
+        <data><![CDATA[EXEC [dbo].[AppRejectDoc] 
+     @Parameters_Remarks, 
+     @NotID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName, 
+     @DocID, 
+     @PNID;]]></data>
+      </action>
+      <action commandName="SQL" id="a106" headerText="Forward" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=User&#xD;&#xA;_title=Select User" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully Forwarded..">
+        <data><![CDATA[DECLARE @ero INT= 0;
+IF
+(
+    SELECT TOP 1 CreatedBy
+    FROM [dbo].[AppNotUser]
+    WHERE [NotID] = @NotID
+          AND lavel = 1
+    ORDER BY CreatedDateTime ASC
+) =
+(
+    SELECT UserName
+    FROM Users
+    WHERE UserId = @Parameters_UserId
+)
+    BEGIN
+        SET @ero = 1;
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'The document could not forward to the request user';
+    END;
+IF EXISTS
+(
+    SELECT UserId
+    FROM [dbo].[AppNotUser]
+    WHERE [NotID] = @NotID
+          AND UserId = @Parameters_UserId
+)
+    BEGIN
+        SET @ero = 1;
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'The document could not forward to the exists user';
+    END;
+IF @ero = 0
+    BEGIN
+        EXEC dbo.[AppFrowardDoc] 
+             @NotID, 
+             @UserId, 
+             @BusinessRules_UserName, 
+             @Parameters_UserId,
+            @Parameters_Remarks;
+    END;]]></data>
+      </action>
+      <action commandName="SQL" id="a107" headerText="Final Approve" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully  Approved.." roles="Administrators,FinalApprove" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=Comments&#xD;&#xA;_title=Enter Comments">
+        <data><![CDATA[EXEC [dbo].ApproveFinal
+     @NotID, 
+     @DocID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName 
+
+UPDATE AppPushNot
+          SET 
+              PINAction = 1
+        WHERE PNID = @PNID;
+IF @Parameters_Comments IS NOT NULL
+    BEGIN
+        UPDATE [dbo].[AppNotUser]
+          SET 
+              Remarks = @Parameters_Comments
+        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+    END;
+    ELSE
+    BEGIN
+        UPDATE [dbo].[AppNotUser]
+          SET 
+              Remarks = 'Document has been Approved ' + CAST(GETDATE() AS NVARCHAR(500))
+        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+    END;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action commandName="SQL" id="a103" headerText="Approve" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully  Approved.." roles="Approve,Administrators" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=Comments&#xD;&#xA;_title=Enter Comments">
+        <data><![CDATA[EXEC [dbo].ApprovedDoc 
+     @NotID, 
+     @DocID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName;
+UPDATE AppPushNot
+  SET 
+      PINAction = 1
+WHERE PNID = @PNID;
+UPDATE [dbo].[AppNotUser]
+  SET 
+      Remarks = ISNULL(@Parameters_Comments, '') + ' ' + 'Document has been Approved ' + CAST(GETDATE() AS NVARCHAR(500))
+WHERE [NotID] = @NotID
+      AND [UserId] = @UserId;]]></data>
+      </action>
+      <action commandName="SQL" id="a104" headerText="Acknowledge" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]==0" notify="Document Successfully  Approved.." roles="Approve,Administrators">
+        <data><![CDATA[UPDATE AppPushNot
+  SET 
+      PINAction = 1, 
+      UpdatedBy = @BusinessRules_UserName, 
+      UpdatedDateTime = GETDATE()
+WHERE PNID = @PNID;]]></data>
+      </action>
+      <action commandName="SQL" id="a105" headerText="Reject" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=Remarks&#xD;&#xA;_title=Enter Remarks" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully Rejected..">
+        <data><![CDATA[EXEC [dbo].[AppRejectDoc] 
+     @Parameters_Remarks, 
+     @NotID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName, 
+     @DocID, 
+     @PNID;]]></data>
+      </action>
+      <action commandName="SQL" id="a106" headerText="Forward" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=User&#xD;&#xA;_title=Select User" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully Forwarded..">
+        <data><![CDATA[DECLARE @ero INT= 0;
+IF
+(
+    SELECT TOP 1 CreatedBy
+    FROM [dbo].[AppNotUser]
+    WHERE [NotID] = @NotID
+          AND lavel = 1
+    ORDER BY CreatedDateTime ASC
+) =
+(
+    SELECT UserName
+    FROM Users
+    WHERE UserId = @Parameters_UserId
+)
+    BEGIN
+        SET @ero = 1;
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'The document could not forward to the request user';
+    END;
+IF EXISTS
+(
+    SELECT UserId
+    FROM [dbo].[AppNotUser]
+    WHERE [NotID] = @NotID
+          AND UserId = @Parameters_UserId
+)
+    BEGIN
+        SET @ero = 1;
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'The document could not forward to the exists user';
+    END;
+IF @ero = 0
+    BEGIN
+        EXEC dbo.[AppFrowardDoc] 
+             @NotID, 
+             @UserId, 
+             @BusinessRules_UserName, 
+             @Parameters_UserId,
+             @Parameters_Remarks;
+    END;]]></data>
+      </action>
+      <action commandName="SQL" id="a107" headerText="Final Approve" whenClientScript="[PINAction]==0&amp;&amp;[AcknowledgeYN]!=0" notify="Document Successfully  Approved.." roles="Administrators,FinalApprove" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=Comments&#xD;&#xA;_title=Enter Comments">
+        <data><![CDATA[EXEC [dbo].ApproveFinal
+     @NotID, 
+     @DocID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName 
+
+UPDATE AppPushNot
+          SET 
+              PINAction = 1
+        WHERE PNID = @PNID;
+ 
+        UPDATE [dbo].[AppNotUser]
+          SET 
+                Remarks = ISNULL(@Parameters_Comments, '') + ' ' + 'Document has been Approved ' + CAST(GETDATE() AS NVARCHAR(500))        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+   ]]></data>
+      </action>
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag103" scope="ActionBar" flat="true">
+      <action commandName="SQL" headerText="Refresh" id="a100">
+        <data><![CDATA[SET @Result_Refresh = 1
+]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag104" scope="ActionBar" headerText="Final Approve" flat="true" />
+  </actions>
+</dataController>

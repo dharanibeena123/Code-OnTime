@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="CustomerDetails" conflictDetection="overwriteChanges" label="CustomerDetails" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Customer_Details" custom="true">
+      <text><![CDATA[SELECT *
+FROM Customer_Details]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="CUSTID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Custid" readOnly="true" />
+    <field name="Customer_Name" type="String" label="Customer Name" length="150" showInSummary="true" />
+    <field name="Personal_Name" type="String" label="Personal Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="Company_URL" type="String" label="Company URL" length="150" showInSummary="true" />
+    <field name="GST_NO" type="String" label="Gst No" length="150" showInSummary="true" />
+    <field name="Phone_No" type="Decimal" label="Phone No" showInSummary="true" />
+    <field name="Email" type="String" label="Email" length="50" allowNulls="false" />
+    <field name="ProjID" type="Int32" label="Project" allowNulls="false">
+      <items style="Lookup" dataController="Project_Management" dataView="grid1" dataTextField="ProjID" dataValueField="ProjID" copy="Project_Name=Project_Name" />
+    </field>
+    <field name="Project_Name" type="String" label="Project Name" length="150" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Customer Details">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Customer_Name" />
+        <dataField fieldName="Personal_Name" />
+        <dataField fieldName="Company_URL" />
+        <dataField fieldName="GST_NO" />
+        <dataField fieldName="Phone_No" columns="15" />
+        <dataField fieldName="Email" columns="50" />
+        <dataField fieldName="ProjID" columns="15" />
+        <dataField fieldName="Project_Name" columns="20" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Customer Details" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Customer Details">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Customer_Name" />
+            <dataField fieldName="Personal_Name" />
+            <dataField fieldName="Company_URL" />
+            <dataField fieldName="GST_NO" />
+            <dataField fieldName="Phone_No" columns="15" />
+            <dataField fieldName="Email" columns="50" />
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="Project_Name" columns="50" textMode="Static" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+      <action id="a2" whenKeySelected="true" commandName="Delete" cssClass="DeleteIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" type="Sql" commandName="Insert" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT 1
+    FROM Customer_Details
+    WHERE ProjID = @ProjID
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+
+        /* set the focus on the field and display an error */
+
+        SET @Result_ShowAlert = 'Project Alredy Exists to Another Customer.';
+    END;]]></rule>
+  </businessRules>
+</dataController>

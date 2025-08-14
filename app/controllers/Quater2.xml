@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Quater2" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="Leaves" type="Int32" label="Leaves" />
+    <field name="WFH" type="Int16" label="WFH" />
+  </fields>
+</dataController>

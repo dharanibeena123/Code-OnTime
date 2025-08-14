@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="ParameterForm" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="NewPassword" type="String" label="New Password" length="50" allowNulls="false" />
+    <field name="FromDate" type="DateTime" allowNulls="false" label="From Date" />
+    <field name="ToDate" type="DateTime" label="To Date" allowNulls="false" />
+    <field name="EMPID" type="Int64" label="EMPID" allowNulls="false" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" allowNulls="false">
+      <items style="Lookup" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" copy="EMPID=UserID" />
+    </field>
+    <field name="Priority" type="String" label="Priority" length="50" showInSummary="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Mandatory" text="Mandatory" />
+        <item value="Optional" text="Optional" />
+      </items>
+    </field>
+    <field name="To_Do_Hours" type="Int32" label="To DO Hours" causesCalculate="true" />
+    <field name="CurrentPassword" type="String" label="Current Password" length="50" allowNulls="false" />
+    <field name="EffortHours" type="Int16" label="Effort Hours" causesCalculate="true" />
+    <field name="TaskID" type="Int16" label="Task ID" />
+    <field name="Hourly_Rating" type="Int64" allowNulls="false" label="Hourly Rating" length="50" />
+    <field name="Other_Expences" type="Int16" allowNulls="false" label="Other Expences" />
+    <field name="ExtendFrom" type="DateTime" label="Extend From" allowNulls="false" />
+    <field name="ExtendTo" type="DateTime" label="Extend To" allowNulls="false" />
+    <field name="ReasonforExtend" type="String" label="Extend Reason" length="500" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="Change_Password" type="Form" label="Change Password">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="CurrentPassword" columns="50" />
+            <dataField fieldName="NewPassword" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Run" type="Form" label="Run">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="EmployeeName" rows="5" />
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Priority" type="Form" label="Update Priority">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Priority" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="EffortHours" type="Form" label="Upate  EffortHours">
+      <categories>
+        <category id="c1" headerText="Parameter Form" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="To_Do_Hours" columns="15" textMode="Static" />
+            <dataField fieldName="EffortHours" columns="15" />
+            <dataField fieldName="TaskID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="HourlyRating" type="Form" label="Hourly Rating">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Hourly_Rating" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="OtherExpences" type="Form" label="Other Expences">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Other_Expences" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Extend_Date" type="Form" label="Extend Date">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="ExtendFrom" columns="10" />
+            <dataField fieldName="ExtendTo" columns="10" />
+            <dataField fieldName="ReasonforExtend" rows="5" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules>
+    <rule id="r100" type="Sql" commandName="Insert|Update" phase="Before" name="CurrentPassword_Validator" view="Change_Password"><![CDATA[IF @CurrentPassword !=
+(
+    SELECT DecPass
+    FROM Users
+    WHERE UserID = @UserID
+)
+    BEGIN
+
+        /* prevent the default action processing */
+
+        SET @BusinessRules_PreventDefault = 1;
+
+        /* set the focus on the field and display an error */
+
+        SET @Result_Focus = 'CurrentPassword,Password In-Correct.';
+    END;
+    ELSE
+    BEGIN
+        IF @NewPassword IS NOT NULL
+            BEGIN
+                DECLARE @PASS NVARCHAR(100);
+                UPDATE Users
+                  SET 
+                      Password = 'COgUvhVLhhpzb5guSkDi7TeGrnU='
+					  DecPass = @NewPassword
+                WHERE UserID = @UserID;
+               
+            END;
+    END;]]></rule>
+    <rule id="r101" commandName="New" type="Sql" phase="Execute" view="EffortHours"><![CDATA[SELECT @To_Do_Hours=To_Do_Hours,
+@TaskID=TaskID
+FROM Task_Details
+WHERE TaskID=@Context_TaskID]]></rule>
+    <rule id="r102" commandName="Calculate" type="Sql" phase="Execute" view="EffortHours"><![CDATA[	 IF @EffortHours > 0
+	 BEGIN
+SET @To_Do_Hours=@To_Do_Hours-@EffortHours
+END]]></rule>
+  </businessRules>
+</dataController>

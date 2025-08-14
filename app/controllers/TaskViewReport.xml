@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="TaskViewReport" conflictDetection="overwriteChanges" label="TaskViewReport" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[TaskViewReport]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [dbo].[TaskViewReport]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="RepID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Rep#" readOnly="true" />
+    <field name="ProjID" type="Int32" label="Proj#" showInSummary="true" />
+    <field name="Project_Name" type="String" label="Project Name" length="150" showInSummary="true" />
+    <field name="TaskID" type="Int64" label="Task#" showInSummary="true" />
+    <field name="SubTaskName" type="String" label="Task Name" length="150" showInSummary="true" />
+    <field name="Comments" type="String" label="Comments" length="150" showInSummary="true" />
+    <field name="Status" type="String" label="Status" length="50" />
+    <field name="AssigneId" type="Int32" label="Assigne#" />
+    <field name="StartDate" type="DateTime" label="Start Date" />
+    <field name="ToDate" type="DateTime" label="To Date" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="View Report" groupExpression="Project_Name" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none&#xD;&#xA;view-style-calendar-disabled">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+        <dataField fieldName="Project_Name" />
+        <dataField fieldName="TaskID" columns="15" hidden="true" />
+        <dataField fieldName="SubTaskName" />
+        <dataField fieldName="Comments" />
+        <dataField fieldName="Status" columns="50" />
+        <dataField fieldName="AssigneId" columns="15" hidden="true" />
+        <dataField fieldName="StartDate" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="ToDate" columns="10" hidden="true" tag="calendar-disabled" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="View Report">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="View Report" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="Project_Name" />
+            <dataField fieldName="TaskID" columns="15" />
+            <dataField fieldName="SubTaskName" />
+            <dataField fieldName="Comments" />
+            <dataField fieldName="Status" columns="50" />
+            <dataField fieldName="AssigneId" columns="15" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionBar" flat="true">
+      <action commandName="SQL" headerText="Run Report" id="a100" confirmation="_controller=ParameterForm&#xD;&#xA;_commandArgument=Run&#xD;&#xA;_title=Run&#xD;&#xA;_width=500">
+        <data><![CDATA[EXEC dbo.Show_Employee 
+     @Parameters_EMPID, 
+     @Parameters_FromDate, 
+     @Parameters_ToDate 
+
+SET @Result_ExecuteOnClient = 'location.reload(true)';]]></data>
+      </action>
+    </actionGroup>
+  </actions>
+</dataController>

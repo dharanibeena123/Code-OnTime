@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="AssignUsers_Approval" conflictDetection="overwriteChanges" label="AssignUsers_Approval" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="AppAssingnUser" custom="true">
+      <text><![CDATA[Select * from AppAssingnUser]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="AppID" type="Int32" allowNulls="false" label="App#" showInSummary="true" isPrimaryKey="true">
+      <items style="Lookup" dataController="AppDocHeader" dataView="grid1" dataTextField="AppName" dataValueField="AppID" copy="AppName=AppName&#xD;&#xA;DocType=DocType&#xD;&#xA;DocName=DocName" />
+    </field>
+    <field name="AppName" type="String" allowNulls="false" label="App Name" length="150" showInSummary="true" />
+    <field name="DocType" type="Int32" allowNulls="false" label="Doc Type" showInSummary="true" />
+    <field name="DocName" type="String" allowNulls="false" label="Doc Name" length="150" showInSummary="true" />
+    <field name="UserId" type="Int32" allowNulls="false" label="User#" showInSummary="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Approval Assigning">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="AppID" columns="15" />
+        <dataField fieldName="AppName" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="DocName" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UserId" columns="15" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Approval" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Approval">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Approval Information" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="AppID" columns="15" />
+            <dataField fieldName="AppName" textMode="Static" />
+            <dataField fieldName="DocType" columns="15" hidden="true" />
+            <dataField fieldName="DocName" textMode="Static" />
+            <dataField fieldName="UserId" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="Log Information" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Insert|Update|Delete" type="Sql" phase="Before" name="Roles"><![CDATA[IF EXISTS
+(
+    SELECT 1
+    FROM UserRoles
+    WHERE UserID = @BusinessRules_UserId
+          AND RoleName IN('Administrators', 'Administration')
+    AND FullAccessYN= 0
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Dear '+@BusinessRules_UserName + ' you dont have the privilege to create or edit the document';
+    END;]]></rule>
+    <rule id="r101" commandName="Insert" type="Sql" phase="Before"><![CDATA[IF exists(select 1 from AppAssingnUser where DocType = @DocType and UserID=@UserID and AppId=@AppID)
+begin
+SET @BusinessRules_PreventDefault = 1;
+ SET @Result_ShowAlert = 'Approval Hierarchy for '+@DocName + ' is already assigned to this user' 
+end]]></rule>
+  </businessRules>
+</dataController>

@@ -1,0 +1,516 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Lab_Service_Master" conflictDetection="overwriteChanges" label="Lab_Service_Master" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Product_Master" custom="true">
+      <text><![CDATA[SELECT * 
+FROM dbo.Product_Master
+WHERE DividType=3]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ProdID" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Prod#" readOnly="true" />
+    <field name="ProdCode" type="String" label="Service Code" length="150" showInSummary="true" allowNulls="false" />
+    <field name="ProdName" type="String" label="Service Name" length="500" showInSummary="true" allowNulls="false" />
+    <field name="ProdCategory" type="String" label="Service Category" length="150" showInSummary="true">
+      <items style="DropDownList">
+        <item value="Single Service" text="Single Service" />
+        <item value="Profile" text="Profile" />
+      </items>
+    </field>
+    <field name="SubCategory" type="String" label="Sub Category" length="150" showInSummary="true" />
+    <field name="MainCategory" type="String" label="Main Category" length="150" showInSummary="true" />
+    <field name="UOM" type="String" label="Uom" length="20" />
+    <field name="ProdType" type="String" label="Prod Type" length="50" />
+    <field name="Unite_Price" type="Decimal" label="Unite Price" />
+    <field name="Generic_Name" type="String" label="Generic Name" length="50" />
+    <field name="GenType" type="Int32" label="Gen Type" />
+    <field name="PackeageYN" type="Int32" label="Packeage YN" />
+    <field name="DividType" type="Int32" allowNulls="false" label="Divid Type" />
+    <field name="ApplicableVisitType" type="String" label="Applicable Visit Type" length="50" contextFields="LookUpTypeID=13" allowNulls="false">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="ApplicableGender" type="String" label="Applicable Gender" length="50" contextFields="LookUpTypeID=6" allowNulls="false">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="StNum" type="Decimal" label="St Num" />
+    <field name="Individually_OrderableYN" type="Int32" label="Individually Orderable YN" />
+    <field name="Auto_ProcessableYN" type="Int32" label="Auto Processable YN" />
+    <field name="Is_Tooth_No_MandatoryYN" type="Int32" label="Is Tooth No Mandatory YN" />
+    <field name="Is_Authorization_RequiredYN" type="Int32" label="Is Authorization Required YN" />
+    <field name="SchedulableYN" type="Int32" label="Schedulable YN" />
+    <field name="ProdGroup" type="String" label="Prod Group" length="150" />
+    <field name="CPTCode" type="String" label="CPT Code" length="50" />
+    <field name="CPTDescription" type="String" label="CPT Description" length="150" />
+    <field name="AssignedHospital" type="String" label="Assigned Hospital" length="150" />
+    <field name="Department" type="String" label="Department" length="150" />
+    <field name="ProdServType" type="String" label="Prod Serv Type" length="50" />
+    <field name="ActiveYN" type="Int32" label="Active YN" />
+    <field name="IsApprovedYN" type="Int32" label="Is Approved YN" />
+    <field name="ApprovedStatus" type="Int32" label="Approved Status">
+      <items style="RadioButtonList">
+        <item value="1" text="Approved" />
+        <item value="0" text="Draft" />
+      </items>
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="Re_OrderDuration" type="Int32" label="Re Order Duration" />
+    <field name="Est_Duration" type="Int32" label="Est Duration" />
+    <field name="Minemonics" type="String" label="Minemonics" length="50" />
+    <field name="Service_Abbreviation" type="String" label="Service Abbreviation" length="50" />
+    <field name="MinTimeforbilling" type="DateTime" label="Min Timeforbilling" />
+    <field name="MaxtimeforHourbilling" type="DateTime" label="Maxtimefor Hourbilling" />
+    <field name="GroupName" type="String" label="Group Name" length="50" allowNulls="false">
+      <items style="Lookup" dataController="CatTree" dataView="grid1" dataTextField="Category" dataValueField="Category" copy="MainCategory=Main_Category&#xD;&#xA;SubCategory=Sub_Category" />
+    </field>
+    <field name="BillingGroup" type="String" label="Billing Group" length="50" allowNulls="false">
+      <items style="Lookup" dataController="Departments" dataView="grid1" dataTextField="Dep_Name" dataValueField="Dep_Name" />
+    </field>
+    <field name="Attributes" type="String" label="Attributes" length="50" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="Schedulable" text="Schedulable" />
+        <item value="Individually Orderable" text="Individually Orderable" />
+        <item value="Auto Processable" text="Auto Processable" />
+        <item value="Is Restricted" text="Is Restricted" />
+        <item value="Is External Service" text="Is External Service" />
+        <item value="Is Percentage tariff" text="Is Percentage tariff" />
+      </items>
+    </field>
+    <field name="Nphies_Desc" type="String" label="Nphies Desc" length="150" />
+    <field name="NphiesServType" type="String" label="Nphies Serv Type" length="50" />
+    <field name="Nphies_Code" type="String" label="Nphies Code" length="50" />
+    <field name="Service_Type" type="String" label="Service Type" length="20" contextFields="LookUpTypeId=14" allowNulls="false">
+      <items style="Lookup" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="LAB_Location_Specific_Details" type="DataView" label="LABLocation Specific Details">
+      <dataView controller="LAB_Location_Specific_Details" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="NameSpace_Mapping" type="DataView" label="Name Space Mapping">
+      <dataView controller="NameSpace_Mapping" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="HospitalTariff" type="DataView" label="Hospital Tariff">
+      <dataView controller="HospitalTariff" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Lab_Specific_Details" type="DataView" label="Lab Specific Details">
+      <dataView controller="Lab_Specific_Details" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="TariffCategory" type="DataView" label="Tariff Category">
+      <dataView controller="TariffCategory" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Specimen_Details" type="DataView" label="Specimen Details">
+      <dataView controller="Specimen_Details" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Lab_Parameters" type="DataView" label="Lab Parameters">
+      <dataView controller="Lab_Parameters" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="ResultType" type="String" label="Result Type" computed="true" isVirtual="true" length="150">
+      <formula />
+    </field>
+    <field name="Lab_Results" type="DataView" label="Lab Results">
+      <dataView controller="Lab_Results" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Reference_Range_Remarks" type="DataView" label="Reference Range Remarks">
+      <dataView controller="Reference_Range_Remarks" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Delta_Check" type="DataView" label="Delta Check">
+      <dataView controller="Delta_Check" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Turnaround_Time" type="DataView" label="Turnaround Time">
+      <dataView controller="Turnaround_Time" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Alphanumeric_Results" type="DataView" label="Alphanumeric Results">
+      <dataView controller="Alphanumeric_Results" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Form_Results" type="DataView" label="Form Results">
+      <dataView controller="Form_Results" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Report_Form" type="DataView" label="Report Form">
+      <dataView controller="Report_Form" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Consumable_Service_Map" type="DataView" label="Consumable Service Map">
+      <dataView controller="Consumable_Service_Map" view="grid1" filterFields="ProdID" />
+    </field>
+    <field name="Associated_Service" type="DataView" label="Associated Service">
+      <dataView controller="Associated_Service" view="grid1" filterFields="ProdID" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Lab Service Master" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DividType" columns="15" hidden="true" />
+        <dataField fieldName="ProdCode" />
+        <dataField fieldName="ProdName" />
+        <dataField fieldName="ProdCategory" hidden="true" />
+        <dataField fieldName="SubCategory" hidden="true" />
+        <dataField fieldName="MainCategory" hidden="true" />
+        <dataField fieldName="UOM" columns="20" hidden="true" />
+        <dataField fieldName="ProdType" columns="50" hidden="true" />
+        <dataField fieldName="Unite_Price" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+        <dataField fieldName="GenType" columns="15" hidden="true" />
+        <dataField fieldName="PackeageYN" columns="15" hidden="true" />
+        <dataField fieldName="ApplicableVisitType" columns="50" hidden="true" />
+        <dataField fieldName="ApplicableGender" columns="50" hidden="true" />
+        <dataField fieldName="StNum" columns="15" hidden="true" />
+        <dataField fieldName="Individually_OrderableYN" columns="15" hidden="true" />
+        <dataField fieldName="Auto_ProcessableYN" columns="15" hidden="true" />
+        <dataField fieldName="Is_Tooth_No_MandatoryYN" columns="15" hidden="true" />
+        <dataField fieldName="Is_Authorization_RequiredYN" columns="15" hidden="true" />
+        <dataField fieldName="SchedulableYN" columns="15" hidden="true" />
+        <dataField fieldName="ProdGroup" hidden="true" />
+        <dataField fieldName="CPTCode" columns="50" hidden="true" />
+        <dataField fieldName="CPTDescription" hidden="true" />
+        <dataField fieldName="AssignedHospital" hidden="true" />
+        <dataField fieldName="Department" hidden="true" />
+        <dataField fieldName="ProdServType" columns="50" hidden="true" />
+        <dataField fieldName="ActiveYN" columns="15" hidden="true" />
+        <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+        <dataField fieldName="ApprovedStatus" columns="15" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Re_OrderDuration" columns="15" hidden="true" />
+        <dataField fieldName="Est_Duration" columns="15" hidden="true" />
+        <dataField fieldName="Minemonics" columns="50" hidden="true" />
+        <dataField fieldName="Service_Abbreviation" columns="50" hidden="true" />
+        <dataField fieldName="MinTimeforbilling" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="MaxtimeforHourbilling" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="GroupName" columns="50" hidden="true" />
+        <dataField fieldName="BillingGroup" columns="50" hidden="true" />
+        <dataField fieldName="Attributes" columns="50" hidden="true" />
+        <dataField fieldName="Nphies_Desc" hidden="true" />
+        <dataField fieldName="NphiesServType" columns="50" hidden="true" />
+        <dataField fieldName="Nphies_Code" columns="50" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Approveds" test="$row.ApprovedStatus==1" />
+        <expression type="ClientScript" result="Draft" test="$row.ApprovedStatus==0" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Service Master" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Service Master">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Service Details" floating="true" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="ProdCode" />
+            <dataField fieldName="ProdName" />
+            <dataField fieldName="ProdCategory" tag="lookup-details-hidden" />
+            <dataField fieldName="SubCategory" hidden="true" />
+            <dataField fieldName="MainCategory" hidden="true" />
+            <dataField fieldName="UOM" columns="20" hidden="true" />
+            <dataField fieldName="ProdType" columns="50" hidden="true" />
+            <dataField fieldName="Unite_Price" dataFormatString="c" columns="15" hidden="true" />
+            <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+            <dataField fieldName="GenType" columns="15" hidden="true" />
+            <dataField fieldName="PackeageYN" columns="15" hidden="true" />
+            <dataField fieldName="DividType" columns="15" hidden="true" />
+            <dataField fieldName="StNum" columns="15" hidden="true" />
+            <dataField fieldName="Individually_OrderableYN" columns="15" hidden="true" />
+            <dataField fieldName="Auto_ProcessableYN" columns="15" hidden="true" />
+            <dataField fieldName="Is_Tooth_No_MandatoryYN" columns="15" hidden="true" />
+            <dataField fieldName="Is_Authorization_RequiredYN" columns="15" hidden="true" />
+            <dataField fieldName="SchedulableYN" columns="15" hidden="true" />
+            <dataField fieldName="ProdGroup" hidden="true" />
+            <dataField fieldName="CPTCode" columns="50" hidden="true" />
+            <dataField fieldName="CPTDescription" hidden="true" />
+            <dataField fieldName="AssignedHospital" hidden="true" />
+            <dataField fieldName="Department" hidden="true" />
+            <dataField fieldName="ProdServType" columns="50" hidden="true" />
+            <dataField fieldName="Est_Duration" columns="15" hidden="true" />
+            <dataField fieldName="Nphies_Desc" hidden="true" />
+            <dataField fieldName="NphiesServType" columns="50" hidden="true" />
+            <dataField fieldName="Nphies_Code" columns="50" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c2" wrap="true" floating="true">
+          <dataFields>
+            <dataField fieldName="ApplicableVisitType" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Re_OrderDuration" columns="15" />
+            <dataField fieldName="ApplicableGender" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Service_Type" columns="20" tag="lookup-details-hidden" />
+            <dataField fieldName="Minemonics" columns="50" />
+            <dataField fieldName="Service_Abbreviation" columns="50" />
+            <dataField fieldName="MinTimeforbilling" dataFormatString="t" columns="10" />
+            <dataField fieldName="MaxtimeforHourbilling" dataFormatString="t" columns="10" />
+            <dataField fieldName="GroupName" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="BillingGroup" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+            <dataField fieldName="ApprovedStatus" columns="15" hidden="true" tag="lookup-details-hidden" />
+            <dataField fieldName="ActiveYN" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c3" wrap="true">
+          <dataFields>
+            <dataField fieldName="Attributes" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c4">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="editForm2" type="Form" commandId="command1" label="Review Service Master">
+      <headerText />
+      <categories>
+        <category wizard="Service Specific" id="c1" headerText="Location Specific" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="LAB_Location_Specific_Details" columns="15" />
+            <dataField fieldName="ResultType" rows="5" hidden="true" />
+            <dataField fieldName="ProdCategory" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="NameSpace Mapping" id="c2" wizard="Service Specific">
+          <dataFields>
+            <dataField fieldName="NameSpace_Mapping" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Mandatory Information" id="c3" wizard="Service Specific" />
+        <category headerText="Hospital Tariff" id="c4" wizard="Service Specific">
+          <dataFields>
+            <dataField fieldName="HospitalTariff" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Tariff Category" id="c5" wizard="Service Specific">
+          <dataFields>
+            <dataField fieldName="TariffCategory" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Report Form" id="c6" wizard="Service Specific">
+          <dataFields>
+            <dataField fieldName="Report_Form" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Associated Service" id="c7" wizard="Service Specific">
+          <dataFields>
+            <dataField fieldName="Associated_Service" columns="15" />
+          </dataFields>
+          <visibility>
+            <expression test="[ProdCategory]=='Profile'" type="ClientScript" />
+          </visibility>
+        </category>
+        <category headerText="Consumable Service Map" id="c8" wizard="Service Specific">
+          <dataFields>
+            <dataField fieldName="Consumable_Service_Map" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Lab Details" wizard="Lab Specific" id="c9">
+          <dataFields>
+            <dataField fieldName="Lab_Specific_Details" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c10" headerText="Specimen Details">
+          <dataFields>
+            <dataField fieldName="Specimen_Details" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c11" headerText="Parameter">
+          <visibility>
+            <expression test="[ResultType]=='Parameter' || [ResultType]=='Template'" type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="Lab_Parameters" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c12" headerText="Alphanumeric Results">
+          <visibility>
+            <expression test="[ResultType]=='Alphanumeric' ||[ResultType]=='Template' ||[ResultType]=='Parameter'" type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="Alphanumeric_Results" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c13" headerText="Form Results">
+          <visibility>
+            <expression test="[ResultType]=='Form' " type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="Form_Results" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c14" headerText="Lab Results">
+          <dataFields>
+            <dataField fieldName="Lab_Results" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c15" headerText="Reference Range Remarks">
+          <dataFields>
+            <dataField fieldName="Reference_Range_Remarks" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c16" headerText="Delta Check">
+          <dataFields>
+            <dataField fieldName="Delta_Check" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="Lab Specific" id="c17" headerText="Turnaround Time">
+          <dataFields>
+            <dataField fieldName="Turnaround_Time" columns="15" />
+            <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+            <dataField fieldName="ApprovedStatus" columns="15" hidden="true" />
+            <dataField fieldName="ActiveYN" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="SingleService" type="Grid" commandId="command1" label="Lab Service Master" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false" filter="ProdCategory='Single Service' AND ApprovedStatus=1">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DividType" columns="15" hidden="true" />
+        <dataField fieldName="ProdCode" />
+        <dataField fieldName="ProdName" />
+        <dataField fieldName="ProdCategory" />
+        <dataField fieldName="SubCategory" hidden="true" />
+        <dataField fieldName="MainCategory" hidden="true" />
+        <dataField fieldName="UOM" columns="20" />
+        <dataField fieldName="ProdType" columns="50" hidden="true" />
+        <dataField fieldName="Unite_Price" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+        <dataField fieldName="GenType" columns="15" hidden="true" />
+        <dataField fieldName="PackeageYN" columns="15" hidden="true" />
+        <dataField fieldName="ApplicableVisitType" columns="50" />
+        <dataField fieldName="ApplicableGender" columns="50" />
+        <dataField fieldName="StNum" columns="15" hidden="true" />
+        <dataField fieldName="Individually_OrderableYN" columns="15" hidden="true" />
+        <dataField fieldName="Auto_ProcessableYN" columns="15" hidden="true" />
+        <dataField fieldName="Is_Tooth_No_MandatoryYN" columns="15" hidden="true" />
+        <dataField fieldName="Is_Authorization_RequiredYN" columns="15" hidden="true" />
+        <dataField fieldName="SchedulableYN" columns="15" hidden="true" />
+        <dataField fieldName="ProdGroup" hidden="true" />
+        <dataField fieldName="CPTCode" columns="50" hidden="true" />
+        <dataField fieldName="CPTDescription" hidden="true" />
+        <dataField fieldName="AssignedHospital" hidden="true" />
+        <dataField fieldName="Department" hidden="true" />
+        <dataField fieldName="ProdServType" columns="50" hidden="true" />
+        <dataField fieldName="ActiveYN" columns="15" hidden="true" />
+        <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="Re_OrderDuration" columns="15" hidden="true" />
+        <dataField fieldName="Est_Duration" columns="15" hidden="true" />
+        <dataField fieldName="Minemonics" columns="50" hidden="true" />
+        <dataField fieldName="Service_Abbreviation" columns="50" hidden="true" />
+        <dataField fieldName="MinTimeforbilling" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="MaxtimeforHourbilling" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="GroupName" columns="50" />
+        <dataField fieldName="BillingGroup" columns="50" />
+        <dataField fieldName="Attributes" columns="50" />
+        <dataField fieldName="Nphies_Desc" hidden="true" />
+        <dataField fieldName="NphiesServType" columns="50" hidden="true" />
+        <dataField fieldName="Nphies_Code" columns="50" hidden="true" />
+        <dataField fieldName="ApprovedStatus" columns="15" />
+        <dataField fieldName="Service_Type" columns="20" hidden="true" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm2" />
+      <action commandName="SQL" headerText="Approve" id="a100" whenClientScript="[IsApprovedYN]==0">
+        <data><![CDATA[UPDATE Product_Master
+  SET 
+      IsApprovedYN = 1, 
+      ApprovedStatus = 1
+WHERE ProdID = @ProdID]]></data>
+      </action>
+      <action commandName="SQL" headerText="Draft" id="a101" whenClientScript="[IsApprovedYN]==1">
+        <data><![CDATA[UPDATE Product_Master
+  SET 
+      IsApprovedYN = 0, 
+      ApprovedStatus = 0
+WHERE ProdID = @ProdID]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[ApprovedStatus]==0" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" whenClientScript="[ApprovedStatus]==0" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[SET @IsApprovedYN=0
+SET @ApprovedStatus=0
+SET @ActiveYN=1
+SET @DividType=3]]></rule>
+    <rule id="r101" commandName="Insert" type="Sql" phase="Before"><![CDATA[  IF EXISTS
+  (
+	  SELECT *
+	  FROM dbo.Product_Master
+	  WHERE ProdCode = @ProdCode
+  )
+	  BEGIN
+		  SET @BusinessRules_PreventDefault = 1;
+		  SET @Result_Focus = 'ProdCode,Alredy Exists This Service Code.';
+	  END;]]></rule>
+    <rule id="r103" commandName="Update" type="Sql" phase="Before"><![CDATA[DECLARE @It NVARCHAR(50);
+SELECT @It = ProdCode
+FROM dbo.Product_Master
+WHERE ProdID = @ProdID;
+IF(@It != @ProdCode)
+    BEGIN
+        IF
+        (
+            SELECT COUNT(ProdCode)
+            FROM dbo.Product_Master
+            WHERE ProdID = @ProdID
+        ) > 0
+            BEGIN
+                SET @BusinessRules_PreventDefault = 1;
+                SET @Result_Focus = 'ProdID,This ItemCode already is assigned to another Item';
+            END;
+    END;]]></rule>
+    <rule id="r102" commandName="Select" type="Sql" phase="Execute" view="editForm2"><![CDATA[SELECT @ResultType= ResultType
+FROM [LAB].[Lab_Specific_Details] LSD
+WHERE LSD.ProdID = @ProdID]]></rule>
+  </businessRules>
+</dataController>

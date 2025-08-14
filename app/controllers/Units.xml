@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Units" conflictDetection="overwriteChanges" label="Units" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Units]" custom="true">
+      <text><![CDATA[select * from [dbo].[Units] ]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UnID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Un#" readOnly="true" />
+    <field name="UnitName" type="String" label="Unit Name" length="50" showInSummary="true" />
+    <field name="DepID" type="Int32" allowNulls="false" label="Dep#" showInSummary="true" />
+    <field name="Dep_Name" type="String" label="Dep Name" length="150" showInSummary="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" showInSummary="true" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Units" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DepID" columns="15" />
+        <dataField fieldName="UnitName" columns="50" />
+        <dataField fieldName="Dep_Name" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Units" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Units">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Unit Information" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="UnitName" columns="50" />
+            <dataField fieldName="DepID" columns="15" />
+            <dataField fieldName="Dep_Name" />
+          </dataFields>
+        </category>
+        <category headerText="Log Information" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

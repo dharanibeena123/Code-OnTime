@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Approval_PushNot" conflictDetection="overwriteChanges" label="Approval_PushNot" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Approval_PushNot]" custom="true">
+      <text><![CDATA[SELECT * FROM [dbo].[Approval_PushNot]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="PNID" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Pnid" readOnly="true" />
+    <field name="NotID" type="Decimal" allowNulls="false" label="Not#" showInSummary="true" />
+    <field name="DocID" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="DocNo" type="String" allowNulls="false" label="Doc No" length="50" showInSummary="true" />
+    <field name="DocType" type="Int32" label="Doc Type" showInSummary="true" />
+    <field name="AccadamyID" type="Int32" allowNulls="false" label="Accadamy#" showInSummary="true" />
+    <field name="LocationID" type="Int32" label="Location#" />
+    <field name="UserId" type="Int32" label="User#" />
+    <field name="UserName" type="String" label="User Name" length="150" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="NoteDescription" type="String" label="Note Description" length="500" />
+    <field name="PINAction" type="Int32" label="PIN Action" />
+    <field name="TxnNo" type="String" label="Txn No" length="50" />
+    <field name="ProjectName" type="String" label="Project Name" length="150" />
+    <field name="IsAttachmentYN" type="Int32" label="Is Attachment YN" />
+    <field name="AcknowledgeYN" type="Int32" label="Acknowledge YN" />
+    <field name="ProjectCode" type="String" label="Project Code" length="150" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Notification" filter="UserId=@BusinessRules_UserId" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false" sortExpression="PNID desc">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="NoteDescription" />
+        <dataField fieldName="DocNo" columns="50" />
+        <dataField fieldName="NotID" columns="15" hidden="true" />
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="AccadamyID" columns="15" hidden="true" />
+        <dataField fieldName="LocationID" columns="15" hidden="true" />
+        <dataField fieldName="UserId" columns="15" hidden="true" />
+        <dataField fieldName="UserName" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="PINAction" columns="15" hidden="true" />
+        <dataField fieldName="TxnNo" columns="50" hidden="true" />
+        <dataField fieldName="ProjectName" hidden="true" />
+        <dataField fieldName="IsAttachmentYN" columns="15" hidden="true" />
+        <dataField fieldName="AcknowledgeYN" columns="15" hidden="true" />
+        <dataField fieldName="ProjectCode" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Approval Push Not">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Approval Lines" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="DocType" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="v100" type="Grid" commandId="command1" label="Notification" filter="UserId=@BusinessRules_UserId" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false" sortExpression="PNID desc">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="NoteDescription" />
+        <dataField fieldName="DocNo" columns="50" />
+        <dataField fieldName="NotID" columns="15" hidden="true" />
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="AccadamyID" columns="15" hidden="true" />
+        <dataField fieldName="LocationID" columns="15" hidden="true" />
+        <dataField fieldName="UserId" columns="15" hidden="true" />
+        <dataField fieldName="UserName" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="PINAction" columns="15" hidden="true" />
+        <dataField fieldName="TxnNo" columns="50" hidden="true" />
+        <dataField fieldName="ProjectName" hidden="true" />
+        <dataField fieldName="IsAttachmentYN" columns="15" hidden="true" />
+        <dataField fieldName="AcknowledgeYN" columns="15" hidden="true" />
+        <dataField fieldName="ProjectCode" hidden="true" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="SQL" headerText="Approve" whenView="grid1" id="a100">
+        <data><![CDATA[EXEC [dbo].ApprovedDoc 
+     @NotID, 
+     @DocID, 
+     @UserId, 
+     @DocType, 
+     @BusinessRules_UserName;
+UPDATE Approval_PushNot
+  SET 
+      PINAction = 1,
+ReadYN=1
+WHERE PNID = @PNID;
+IF @Parameters_Comments IS NOT NULL
+    BEGIN
+        UPDATE [dbo].[Approval_NotUser]
+          SET 
+              Remarks = @Parameters_Comments
+        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+    END;
+    ELSE
+    BEGIN
+        UPDATE [dbo].[Approval_NotUser]
+          SET 
+              Remarks = 'Document has been Approved ' + CAST(GETDATE() AS NVARCHAR(500))
+        WHERE [NotID] = @NotID
+              AND [UserId] = @UserId;
+    END;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

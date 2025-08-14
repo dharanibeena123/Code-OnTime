@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Assigne_Locations" conflictDetection="overwriteChanges" label="Assigne_Locations" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Assigne_Locations]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [dbo].[Assigne_Locations]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="AssID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Ass#" readOnly="true" />
+    <field name="UserID" type="Int32" label="User#" showInSummary="true" />
+    <field name="LocationID" type="Int32" allowNulls="false" label="Location#" showInSummary="true" />
+    <field name="LocationCode" type="String" label="Location Code" length="50" showInSummary="true" />
+    <field name="LocationName" type="String" label="Location Name" length="150" showInSummary="true" contextFields="DepID=DepID" allowNulls="false">
+      <items style="Lookup" dataController="Location" dataView="grid1" dataTextField="LocationName" dataValueField="LocationName" copy="LocationID=LocationID&#xD;&#xA;LocationCode=LocationCode&#xD;&#xA;Location_Type=Location_Type&#xD;&#xA;DepID=DepID" />
+    </field>
+    <field name="Location_Type" type="String" label="Location Type" length="150" showInSummary="true" />
+    <field name="DepID" type="Int32" label="Dep#" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Assigne Locations">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="LocationID" columns="15" />
+        <dataField fieldName="UserID" columns="15" />
+        <dataField fieldName="LocationCode" columns="50" />
+        <dataField fieldName="LocationName" />
+        <dataField fieldName="Location_Type" />
+        <dataField fieldName="DepID" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Assigne Locations" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Assigne Locations">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Assigne Locations" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="UserID" columns="15" />
+            <dataField fieldName="LocationID" columns="15" />
+            <dataField fieldName="LocationCode" columns="50" />
+            <dataField fieldName="LocationName" />
+            <dataField fieldName="Location_Type" />
+            <dataField fieldName="DepID" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Insert" type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT *
+    FROM [dbo].[Assigne_Locations]
+    WHERE [LocationID] = @LocationID
+  and UserID=@UserID
+)
+    BEGIN
+
+        /* prevent the default action processing */
+
+        SET @BusinessRules_PreventDefault = 1;
+
+        /* set the focus on the field and display an error */
+
+        SET @Result_Focus = 'LocationName,Alredy Exists this Location.';
+    END;]]></rule>
+    <rule id="r101" commandName="Update" type="Sql" phase="Before"><![CDATA[declare @Courcode nvarchar(150)
+SELECT @Courcode= LocationName  from [dbo].[Assigne_Locations] where AssID = @AssID
+IF @Courcode != @LocationName
+    BEGIN
+        IF
+        (
+            SELECT COUNT(LocationName)
+            FROM [dbo].[Assigne_Locations]
+            WHERE LocationName = @LocationName
+                  AND UserID = @UserID
+        ) > 0
+            BEGIN
+SET @BusinessRules_PreventDefault = 1;
+SET @Result_Focus = 'LocationName,Already Exist Cannot Add Duplicate Location.'
+END
+end]]></rule>
+  </businessRules>
+</dataController>

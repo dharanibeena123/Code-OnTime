@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="SectionDB2" label="SectionDB2" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="LogUserVC" type="String" label="👤 " computed="true" isVirtual="true" length="5000" htmlEncode="false" />
+    <field name="Users" type="DataView" label="Users">
+      <dataView controller="Users" view="grid1" />
+    </field>
+  </fields>
+  <views>
+    <view id="EmployeeDetails" type="Form" label="Employee Details">
+      <categories>
+        <category id="c1" wrap="true" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="LogUserVC" rows="5" hidden="true" />
+            <dataField fieldName="Users" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute"><![CDATA[DECLARE @NAME NVARCHAR(150), @Email NVARCHAR(20), @Joining_Date DATETIME, @Emp_Position NVARCHAR(50);
+SELECT @NAME = [EmployeeName], 
+       @Email = [Email], 
+       @Joining_Date = [Joining_Date], 
+       @Emp_Position = [Emp_Position]
+FROM [dbo].[UserLog_Details]
+WHERE UserID = @BusinessRules_UserId;
+SET @LogUserVC = '<p style="color:blue; font-weight: bold; font-size:20px; background-color:#B9C4CA;">' + 'Login User' + '  --  ' + @NAME + ' / ' + 'Email' + '  --  ' + isnull(@Email,'') + ' / ' + 'Designation' + '  --  ' + ISNULL(@Emp_Position,'') + ' / ' + 'Joining Date' + '  --  ' + ISNULL(cast(@Joining_Date as Nvarchar),'') + '</p>';]]></rule>
+  </businessRules>
+  <actions />
+</dataController>

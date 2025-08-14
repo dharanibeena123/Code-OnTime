@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Departments" conflictDetection="overwriteChanges" label="Departments" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Departments]" custom="true">
+      <text><![CDATA[SELECT * 
+FROM [dbo].[Departments]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="DepID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Dep#" readOnly="true" />
+    <field name="Dep_Code" type="String" label="Dep Code" length="50" showInSummary="true" allowNulls="false" />
+    <field name="Dep_Name" type="String" label="Dep Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="Dep_Type" type="String" label="Dep Type" length="50" showInSummary="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Clinic" text="Clinic" />
+        <item value="Non-Clinic" text="Non-Clinic" />
+      </items>
+    </field>
+    <field name="HID" type="Int32" label="Hid" showInSummary="true" />
+    <field name="HospitalName" type="String" label="Hospital Name" length="150" showInSummary="true">
+      <items style="DropDownList" dataController="Hospital_Infromation" dataView="grid1" dataTextField="HospitalName" dataValueField="HospitalName" copy="HID=HID" />
+    </field>
+    <field name="Is_ActiveYN" type="String" label="Is Active YN" length="50">
+      <items style="RadioButtonList">
+        <item value="Yes" text="Yes" />
+        <item value="No" text="No" />
+      </items>
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Departments" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DepID" columns="15" />
+        <dataField fieldName="Dep_Code" columns="50" />
+        <dataField fieldName="Dep_Name" />
+        <dataField fieldName="Dep_Type" columns="50" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="HospitalName" />
+        <dataField fieldName="Is_ActiveYN" columns="50" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Departments" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Departments">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Department Information" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Dep_Code" columns="50" />
+            <dataField fieldName="Dep_Name" />
+            <dataField fieldName="Dep_Type" columns="50" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="HospitalName" />
+            <dataField fieldName="Is_ActiveYN" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

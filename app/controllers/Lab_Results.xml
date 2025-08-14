@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Lab_Results" conflictDetection="overwriteChanges" label="Lab_Results" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[LAB].[Lab_Results]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [LAB].[Lab_Results]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ResID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Res#" readOnly="true" />
+    <field name="Gender" type="String" label="Gender" length="50" showInSummary="true" contextFields="LookUpTypeID=6">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="Age_From" type="Int32" label="Age From" showInSummary="true" />
+    <field name="Age_To" type="Int32" label="Age To" showInSummary="true" />
+    <field name="Lower_Ref" type="Int32" label="Lower Ref" showInSummary="true" />
+    <field name="Upper_Ref" type="Int32" label="Upper Ref" showInSummary="true" />
+    <field name="Borderline_Low" type="Int32" label="Borderline Low" />
+    <field name="Borderline_High" type="Int32" label="Borderline High" />
+    <field name="Panic_Low" type="Int32" label="Panic Low" />
+    <field name="Panic_High" type="Int32" label="Panic High" />
+    <field name="Unit" type="String" label="Unit" length="50" allowNulls="false" contextFields="LookUpTypeID=22">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="Parameter" type="String" label="Parameter" length="50" contextFields="Result_Type='Numeric',ProdID=ProdID" allowNulls="false">
+      <items style="DropDownList" dataController="Lab_Parameters" dataView="grid1" dataTextField="Parameter_Name" dataValueField="Parameter_Name" />
+    </field>
+    <field name="Equipment" type="String" label="Equipment" length="50">
+      <items style="DropDownList">
+        <item value="Accent 200" text="Accent 200" />
+      </items>
+    </field>
+    <field name="Site" type="String" label="Site" length="50">
+      <items style="DropDownList" dataController="Hospital_Infromation" dataView="Mastergrid" dataTextField="HospitalName" dataValueField="HospitalName" />
+    </field>
+    <field name="Remarks" type="String" label="Remarks" length="50" />
+    <field name="Is_Derived" type="Int32" label="Is Derived" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="1" text="Yes" />
+        <item value="0" text="No" />
+      </items>
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="ProdID" type="Int64" label="Ser ID" />
+    <field name="Genderwise" type="Int64" label="Genderwise" computed="true" isVirtual="true">
+      <formula />
+    </field>
+    <field name="AgeRangeWise" type="Int64" label="Age Range Wise" computed="true" isVirtual="true" />
+    <field name="ResultType" type="String" label="Result Type" length="20" computed="true" isVirtual="true" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Lab Results" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Gender" columns="50" />
+        <dataField fieldName="Age_From" columns="15" />
+        <dataField fieldName="Age_To" columns="15" />
+        <dataField fieldName="Lower_Ref" columns="15" />
+        <dataField fieldName="Upper_Ref" columns="15" />
+        <dataField fieldName="Borderline_Low" columns="15" />
+        <dataField fieldName="Borderline_High" columns="15" />
+        <dataField fieldName="Panic_Low" columns="15" />
+        <dataField fieldName="Panic_High" columns="15" />
+        <dataField fieldName="Unit" columns="50" />
+        <dataField fieldName="Parameter" columns="50" />
+        <dataField fieldName="Equipment" columns="50" />
+        <dataField fieldName="Site" columns="50" />
+        <dataField fieldName="Remarks" columns="50" />
+        <dataField fieldName="Is_Derived" columns="15" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="ProdID" columns="15" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Lab Results" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Lab Results">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Lab Results" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Gender" columns="50" textMode="Text" tag="lookup-details-hidden">
+              <readOnly>
+                <expression test="[Genderwise]==0" type="ClientScript" />
+              </readOnly>
+            </dataField>
+            <dataField fieldName="Genderwise" columns="15" hidden="true" />
+            <dataField fieldName="AgeRangeWise" columns="15" hidden="true" />
+            <dataField fieldName="ResultType" columns="20" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c3" headerText="Reference Details" floating="true">
+          <dataFields>
+            <dataField fieldName="Age_From" columns="15">
+              <readOnly>
+                <expression test="[AgeRangeWise]==0" type="ClientScript" />
+              </readOnly>
+            </dataField>
+            <dataField fieldName="Borderline_Low" columns="15" />
+            <dataField fieldName="Lower_Ref" columns="15" />
+            <dataField fieldName="Panic_Low" columns="15" />
+            <dataField fieldName="Age_To" columns="15">
+              <readOnly>
+                <expression test="[AgeRangeWise]==0" type="ClientScript" />
+              </readOnly>
+            </dataField>
+            <dataField fieldName="Borderline_High" columns="15" />
+            <dataField fieldName="Upper_Ref" columns="15" />
+            <dataField fieldName="Panic_High" columns="15" />
+          </dataFields>
+        </category>
+        <category id="c4" headerText="Other Details">
+          <dataFields>
+            <dataField fieldName="Unit" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Parameter" columns="50" tag="lookup-details-hidden">
+              <visibility>
+                <expression test="[ResultType]=='Parameter'" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="Equipment" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Site" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Remarks" columns="50" />
+            <dataField fieldName="Is_Derived" columns="15" tag="lookup-details-hidden" />
+            <dataField fieldName="ProdID" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" whenClientScript="[Master.IsApprovedYN] == 0" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[Master.IsApprovedYN] == 0" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="New" whenClientScript="[Master.IsApprovedYN] == 0" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" whenClientScript="[Master.IsApprovedYN] == 0" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[SELECT @Genderwise = GenderWise, 
+       @AgeRangeWise = AgeRangeWise, 
+       @ResultType = ResultType
+FROM [LAB].Lab_Specific_Details
+WHERE ProdID = @ProdID]]></rule>
+  </businessRules>
+</dataController>

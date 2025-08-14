@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="RateEmployee" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="EmpId" type="Int16" label="Emp Id" />
+    <field name="Name" type="String" label="Name" />
+    <field name="Goal" type="String" label="Goal" />
+    <field name="CuurentRating" type="String" label="Current Rating" />
+  </fields>
+</dataController>

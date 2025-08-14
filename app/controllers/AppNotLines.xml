@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="AppNotLines" conflictDetection="overwriteChanges" label="AppNotLines" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="AppNotLines" custom="true">
+      <text><![CDATA[SELECT a.*, 
+(
+    SELECT StoreName
+    FROM Stores s
+    WHERE s.StoreID = a.StoreID
+) StoreName, 
+(
+    SELECT TOP 1 ProjectCode
+    FROM PRT_Contracts s
+    WHERE s.ProjectName = a.ProjectName
+) ProjectCode
+FROM AppNotLines a
+WHERE DocType NOT IN(100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 46, 99)]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="NotID" type="Decimal" allowNulls="false" label="Not#" showInSummary="true" />
+    <field name="NotLineId" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Not Line#" readOnly="true" />
+    <field name="InvID" type="Decimal" allowNulls="false" label="Inv#" showInSummary="true" />
+    <field name="TxnID" type="Decimal" label="Txn#" showInSummary="true" />
+    <field name="TxnDate" type="DateTime" label="Txn Date" showInSummary="true" />
+    <field name="TxnType" type="Int32" label="Txn Type" showInSummary="true" />
+    <field name="DocType" type="Int32" label="Doc Type" />
+    <field name="TxnName" type="String" label="Txn Name" length="150" />
+    <field name="Currency" type="String" label="Currency" length="50" />
+    <field name="StoreID" type="Int32" label="Store#" />
+    <field name="OrgID" type="Int64" label="Org#" />
+    <field name="ItemCode" type="String" label="Item Code" length="50" />
+    <field name="ItemName" type="String" label="Item Name" length="150" />
+    <field name="ItemPrice" type="Decimal" label="Base Price" dataFormatString="N3" roles="Price" writeRoles="Price" />
+    <field name="TxnPrice" type="Decimal" label="Txn Price" dataFormatString="N3" roles="Price" writeRoles="Price" />
+    <field name="UOM" type="String" label="Base UOM" length="50" />
+    <field name="TotalAmt" type="Decimal" label="Total" dataFormatString="N3" roles="Price" writeRoles="Price" />
+    <field name="DiscountAmt" type="Decimal" label="Discount" dataFormatString="N3" roles="Price" writeRoles="Price" />
+    <field name="VATAmt" type="Decimal" label="VAT" dataFormatString="N3" roles="Price" writeRoles="Price" />
+    <field name="DiscountPr" type="Decimal" label="Discount Pr" roles="Price" writeRoles="Price" />
+    <field name="VATPr" type="Decimal" label="VAT Pr" roles="Price" writeRoles="Price" />
+    <field name="NetAmt" type="Decimal" label="Net" dataFormatString="N3" roles="Price" writeRoles="Price" />
+    <field name="ItemType" type="String" label="Item Type" length="50" />
+    <field name="TxnUOM" type="String" label="Txn UOM" length="50" />
+    <field name="TxnQty" type="Decimal" label="Txn Qty" dataFormatString="N3" />
+    <field name="VendorID" type="Decimal" label="Vendor#" />
+    <field name="Qty" type="Decimal" label="Base Qty" dataFormatString="N3" />
+    <field name="VendorName" type="String" label="Vendor Name" length="200" />
+    <field name="LineID" type="Decimal" label="Line#" />
+    <field name="TxnNo" type="String" label="TXN No" length="50">
+      <formula />
+    </field>
+    <field name="ProjectName" type="String" label="Project Name" length="150" />
+    <field name="DeptName" type="String" label="Dept Name" length="150" />
+    <field name="StoreName" type="String" label="Initiated Store" length="50" />
+    <field name="Comments" type="String" label="Comments" length="200" />
+    <field name="ToStore" type="String" label="To Store" length="150" />
+    <field name="PayTerm" type="String" label="Pay Term" length="100" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="CreatedBy" type="String" label="Created By" length="100" />
+    <field name="ProjectCode" type="String" label="Project Code" length="30" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Notification Lines" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="NotID" columns="15" />
+        <dataField fieldName="InvID" columns="15" hidden="true" />
+        <dataField fieldName="TxnID" columns="15" hidden="true" />
+        <dataField fieldName="TxnNo" columns="50" />
+        <dataField fieldName="TxnDate" columns="10" />
+        <dataField fieldName="StoreName" columns="20" />
+        <dataField fieldName="ToStore" columns="20" />
+        <dataField fieldName="TxnName" />
+        <dataField fieldName="VendorName" />
+        <dataField fieldName="ProjectCode" columns="30" />
+        <dataField fieldName="ProjectName" columns="50" />
+        <dataField fieldName="DeptName" columns="50" />
+        <dataField fieldName="ItemCode" columns="50" />
+        <dataField fieldName="ItemName" />
+        <dataField fieldName="ItemType" columns="50" />
+        <dataField fieldName="TxnUOM" columns="50" />
+        <dataField fieldName="TxnQty" columns="15" aggregate="Sum" />
+        <dataField fieldName="TxnPrice" columns="15" aggregate="Sum" />
+        <dataField fieldName="TotalAmt" columns="15" aggregate="Sum" />
+        <dataField fieldName="DiscountAmt" columns="15" aggregate="Sum" />
+        <dataField fieldName="VATAmt" columns="15" aggregate="Sum" />
+        <dataField fieldName="NetAmt" columns="15" aggregate="Sum" />
+        <dataField fieldName="PayTerm" rows="5" />
+        <dataField fieldName="TxnType" columns="15" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="Currency" columns="50" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="OrgID" columns="15" hidden="true" />
+        <dataField fieldName="Qty" columns="15" hidden="true" />
+        <dataField fieldName="UOM" columns="50" hidden="true" />
+        <dataField fieldName="ItemPrice" columns="15" hidden="true" />
+        <dataField fieldName="VendorID" columns="15" hidden="true" />
+        <dataField fieldName="LineID" columns="15" hidden="true" />
+        <dataField fieldName="Comments" rows="5" />
+        <dataField fieldName="CreatedBy" rows="5" />
+        <dataField fieldName="CreatedDateTime" columns="10" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Notification Lines">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Notification Information" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="NotID" columns="15" />
+            <dataField fieldName="InvID" columns="15" hidden="true" />
+            <dataField fieldName="TxnID" columns="15" hidden="true" />
+            <dataField fieldName="TxnNo" columns="50" />
+            <dataField fieldName="TxnDate" columns="10" />
+            <dataField fieldName="TxnType" columns="15" hidden="true" />
+            <dataField fieldName="DocType" columns="15" hidden="true" />
+            <dataField fieldName="TxnName" />
+            <dataField fieldName="Currency" columns="50" />
+            <dataField fieldName="StoreID" columns="15" />
+            <dataField fieldName="OrgID" columns="15" />
+            <dataField fieldName="ItemCode" columns="50" />
+            <dataField fieldName="ItemName" />
+            <dataField fieldName="ItemType" columns="50" />
+            <dataField fieldName="TxnQty" columns="15" />
+            <dataField fieldName="TxnUOM" columns="50" />
+            <dataField fieldName="TxnPrice" columns="15" />
+            <dataField fieldName="Qty" columns="15" />
+            <dataField fieldName="UOM" columns="50" />
+            <dataField fieldName="ItemPrice" columns="15" />
+            <dataField fieldName="TotalAmt" columns="15" />
+            <dataField fieldName="DiscountAmt" columns="15" />
+            <dataField fieldName="VATAmt" columns="15" />
+            <dataField fieldName="NetAmt" columns="15" />
+            <dataField fieldName="VendorID" columns="15" hidden="true" />
+            <dataField fieldName="VendorName" />
+            <dataField fieldName="LineID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New App Not Lines">
+      <headerText>$DefaultCreateViewDescription</headerText>
+      <categories />
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="Navigate" commandArgument="Customers.aspx?_controller=FIN_Customer&amp;VendorID={VendorID}&amp;_commandName=Select&amp;_commandArgument=editForm1" id="a100" headerText="View Customer Details" whenClientScript="[DocType]==53" />
+      <action commandName="Navigate" commandArgument="PurchaseOrders.aspx?_controller=PP_PO_Header&amp;DocID={InvID}" id="a101" headerText="View PO Details" whenClientScript="[DocType]==7" />
+      <action commandName="Navigate" commandArgument="Suppliers.aspx?_controller=FIN_Suppliers&amp;VendorID={VendorID}&amp;_commandName=Select&amp;_commandArgument=editForm1" id="a102" headerText="View Supplier Details" whenClientScript="[DocType]==52" />
+      <action id="a103" commandName="SQL" roles="CostCode" confirmation="_controller=Parameter_Form&#xD;&#xA;_commandArgument=CostCode&#xD;&#xA;_title=Enter CostCode" headerText="Update Cost Codes" whenClientScript="[Master.DocType]==45  &amp;&amp; [Master.PINAction] ==0">
+        <data><![CDATA[UPDATE INV_TransactionHeader
+  SET 
+      Financial_Code = @Parameters_Financial_Code, 
+      Cost_Code = @Parameters_Cost_Code
+WHERE InvID = @InvID;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action commandName="ReportAsPdf" headerText="Report (PDF)" id="a100" whenClientScript="[DocType]==45">
+        <data><![CDATA[_controller=Report_Txn_Header_Line
+_view=grid1
+_template=Report_Cash_Purchase.rdlc
+H_InvID=InvID
+H_DocType=DocType]]></data>
+      </action>
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true" />
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true" />
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

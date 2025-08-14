@@ -1,0 +1,216 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Assign_Employees" conflictDetection="overwriteChanges" label="Assign_Employees" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Assigne_Employees]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [dbo].[Assigne_Employees]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="AsignID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Asign ID" readOnly="true" />
+    <field name="ProjID" type="Int32" allowNulls="false" label="Proj#" showInSummary="true" />
+    <field name="EMPID" type="Int64" label="Empid" showInSummary="true" allowNulls="false" isPrimaryKey="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" allowNulls="false">
+      <items copy="EMPID=UserID&#xD;&#xA;Emp_Position=Emp_Position" style="Lookup" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" />
+    </field>
+    <field name="Emp_Position" type="String" label="Employee Position" length="50" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" />
+    <field name="IsActive" type="Int16" label="IsActive" />
+    <field name="AccessYN" type="Int64" label="Access YN" computed="true" isVirtual="true">
+      <formula>SELECT AM.AccessYN
+FROM [dbo].[UserRoles] UR
+     INNER JOIN Users U ON UR.UserID = U.UserID
+     INNER JOIN Access_Menu AM ON AM.GroupID = U.GroupID
+                                  AND AM.AccessMenuName = 'ProjectManagement'
+WHERE UR.UserID = @BusinessRules_UserID
+      AND UR.RoleName = 'ProjectManagement'</formula>
+    </field>
+    <field name="EffortHours" type="Int16" label="Effort Hours" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Assigne Employees" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive = 1" showInSelector="false" sortExpression="AsignID desc">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+        <dataField fieldName="AsignID" columns="15" hidden="true" />
+        <dataField fieldName="EMPID" columns="15" hidden="true" />
+        <dataField fieldName="EmployeeName" />
+        <dataField fieldName="Emp_Position" columns="50" />
+        <dataField fieldName="CreatedBy" rows="5" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="AccessYN" columns="15" hidden="true" />
+        <dataField fieldName="EffortHours" columns="15" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Edit Assigne Employees" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Assigne Employees">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Assigne Employees" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="EmployeeName" columns="50" />
+            <dataField fieldName="Emp_Position" columns="50" textMode="Static" />
+            <dataField fieldName="IsActive" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="LogEmployee" type="Grid" commandId="command1" label="Assigne Employees" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive = 1 and EMPID=@BusinessRules_UserID" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+        <dataField fieldName="AsignID" columns="15" hidden="true" />
+        <dataField fieldName="EMPID" columns="15" />
+        <dataField fieldName="EmployeeName" />
+        <dataField fieldName="Emp_Position" columns="50" />
+        <dataField fieldName="CreatedBy" rows="5" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="AccessYN" columns="15" hidden="true" />
+        <dataField fieldName="EffortHours" columns="15" />
+      </dataFields>
+    </view>
+    <view id="LogEmployeeForm" type="Form" commandId="command1" label="New Assigne Employees">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Assigne Employees" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="EmployeeName" columns="50" />
+            <dataField fieldName="Emp_Position" columns="50" textMode="Static" />
+            <dataField fieldName="IsActive" columns="15" hidden="true" />
+            <dataField fieldName="EffortHours" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="SQL" id="a100" headerText="Delete" cssClass="material-icon-delete" whenView="grid1">
+        <data><![CDATA[IF EXISTS
+(
+    SELECT *
+    FROM Story_Creation
+    WHERE ProjID = @ProjID
+          AND AssigneId = @EMPID
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Employee Assigned This Project...';
+    END;
+    ELSE
+    BEGIN
+        DELETE FROM Assigne_Employees
+        WHERE ProjID = @ProjID
+              AND AsignId = @AsignId;
+    END;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" roles="Administration" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" roles="Administration" whenView="grid1" />
+      <action id="a100" commandName="New" commandArgument="LogEmployeeForm" cssClass="NewIcon" whenClientScript="[AccessYN]==0" whenView="LogEmployee" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a101" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="LogEmployee" whenClientScript="[AccessYN]==0" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r102" commandName="New" type="Sql" phase="Execute"><![CDATA[ SET @IsActive = 1]]></rule>
+    <rule id="r100" commandName="Insert" type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT [EMPID]
+    FROM [dbo].[Assigne_Employees]
+    WHERE [ProjID] = @ProjID
+          AND [EMPID] = @EMPID
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'EmployeeName,Employee already exists ...';
+    END;
+
+]]></rule>
+    <rule id="r101" commandName="Update" type="Sql" phase="Before"><![CDATA[        IF
+        (
+            SELECT COUNT(StoryName)
+            FROM [dbo].Story_Creation
+            WHERE AssignedTo = @AssignedTo
+			AND ProjID=@ProjID
+        -- AND UserID = @UserID
+        ) > 0
+            BEGIN
+                SET @BusinessRules_PreventDefault = 1;
+                SET @Result_Focus = 'StoryName,Already Exist Cannot Add Assign.';
+            END;]]></rule>
+    <rule id="r103" commandName="Select" view="LogEmployee" type="Sql" phase="Before" name="CalculateEffortHours"><![CDATA[DECLARE @Effort INT;
+
+SELECT @Effort = TotalEffort
+FROM vw_AssignedEffortHours
+WHERE EmployeeName = @EmployeeName;
+
+IF @Effort IS NULL
+    SET @Effort = 0;
+
+SET @BusinessRules_EffortHours = @Effort;
+
+]]></rule>
+    <rule id="r104" commandName="Update" view="grid1" type="Sql" phase="After"><![CDATA[UPDATE Assigne_Employees
+SET EffortHours = ISNULL(v.TotalEffort, 0)
+FROM Assigne_Employees a
+LEFT JOIN vw_AssignedEffortHours v
+    ON a.EmployeeName = v.EmployeeName
+    AND a.ProjID = v.ProjID;
+]]></rule>
+  </businessRules>
+</dataController>

@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Invoices" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="ProjectId" type="Int64" label="Projectid" showInSummary="true" allowNulls="false">
+      <items style="Lookup" dataController="ProjectView" dataView="grid1" dataTextField="ProjID" dataValueField="ProjID" copy="ProjectName=Project_Name" />
+    </field>
+    <field name="ProjectName" type="String" label="Project Name" length="50" showInSummary="true" allowNulls="false">
+      <items style="Lookup" dataController="Project_Management" dataView="grid1" dataTextField="Project_Name" dataValueField="Project_Name" copy="ProjectId=ProjID" />
+    </field>
+    <field name="StartDate" type="DateTime" label="Start Date" length="10" showInSummary="true" allowNulls="false" />
+    <field name="EndDate" type="DateTime" label="End Date" length="50" showInSummary="true" allowNulls="false" />
+    <field name="Show_EMp_List" type="DataView" label="Show EMp List">
+      <dataView controller="Show_EMp_List" view="grid1" />
+    </field>
+    <field name="Project_Management" type="DataView" label="Project Management">
+      <dataView controller="Project_Management" view="grid1" />
+    </field>
+    <field name="Total" type="Decimal" label="Employee Billing" />
+    <field name="Other_Expence" type="Decimal" label="GST" />
+    <field name="Final" type="Decimal" label="Final" />
+    <field name="PRJ_VIew" type="DataView" label="PRJVIew">
+      <dataView controller="PRJ_VIew" view="grid1" />
+    </field>
+    <field name="ag100" type="String" label="$blank" length="150">
+      <items style="Actions" />
+    </field>
+    <field name="Other_Expences" type="DataView" label="Other Expences">
+      <dataView controller="Other_Expences" view="grid1" />
+    </field>
+    <field name="HourlyWorking" type="DataView" label="Hourly Working">
+      <dataView controller="HourlyWorking" view="grid1" />
+    </field>
+    <field name="HSN" type="String" label="HSN" length="150" />
+    <field name="Advance" type="Decimal" label="Advance" />
+  </fields>
+  <views>
+    <view id="Invoices" type="Form" label="Invoices">
+      <categories>
+        <category id="c1" wrap="false" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="ProjectId" columns="15" hidden="true" />
+            <dataField fieldName="ProjectName" columns="50" textMode="Text" />
+            <dataField fieldName="StartDate" columns="10" hidden="true" />
+            <dataField fieldName="EndDate" columns="50" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c4">
+          <dataFields>
+            <dataField fieldName="ag100" />
+          </dataFields>
+        </category>
+        <category id="c5" floating="true">
+          <dataFields>
+            <dataField fieldName="HSN" columns="50" />
+            <dataField fieldName="Advance" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c2">
+          <dataFields>
+            <dataField fieldName="PRJ_VIew" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+            <dataField fieldName="HourlyWorking" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+            <dataField fieldName="Other_Expences" columns="15">
+              <dataView showDescription="false" showViewSelector="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category id="c3">
+          <dataFields>
+            <dataField fieldName="Total" columns="15" textMode="Static" />
+            <dataField fieldName="Other_Expence" columns="15" textMode="Static" />
+            <dataField fieldName="Final" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a100" whenLastCommandName="Edit" commandName="ReportAsPdf" key="Enter" commandArgument="InvReport_grid1.rdlc">
+        <data><![CDATA[_controller=InvReport
+_view=grid1
+_template=InvReport_grid1.rdlc]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionBar" flat="true">
+      <action id="a4" whenLastCommandName="Edit" commandName="SQL" key="Enter" headerText="Submit">
+        <data><![CDATA[DECLARE @ProjID INT
+UPDATE USERS
+  SET 
+      [ProjID] = @ProjectId,
+	  HSN=@HSN
+WHERE UserID = @BusinessRules_UserID;
+SELECT @ProjID = ProjID
+FROM Users
+WHERE UserID = @BusinessRules_UserID;
+UPDATE U
+  SET 
+      U.ProjID = @ProjID
+FROM USERS U
+WHERE USERID IN
+(
+    SELECT EMPID
+    FROM Assigne_Employees AE
+    WHERE AE.ProjID = @ProjID
+);
+EXEC [Show_EMP_List] @BusinessRules_UserID;
+SET @Result_ExecuteOnClient = 'location.reload(true)';]]></data>
+      </action>
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute"><![CDATA[DECLARE @ProjID INT, @OTExpence MONEY;
+SELECT @ProjID = ProjID
+FROM Users
+WHERE UserID = @BusinessRules_UserId;
+SELECT @Total = SUM(TotalAMount)
+FROM HourlyRating_Table AE
+WHERE AE.ProjID = @ProjID;
+SELECT @OTExpence = ISNULL(@Total * SUM(OT_Amount) / 100, 0)
+FROM Other_Expences
+WHERE ProjID = @ProjID;
+SELECT @Other_Expence = @OTExpence;
+SELECT @Final = ISNULL(@Other_Expence, 0) + ISNULL(@Total, 0);]]></rule>
+  </businessRules>
+</dataController>

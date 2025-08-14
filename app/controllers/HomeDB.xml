@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="HomeDB" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="UserProfile" type="DataView" label="User Profile">
+      <dataView controller="UserProfile" view="grid1" />
+    </field>
+    <field name="Patient_Chart" type="DataView" label="Patient Chart">
+      <dataView controller="Patient_Chart" view="grid1" />
+    </field>
+    <field name="Patient_Master" type="DataView" label="Patient Master">
+      <dataView controller="Patient_Master" view="HomeRegistraion" />
+    </field>
+    <field name="AppointmentCalenderView" type="DataView" label="Appointment Calender View">
+      <dataView controller="AppointmentCalenderView" view="grid2" />
+    </field>
+    <field name="DoctorYN" type="Int16" label="Doctor YN" computed="true" isVirtual="true">
+      <formula />
+    </field>
+  </fields>
+  <views>
+    <view id="Home" type="Form" label="Home">
+      <categories>
+        <category headerText="Log User" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="UserProfile" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Patient Basic Information" id="c3" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Patient_Master" columns="15">
+              <dataView pageSize="5" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Appointments" id="c4" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="AppointmentCalenderView" columns="15">
+              <dataView showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category id="c2" headerText="Dash board" collapsed="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Patient_Chart" columns="15">
+              <dataView showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" showActionBar="false" />
+            </dataField>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="NormalHome" type="Form" label="Home">
+      <categories>
+        <category id="c1" headerText="Login Details" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="UserProfile" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Dash Board" id="c2">
+          <dataFields>
+            <dataField fieldName="Patient_Chart" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules />
+</dataController>

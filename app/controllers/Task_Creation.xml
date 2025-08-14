@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Task_Creation" conflictDetection="overwriteChanges" label="Task_Creation" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Task_Creation" custom="true">
+      <text><![CDATA[select * from dbo.Task_Creation]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="StoryId" type="Int64" allowNulls="false" isPrimaryKey="true" label="Task#" readOnly="true" />
+    <field name="StoryName" type="String" label="Task Name" length="50" showInSummary="true" allowNulls="false" />
+    <field name="EffortHours" type="Int64" label="Effort Hours(8hours perday)" showInSummary="true" allowNulls="false" causesCalculate="true" />
+    <field name="Status" type="String" label="Status" length="50" showInSummary="true" allowNulls="false" calculated="true">
+      <items style="DropDownList">
+        <item value="In Progress" text="In Progress" />
+        <item value="Completed" text="Completed" />
+        <item value="Blocked" text="Blocked" />
+        <item value="Open" text="Open" />
+      </items>
+    </field>
+    <field name="ProjID" type="Int32" label="Proj#" showInSummary="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="50" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="50" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="StartDate" type="DateTime" allowNulls="false" label="Start Date" causesCalculate="true" />
+    <field name="EndDate" type="DateTime" allowNulls="false" label="End Date" causesCalculate="true" />
+    <field name="AssigneName" type="String" allowNulls="false" label="Assigne Name" contextFields="ProjID=ProjID, IsActive =1" length="150">
+      <items style="Lookup" dataController="Assign_Employees" dataView="grid1" dataTextField="EmployeeName" dataValueField="EmployeeName" copy="AssigneId=EMPID" />
+    </field>
+    <field name="AssigneId" type="String" allowNulls="false" label="Assigne Id" length="150" />
+    <field name="IsActive" type="Int16" label="Is Active" />
+    <field name="SubTask_Details" type="DataView" label="Sub Task Details">
+      <dataView controller="SubTask_Details" view="grid1" filterFields="TaskID" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Story Creation" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none&#xD;&#xA;view-style-calendar-disabled" filter="IsActive = 1" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="StoryName" columns="30" />
+        <dataField fieldName="StartDate" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="EndDate" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="EffortHours" columns="15" />
+        <dataField fieldName="AssigneId" rows="5" hidden="true" />
+        <dataField fieldName="AssigneName" columns="20" />
+        <dataField fieldName="Status" columns="50" />
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="50" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" columns="50" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="IsActive" columns="15" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review  Creation" baseViewId="createForm1">
+      <headerText>Story</headerText>
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Story Creation">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="New Story Creation" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="StoryName" columns="50" />
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="EffortHours" columns="15" textMode="Static" />
+            <dataField fieldName="Status" columns="50" />
+            <dataField fieldName="AssigneName" columns="10" />
+            <dataField fieldName="AssigneId" columns="10" hidden="true" />
+            <dataField fieldName="IsActive" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="LogTasks" type="Grid" commandId="command1" label="Task Creation" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none&#xD;&#xA;view-style-calendar-disabled" filter="IsActive = 1 and AssigneId=@BusinessRules_UserID" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="StoryName" columns="30" />
+        <dataField fieldName="StartDate" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="EndDate" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="EffortHours" columns="15" />
+        <dataField fieldName="AssigneId" rows="5" hidden="true" />
+        <dataField fieldName="AssigneName" columns="20" />
+        <dataField fieldName="Status" columns="50" />
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="50" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" columns="50" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="IsActive" columns="15" />
+      </dataFields>
+    </view>
+    <view id="LogEditForm" type="Form" commandId="command1" label="Task Details">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="StoryName" columns="50" />
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="EffortHours" columns="15" textMode="Static" />
+            <dataField fieldName="Status" columns="50" />
+            <dataField fieldName="AssigneName" columns="10" />
+            <dataField fieldName="AssigneId" columns="10" hidden="true" />
+            <dataField fieldName="IsActive" columns="15" hidden="true" />
+            <dataField fieldName="SubTask_Details" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" whenView="grid1" />
+      <action id="a100" commandName="Select" commandArgument="LogEditForm" whenView="LogTasks" />
+      <action id="a3" commandName="Delete" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="Add Story Creation" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r101" commandName="New" type="Sql" phase="Execute"><![CDATA[SET @StartDate = GETDATE();
+SET @Status = 'Open';
+ SET @IsActive = 1
+]]></rule>
+    <rule id="r100" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[SET @EffortHours= (DATEDIFF(DAY, @StartDate, @EndDate) + 1) * 8
+]]></rule>
+    <rule id="r102" commandName="Delete" type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT *
+    FROM Task_Creation
+    WHERE StoryId = @StoryId
+          AND STATUS != 'Completed' AND IsActive = 1
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Task cannot be deleted until all tasks are completed.';
+    END;
+    ELSE
+    BEGIN
+        UPDATE Task_Creation
+          SET 
+              IsActive = 0
+        WHERE StoryId = @StoryId;
+    END;]]></rule>
+    <rule id="r103" commandName="Insert|Update" type="Sql" phase="Before"><![CDATA[DECLARE @PStarDate DATETIME, @PEdDat DATETIME;
+SELECT @PStarDate = CAST(StartDate AS DATE), 
+       @PEdDat = CAST(EndDate AS DATE)
+FROM Project_Management
+WHERE ProjID = @ProjID;
+--SELECT @PStarDate,@PEdDat
+
+IF CAST(@StartDate AS DATE) NOT BETWEEN @PStarDate AND @PEdDat
+   OR CAST(@EndDate AS DATE) NOT BETWEEN @PStarDate AND @PEdDat
+   OR CAST(@EndDate AS DATE) < CAST(@StartDate AS DATE)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'StartDate,Date Will Between the Start Date And End Date.';
+    END;
+	
+]]></rule>
+  </businessRules>
+</dataController>

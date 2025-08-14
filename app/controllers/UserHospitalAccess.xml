@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="UserHospitalAccess" conflictDetection="overwriteChanges" label="UserHospitalAccess" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[UserHospitalAccess]" custom="true">
+      <text><![CDATA[SELECT * 
+FROM [dbo].[UserHospitalAccess]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="Acc_ID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Acc#" readOnly="true" />
+    <field name="UserID" type="Int32" allowNulls="false" label="User#" showInSummary="true" />
+    <field name="HID" type="Int32" label="Hid" showInSummary="true">
+      <items style="DropDownList" dataController="Hospital_Infromation" dataView="grid1" dataTextField="HID" dataValueField="HID" copy="HospitalName=HospitalName" />
+    </field>
+    <field name="HospitalName" type="String" label="Hospital Name" length="500" showInSummary="true" allowNulls="false">
+      <items style="Lookup" dataController="Hospital_Infromation" dataView="grid1" dataTextField="HospitalName" dataValueField="HospitalName" copy="HID=HID" />
+    </field>
+    <field name="StoreID" type="Int32" label="StoreID" showInSummary="true" contextFields="HID=HID">
+      <items style="DropDownList" dataController="Stores" dataView="grid1" dataTextField="StoreID" dataValueField="StoreID" copy="StoreName=StoreName" />
+    </field>
+    <field name="StoreName" type="String" label="Store Name" length="150" showInSummary="true" contextFields="HID=HID" allowNulls="false">
+      <items style="Lookup" dataController="Stores" dataView="grid1" dataTextField="StoreName" dataValueField="StoreName" copy="StoreID=StoreID" />
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="120" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Assigne Hospital" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="UserID" columns="15" />
+        <dataField fieldName="HID" columns="15" />
+        <dataField fieldName="HospitalName" />
+        <dataField fieldName="StoreID" columns="15" />
+        <dataField fieldName="StoreName" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Information" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Information">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Information" flow="NewColumn">
+          <description><![CDATA[$DefaultNewDescription]]></description>
+          <dataFields>
+            <dataField fieldName="UserID" columns="15" />
+            <dataField fieldName="HID" columns="15" />
+            <dataField fieldName="HospitalName" />
+            <dataField fieldName="StoreID" columns="15" />
+            <dataField fieldName="StoreName" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Insert" type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT *
+    FROM [dbo].[UserHospitalAccess]
+    WHERE [HID] = @HID
+    AND StoreID=@StoreID
+	AND USERID=@USERID
+)
+    BEGIN
+	SET @BusinessRules_PreventDefault = 1;
+    SET @Result_Focus = 'HospitalName,Alredy Exists this User.';
+    END;]]></rule>
+    <rule id="r101" commandName="Update" type="Sql" phase="Before"><![CDATA[DECLARE @HNAME NVARCHAR(50), @SName NVARCHAR(50);
+SELECT @HNAME = [HospitalName], 
+       @SName = StoreName
+FROM [dbo].[UserHospitalAccess]
+WHERE [Acc_ID] = @Acc_ID;
+IF @SName != @StoreName
+    BEGIN
+        IF
+        (
+            SELECT COUNT(StoreName)
+            FROM [dbo].[UserHospitalAccess]
+            WHERE StoreName = @StoreName
+                  AND UserID = @UserID
+        ) > 0
+            BEGIN
+                SET @BusinessRules_PreventDefault = 1;
+                SET @Result_Focus = 'StoreName,Already Exist Cannot Add Duplicate HospitalName.';
+            END;
+    END;]]></rule>
+  </businessRules>
+</dataController>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="LabFlowWB" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="Samplecollected" type="DataView" label="Sample Collection">
+      <dataView controller="LabSampleCollection" view="SampleCollect" />
+    </field>
+    <field name="SampleRejected" type="DataView" label="Sample Rejected">
+      <dataView controller="LabSampleCollection" view="SampleRejected" />
+    </field>
+  </fields>
+  <views>
+    <view id="SampleColected" type="Form" label="SampleCollected/Rejected">
+      <categories>
+        <category headerText="Sample Collected" id="c1" tab="Sample Collected" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Samplecollected" columns="15">
+              <dataView pageSize="10" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Sample Rejected" id="c2" tab="Sample Rejected">
+          <dataFields>
+            <dataField fieldName="SampleRejected" columns="15">
+              <dataView pageSize="10" />
+            </dataField>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+</dataController>

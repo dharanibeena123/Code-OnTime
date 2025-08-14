@@ -1,0 +1,969 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Parameter_Form" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="Patient_Name" type="String" allowNulls="false" label="Patient Name" length="150">
+      <items style="Lookup" dataController="Patient_Master" dataView="grid1" dataTextField="PatientName" dataValueField="PatientName" copy="PatientID=PatientID" />
+    </field>
+    <field name="PatientID" type="Int64" label="Patient ID" />
+    <field name="MR_NO" type="String" label="MR NO" length="50" />
+    <field name="IDNo" type="String" label="IDNo" length="20" />
+    <field name="MobNo" type="Decimal" label="Mob No" />
+    <field name="DoctorID" type="Decimal" label="Doctor ID" />
+    <field name="DoctorName" type="String" label="Doctor Name" length="150" />
+    <field name="Department" type="String" label="Department" length="150" />
+    <field name="Unit" type="String" label="Unit" length="50" />
+    <field name="Visit_Type" type="String" label="Visit Type" length="20" allowNulls="false" contextFields="LookUpTypeID=16" causesCalculate="true">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="Visit_Date" type="DateTime" label="Visit Date" />
+    <field name="ProdCode" type="String" label="Service Code" length="50" allowNulls="false" causesCalculate="true">
+      <items dataView="grid1" copy="ProdName=ProdName" />
+    </field>
+    <field name="ProdName" type="String" label="Prod Name" length="150" />
+    <field name="IsCashYN" type="Int16" label="Is Cash YN" causesCalculate="true">
+      <items style="RadioButtonList">
+        <item value="1" text="Cash Policy" />
+        <item value="2" text="Insurance Policy" />
+      </items>
+    </field>
+    <field name="Policy_Number" type="String" label="Policy Number" length="20" />
+    <field name="Policy_ID" type="Int16" label="Policy ID" />
+    <field name="Vendor_Name" type="String" label="Vendor Name" length="150" />
+    <field name="Sys_Number" type="Decimal" label="Sys Number" />
+    <field name="Class" type="String" label="Class" length="20" />
+    <field name="Start_Date" type="DateTime" label="Start Date" />
+    <field name="End_Date" type="DateTime" label="End Date" />
+    <field name="Total_Payable" type="Decimal" label="Total Payable" causesCalculate="true" />
+    <field name="Net_VAT_Payable" type="Decimal" label="Net VAT Payable" causesCalculate="true" />
+    <field name="Net_Payable" type="Decimal" label="Net Payable" causesCalculate="true" />
+    <field name="Patient_Co_Pay" type="Decimal" label="Patient Co Pay" causesCalculate="true" />
+    <field name="Sponsor_Co_Pay" type="Decimal" label="Sponsor Co Pay" causesCalculate="true" />
+    <field name="Total_Sponsor_Payable" type="Decimal" label="Total Sponsor Payable" causesCalculate="true" />
+    <field name="Sponsor_VAT_Payable" type="Decimal" label="Sponsor VAT Payable" causesCalculate="true" />
+    <field name="Net_Sponsor_Payable" type="Decimal" label="Net Sponsor Payable" causesCalculate="true" />
+    <field name="PaymentMethod" type="String" label="Payment Method" length="50" causesCalculate="true" allowNulls="false">
+      <items style="CheckBoxList">
+        <item value="Cash" text="Cash" />
+        <item value="Card" text="Card" />
+      </items>
+    </field>
+    <field name="Cash_Amount" type="Decimal" label="Cash Amount" causesCalculate="true" allowNulls="false" />
+    <field name="Card_Amount" type="Decimal" label="Card Amount" causesCalculate="true" allowNulls="false" />
+    <field name="Card_No" type="String" label="Card No" length="15" causesCalculate="true" />
+    <field name="Bank_Name" type="String" label="Bank Name" length="50" causesCalculate="true" />
+    <field name="Receipt_No" type="String" label="Receipt No" length="20" causesCalculate="true" />
+    <field name="Expiry_Date" type="DateTime" label="Expiry Date" />
+    <field name="Total_Patient_Payable" type="Decimal" label="Total Patient Payable" causesCalculate="true" />
+    <field name="Patient_VAT_Payable" type="Decimal" label="Patient VAT Payable" causesCalculate="true" />
+    <field name="Patient_Net_Payable" type="Decimal" label="Patient Net Payable" causesCalculate="true" />
+    <field name="Patient_Max_Amt" type="Decimal" label="Patient Max Amt" causesCalculate="true" />
+    <field name="Card_Equpiment" type="String" label="Card Equpiment" length="20" causesCalculate="true">
+      <items style="DropDownList">
+        <item value="Master Card" text="Master Card" />
+        <item value="MADA" text="MADA" />
+        <item value="Americal Express" text="Americal Express" />
+        <item value="VISA" text="VISA" />
+        <item value="STC PAY" text="STC PAY" />
+        <item value="TABBY" text="TABBY" />
+        <item value="TAMARA" text="TAMARA" />
+        <item value="Online Pay" text="Online Pay" />
+      </items>
+    </field>
+    <field name="HID" type="Int16" label="HID" allowNulls="false" contextFields="IsActive=1">
+      <items dataView="grid1" />
+    </field>
+    <field name="ApptID" type="Int64" label="Appt ID" />
+    <field name="Val_Description" type="String" label="Val Description" length="50" />
+    <field name="DataValue" type="Int16" label="Data Value" allowNulls="false" htmlEncode="false">
+      <items style="RadioButtonList">
+        <item value="0" text="&lt;font size=&quot;8&quot;&gt;0-😊&lt;/font&gt;No Hurt" />
+        <item value="6" text="&lt;font size=&quot;8&quot;&gt;6-😟&lt;/font&gt; Hurts Even More" />
+        <item value="2" text="&lt;font size=&quot;8&quot;&gt;2-🙂&lt;/font&gt; Hurts Little Bit" />
+        <item value="8" text="&lt;font size=&quot;8&quot;&gt;8-☹️&lt;/font&gt; Hurts Whole Lot" />
+        <item value="4" text="&lt;font size=&quot;8&quot;&gt;4-😑&lt;/font&gt; Hurts Little More" />
+        <item value="10" text="&lt;font size=&quot;8&quot;&gt;10-😫&lt;/font&gt; Hurts Worst" />
+      </items>
+    </field>
+    <field name="DocID" type="Int64" label="Doc ID" />
+    <field name="VSID" type="Int64" label="VSID" />
+    <field name="Photo" type="Byte[]" label="Photo" />
+    <field name="PhotoFileName" type="String" label="Photo File Name" length="150" />
+    <field name="PhotoContentType" type="String" label="Photo Content Type" length="150" />
+    <field name="PhotoLength" type="Int64" label="Photo Length" />
+    <field name="FromDate" type="DateTime" allowNulls="false" label="From Date" />
+    <field name="ToDate" type="DateTime" allowNulls="false" label="To Date" />
+    <field name="SelectUserName" type="String" allowNulls="false" label="User Name" length="150">
+      <items style="Lookup" dataController="Users" dataView="grid1" dataTextField="UserName" dataValueField="UserName" />
+    </field>
+    <field name="Bill_Disc" type="Decimal" label="Bill Disc" causesCalculate="true" />
+    <field name="UserType" type="Int64" label="User Type" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="1" text="User Wise" />
+        <item value="2" text="All Users" />
+      </items>
+    </field>
+    <field name="Qty" type="Decimal" allowNulls="false" label="Qty" />
+    <field name="Component" type="String" label="Component" length="150" />
+    <field name="Amount" type="Decimal" allowNulls="false" label="Amount" />
+  </fields>
+  <views>
+    <view id="SelectPatient" type="Form" label="Select Patient">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Name" rows="5" />
+            <dataField fieldName="PatientID" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="VisitList" type="Form" label="Create Visit">
+      <categories>
+        <category headerText="Patient Details" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Name" columns="50" textMode="Static" tag="lookup-details-hidden" />
+            <dataField fieldName="PatientID" columns="15" hidden="true" />
+            <dataField fieldName="MR_NO" columns="50" textMode="Static" />
+            <dataField fieldName="IDNo" columns="20" textMode="Static" />
+            <dataField fieldName="MobNo" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Doctor Details" id="c2" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="DoctorID" columns="15" textMode="Static" />
+            <dataField fieldName="DoctorName" columns="50" textMode="Static" />
+            <dataField fieldName="Department" columns="50" textMode="Static" />
+            <dataField fieldName="Unit" columns="50" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Service Details" id="c3" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Visit_Type" columns="20" />
+            <dataField fieldName="Visit_Date" columns="10" />
+            <dataField fieldName="ProdCode" columns="50" />
+            <dataField fieldName="ProdName" columns="50" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Policy Details" id="c4" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="IsCashYN" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Plan Information" id="c5" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Policy_Number" columns="20" />
+            <dataField fieldName="Policy_ID" columns="15" />
+            <dataField fieldName="Vendor_Name" rows="5" />
+            <dataField fieldName="Sys_Number" columns="15" />
+            <dataField fieldName="Class" columns="20" />
+            <dataField fieldName="Start_Date" columns="10" />
+            <dataField fieldName="End_Date" columns="10" />
+          </dataFields>
+          <visibility>
+            <expression test="[IsCashYN]=='Insurance Policy'" type="ClientScript" />
+          </visibility>
+        </category>
+        <category headerText="Net Payable" id="c6" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Co-Pays" id="c7" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Sponsor_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Max_Amt" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Patient Co-Payable" id="c8" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Patient_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Sponsor Co-Payable" id="c9" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Total_Sponsor_Payable" columns="15" />
+            <dataField fieldName="Sponsor_VAT_Payable" columns="15" />
+            <dataField fieldName="Net_Sponsor_Payable" columns="15" />
+          </dataFields>
+          <visibility>
+            <expression test="[IsCashYN]==2" type="ClientScript" />
+          </visibility>
+        </category>
+        <category headerText="Payment Method" id="c10" wrap="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="PaymentMethod" columns="20" />
+          </dataFields>
+        </category>
+        <category id="c11" wrap="true" floating="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Cash_Amount" columns="15" />
+            <dataField fieldName="Card_Amount" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Card Details" id="c12" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Card_No" columns="15" />
+            <dataField fieldName="Bank_Name" columns="50" />
+            <dataField fieldName="Receipt_No" columns="20" />
+            <dataField fieldName="Expiry_Date" columns="10" />
+            <dataField fieldName="Card_Equpiment" columns="20" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="ApptID" columns="15" hidden="true" />
+          </dataFields>
+          <visibility>
+            <expression test="[PaymentMethod]=='Card' || [PaymentMethod]=='Cash,Card' || [PaymentMethod]=='Card,Cash' " type="ClientScript" />
+          </visibility>
+        </category>
+      </categories>
+    </view>
+    <view id="PainScale" type="Form" label="Pain Scale">
+      <categories>
+        <category headerText="Select Value" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Val_Description" columns="50" textMode="Static" />
+            <dataField fieldName="DocID" columns="15" hidden="true" />
+            <dataField fieldName="VSID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c2" wrap="true">
+          <dataFields>
+            <dataField fieldName="DataValue" columns="4" rows="2" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Payment" type="Form" label="Create Visit">
+      <categories>
+        <category headerText="Net Payable" id="c6" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Total_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Co-Pays" id="c7" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Sponsor_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Max_Amt" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Patient Co-Payable" id="c8" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Patient_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Sponsor Co-Payable" id="c9" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Total_Sponsor_Payable" columns="15" />
+            <dataField fieldName="Sponsor_VAT_Payable" columns="15" />
+            <dataField fieldName="Net_Sponsor_Payable" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Payment Method" id="c10" wrap="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="PaymentMethod" columns="20" />
+          </dataFields>
+        </category>
+        <category id="c11" wrap="true" floating="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Cash_Amount" columns="15" />
+            <dataField fieldName="Card_Amount" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Card Details" id="c12" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Card_No" columns="15" />
+            <dataField fieldName="Bank_Name" columns="50" />
+            <dataField fieldName="Receipt_No" columns="20" />
+            <dataField fieldName="Expiry_Date" columns="10" />
+            <dataField fieldName="Card_Equpiment" columns="20" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="ApptID" columns="15" hidden="true" />
+          </dataFields>
+          <visibility>
+            <expression test="[PaymentMethod]=='Card' || [PaymentMethod]=='Cash,Card' || [PaymentMethod]=='Card,Cash' " type="ClientScript" />
+          </visibility>
+        </category>
+      </categories>
+    </view>
+    <view id="RunReport" type="Form" label="Run Report">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="SelectUserName" rows="5" hidden="true" />
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="InvtoColl" type="Form" label="Invoice Details">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Bill_Disc" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Net Payable" id="c6" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Co-Pays" id="c7" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Sponsor_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Max_Amt" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Patient Co-Payable" id="c8" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Patient_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Sponsor Co-Payable" id="c9" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Total_Sponsor_Payable" columns="15" />
+            <dataField fieldName="Sponsor_VAT_Payable" columns="15" />
+            <dataField fieldName="Net_Sponsor_Payable" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Payment Method" id="c10" wrap="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="PaymentMethod" columns="20" />
+          </dataFields>
+        </category>
+        <category id="c11" wrap="true" floating="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Cash_Amount" columns="15" />
+            <dataField fieldName="Card_Amount" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Card Details" id="c12" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Card_No" columns="15" />
+            <dataField fieldName="Bank_Name" columns="50" />
+            <dataField fieldName="Receipt_No" columns="20" />
+            <dataField fieldName="Expiry_Date" columns="10" />
+            <dataField fieldName="Card_Equpiment" columns="20" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="ApptID" columns="15" hidden="true" />
+          </dataFields>
+          <visibility>
+            <expression test="[PaymentMethod]=='Card' || [PaymentMethod]=='Cash,Card' || [PaymentMethod]=='Card,Cash' " type="ClientScript" />
+          </visibility>
+        </category>
+      </categories>
+    </view>
+    <view id="CollectionPay" type="Form" label="Invoice Details">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Bill_Disc" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Net Payable" id="c6" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Co-Pays" id="c7" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Sponsor_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Max_Amt" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Patient Co-Payable" id="c8" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Patient_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Sponsor Co-Payable" id="c9" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Total_Sponsor_Payable" columns="15" />
+            <dataField fieldName="Sponsor_VAT_Payable" columns="15" />
+            <dataField fieldName="Net_Sponsor_Payable" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Payment Method" id="c10" wrap="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="PaymentMethod" columns="20" />
+          </dataFields>
+        </category>
+        <category id="c11" wrap="true" floating="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Cash_Amount" columns="15" />
+            <dataField fieldName="Card_Amount" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Card Details" id="c12" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Card_No" columns="15" />
+            <dataField fieldName="Bank_Name" columns="50" />
+            <dataField fieldName="Receipt_No" columns="20" />
+            <dataField fieldName="Expiry_Date" columns="10" />
+            <dataField fieldName="Card_Equpiment" columns="20" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="ApptID" columns="15" hidden="true" />
+          </dataFields>
+          <visibility>
+            <expression test="[PaymentMethod]=='Card' || [PaymentMethod]=='Cash,Card' || [PaymentMethod]=='Card,Cash' " type="ClientScript" />
+          </visibility>
+        </category>
+      </categories>
+    </view>
+    <view id="UserWIseReport" type="Form" label="Run Report">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="UserType" columns="15" />
+            <dataField fieldName="SelectUserName" columns="50">
+              <visibility>
+                <expression test="[UserType]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="SelectHospital" type="Form" label="Select Hospital">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="HID" columns="15">
+              <headerText>Hospital</headerText>
+            </dataField>
+            <dataField fieldName="DocID" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="CollPay" type="Form" label="Invoice Details">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Bill_Disc" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Net Payable" id="c6" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Co-Pays" id="c7" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Patient_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Sponsor_Co_Pay" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Max_Amt" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Patient Co-Payable" id="c8" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Total_Patient_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_VAT_Payable" columns="15" textMode="Static" />
+            <dataField fieldName="Patient_Net_Payable" columns="15" textMode="Static" />
+          </dataFields>
+        </category>
+        <category headerText="Sponsor Co-Payable" id="c9" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Total_Sponsor_Payable" columns="15" />
+            <dataField fieldName="Sponsor_VAT_Payable" columns="15" />
+            <dataField fieldName="Net_Sponsor_Payable" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Payment Method" id="c10" wrap="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="PaymentMethod" columns="20" />
+          </dataFields>
+        </category>
+        <category id="c11" wrap="true" floating="true" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Cash_Amount" columns="15" />
+            <dataField fieldName="Card_Amount" columns="15" />
+          </dataFields>
+        </category>
+        <category headerText="Card Details" id="c12" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Card_No" columns="15" />
+            <dataField fieldName="Bank_Name" columns="50" />
+            <dataField fieldName="Receipt_No" columns="20" />
+            <dataField fieldName="Expiry_Date" columns="10" />
+            <dataField fieldName="Card_Equpiment" columns="20" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="ApptID" columns="15" hidden="true" />
+          </dataFields>
+          <visibility>
+            <expression test="[PaymentMethod]=='Card' || [PaymentMethod]=='Cash,Card' || [PaymentMethod]=='Card,Cash' " type="ClientScript" />
+          </visibility>
+        </category>
+      </categories>
+    </view>
+    <view id="Add_Qty" type="Form" label="Add Qty">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Qty" columns="15" />
+            <dataField fieldName="Component" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Add_Amount" type="Form" label="Add Amount">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Amount" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute" view="SelectPatient"><![CDATA[--SET @PatientID=@Session_PatientID
+
+--SELECT @Patient_Name=PatientName
+--FROM Patient_Master
+--WHERE PatientID=@PatientID
+
+
+]]></rule>
+    <rule id="r101" commandName="New" type="Sql" phase="Execute" view="VisitList"><![CDATA[SELECT @PatientID = PatientID, 
+       @Patient_Name = PatientName, 
+       @MR_NO = MR_NO, 
+       @IDNo = IDNo, 
+       @DoctorID=DoctorID, 
+       @DoctorName=DoctorName, 
+       @Department=Department, 
+       @Unit=Unit,
+	   @HID=HID,
+	   @ApptID=ApptID
+FROM Appointment_History
+WHERE ApptID = @Context_ApptID
+
+SET @Visit_Date=GETDATE()
+
+SET @IsCashYN=1
+
+
+IF EXISTS
+(
+    SELECT *
+    FROM Visit_Master
+    WHERE PatientID = @PatientID
+          AND DoctorID = @DoctorID
+          AND Visit_Type = 'First Visit'
+)
+    BEGIN
+        SET @Visit_Type = 'Follow Up';
+    END
+	ELSE 
+BEGIN
+ SET @Visit_Type = 'First Visit'
+END 
+SELECT @Visit_Type]]></rule>
+    <rule id="r102" commandName="Calculate" view="VisitList" type="Sql" phase="Execute"><![CDATA[DECLARE @Unite_Price MONEY, @ProdCategory NVARCHAR(50), @VATCode INT, @VATRate MONEY, @Nationality NVARCHAR(50);
+IF EXISTS
+(
+    SELECT ISNULL(Visit_Type, '')
+    FROM Visit_Master
+    WHERE PatientID = @PatientID
+          AND DoctorID = @DoctorID
+          AND Visit_Type = 'First Visit'
+)
+    BEGIN
+        SET @Visit_Type = 'Follow Up';
+    END;
+    ELSE
+    BEGIN
+        SET @Visit_Type = 'First Visit';
+    END;
+
+/**/
+
+SELECT @ProdCode = ProdCode, 
+       @ProdName = ProdName, 
+       @ProdCategory = ProdCategory
+FROM [dbo].[Assigne_Visits]
+WHERE DoctorID = @DoctorID
+      AND Visit_Type = @Visit_Type;
+
+/**/
+
+SELECT @Nationality = Nationality
+FROM Patient_Master
+WHERE PatientID = @PatientID;
+
+/**/
+
+SELECT @Unite_Price = Unite_Price
+FROM Product_Master
+WHERE ProdCode = @ProdCode;
+
+/**/
+
+SELECT @VATCode = VATCode, 
+       @VATRate = VATRate
+FROM Category_Master
+WHERE CatName = @ProdCategory;
+
+/**/
+
+IF @Visit_Type = 'First Visit'
+    BEGIN
+        SET @Total_Payable = ISNULL(@Unite_Price, 0);
+        SET @Net_VAT_Payable = ISNULL(IIF(@Nationality = 'Saudi Arabia', 0, @VATRate), 0);
+        SET @Net_Payable = ISNULL(@Total_Payable, 0) + ISNULL(@Net_VAT_Payable, 0);
+        IF @IsCashYN = 1
+            BEGIN
+                SET @Patient_Co_Pay = 100;
+                SET @Sponsor_Co_Pay = 0;
+                SET @Total_Patient_Payable = @Total_Payable;
+                SET @Patient_VAT_Payable = @Net_VAT_Payable;
+                SET @Patient_Net_Payable = @Net_Payable;
+                SET @Total_Sponsor_Payable = 0;
+                SET @Sponsor_VAT_Payable = 0;
+                SET @Net_Sponsor_Payable = 0;
+            END;
+    END;
+
+/**/
+
+IF @Visit_Type = 'FOllow Up'
+    BEGIN
+        SET @Total_Payable = 0;
+        SET @Net_VAT_Payable = 0;
+        SET @Net_Payable = 0;
+        IF @IsCashYN = 1
+            BEGIN
+                SET @Patient_Co_Pay = 100;
+                SET @Sponsor_Co_Pay = 0;
+                SET @Total_Patient_Payable = @Total_Payable;
+                SET @Patient_VAT_Payable = @Net_VAT_Payable;
+                SET @Patient_Net_Payable = @Net_Payable;
+                SET @Total_Sponsor_Payable = 0;
+                SET @Sponsor_VAT_Payable = 0;
+                SET @Net_Sponsor_Payable = 0;
+            END;
+    END;
+
+/**/
+
+IF @Arguments_Trigger = 'PaymentMethod'
+   OR @Arguments_Trigger = 'Cash_Amount'
+    BEGIN
+        IF CHARINDEX('Cash', @PaymentMethod) > 0
+           AND CHARINDEX('Card', @PaymentMethod) = 0
+            BEGIN
+
+                /**/
+
+                IF @Cash_Amount > @Patient_Net_Payable
+                    BEGIN
+                        SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+                    ELSE
+                    BEGIN
+                        SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+            END;
+
+        /**/
+
+        IF CHARINDEX(@PaymentMethod, 'Card') > 0
+           AND CHARINDEX(@PaymentMethod, 'Cash') = 0
+            BEGIN
+                SET @Card_Amount = ISNULL(@Patient_Net_Payable, 0);
+                SET @Cash_Amount = 0;
+            END;
+
+        /**/
+
+        IF CHARINDEX('Card', @PaymentMethod) > 0
+           AND CHARINDEX('Cash', @PaymentMethod) > 0
+            BEGIN
+                IF @Cash_Amount > 0
+                    BEGIN
+                        SET @Card_Amount = @Patient_Net_Payable - @Cash_Amount;
+                    END;
+            END;
+        IF @Patient_Net_Payable > (@Card_Amount + @Cash_Amount)
+            BEGIN
+                SET @BusinessRules_PreventDefault = 1;
+                SET @Result_Focus = 'Cash_Amount,Amount Greate than Net Amount.';
+                SET @Card_Amount = @Patient_Net_Payable - @Cash_Amount;
+            END;
+    END;]]></rule>
+    <rule id="r104" commandName="New" view="PainScale" type="Sql" phase="Execute"><![CDATA[SET @Val_Description=@Context_Val_Description
+SET @DocID=@Context_DocID
+SET @VSID=@Context_VSID
+]]></rule>
+    <rule id="r105" commandName="New" view="Payment" type="Sql" phase="Execute"><![CDATA[SELECT @Total_Payable=SUM(Line_Total), 
+       @Net_VAT_Payable=SUM(Line_Tax_Amt), 
+       @Net_Payable=SUM(Line_Net), 
+       @Total_Patient_Payable=SUM(Total_Patient_Payable), 
+       @Patient_VAT_Payable=SUM(Patient_VAT_Payable), 
+       @Patient_Net_Payable=SUM(Patient_Net_Payable),
+	   @Total_Sponsor_Payable=0,
+	   @Sponsor_VAT_Payable=0,
+	   @Net_Sponsor_Payable=0
+FROM FIN_Lines
+WHERE DocID = @Context_DocID
+AND Line_Type='Service Order'
+AND PaidYN=0]]></rule>
+    <rule id="r106" commandName="Calculate" view="Payment" type="Sql" phase="Execute"><![CDATA[IF @Arguments_Trigger = 'PaymentMethod'
+   OR @Arguments_Trigger = 'Cash_Amount'
+    BEGIN
+        IF CHARINDEX('Cash', @PaymentMethod) > 0
+           AND CHARINDEX('Card', @PaymentMethod) = 0
+            BEGIN
+
+                /**/
+
+                IF @Cash_Amount > @Patient_Net_Payable
+                    BEGIN
+                        
+                        
+					    SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+                    ELSE
+                    BEGIN
+                        SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+            END;
+
+        /**/
+
+        IF CHARINDEX(@PaymentMethod, 'Card') > 0
+           AND CHARINDEX(@PaymentMethod, 'Cash') = 0
+            BEGIN
+                SET @Card_Amount = ISNULL(@Patient_Net_Payable, 0);
+                SET @Cash_Amount = 0;
+				
+            END;
+
+        /**/
+
+        IF CHARINDEX('Card', @PaymentMethod) > 0
+           AND CHARINDEX('Cash', @PaymentMethod) > 0
+            BEGIN
+                IF @Cash_Amount > 0
+                    BEGIN
+                        SET @Card_Amount = @Patient_Net_Payable - @Cash_Amount;
+						
+                    END;
+            END;
+			
+    END;]]></rule>
+    <rule id="r107" commandName="New" view="InvtoColl" type="Sql" phase="Execute"><![CDATA[SELECT @Total_Payable=SUM(Line_Total), 
+       @Net_VAT_Payable=SUM(Line_Tax_Amt), 
+       @Net_Payable=SUM(Line_Net), 
+       @Total_Patient_Payable=SUM(Total_Patient_Payable), 
+       @Patient_VAT_Payable=SUM(Patient_VAT_Payable), 
+       @Patient_Net_Payable=SUM(Patient_Net_Payable),
+	   @Total_Sponsor_Payable=0,
+	   @Sponsor_VAT_Payable=0,
+	   @Net_Sponsor_Payable=0
+FROM [dbo].[FINCollection_Lines]
+WHERE ColID = @Context_ColID
+--AND Line_Type='Service Order'
+AND PaidYN=0]]></rule>
+    <rule id="r108" commandName="Calculate" view="InvtoColl" type="Sql" phase="Execute"><![CDATA[DECLARE @Unite_Price MONEY, @VATCode INT, @VATRate MONEY, @Nationality NVARCHAR(50);
+
+
+        SELECT @Nationality = Nationality
+        FROM Patient_Master
+        WHERE PatientID = @PatientID;
+
+        /**/
+
+        --SELECT @VATCode = VATCode, 
+        --       @VATRate = VATRate
+        --FROM Category_Master
+        --WHERE CatName = @Service_Category;
+
+        /**/
+
+        --SET @Line_Total = @Qty * @Unit_Price;
+       -- SET @Line_Tax_Amt = ISNULL(IIF(@Nationality = 'Saudi Arabia', 0, @VATRate), 0);
+        --SET @Line_Net = ISNULL(@Line_Total, 0) + ISNULL(@Line_Tax_Amt, 0);
+       -- SET @Patient_Co_Pay = 100;
+        --SET @Sponsor_Co_Pay = 0;
+        SET @Total_Patient_Payable = @Total_Payable-ISNULL(@Bill_Disc,0);
+        --SET @Patient_VAT_Payable = @Line_Tax_Amt;
+        SET @Patient_Net_Payable = @Net_Payable - ISNULL(@Bill_Disc,0);
+        SET @Total_Sponsor_Payable = 0;
+        SET @Sponsor_VAT_Payable = 0;
+        SET @Net_Sponsor_Payable = 0;
+
+/**/
+
+IF @Arguments_Trigger = 'PaymentMethod'
+   OR @Arguments_Trigger = 'Cash_Amount'
+    BEGIN
+        IF CHARINDEX('Cash', @PaymentMethod) > 0
+           AND CHARINDEX('Card', @PaymentMethod) = 0
+            BEGIN
+
+                /**/
+
+                IF @Cash_Amount > @Patient_Net_Payable
+                    BEGIN
+                        
+                        
+					    SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+                    ELSE
+                    BEGIN
+                        SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+            END;
+
+        /**/
+
+        IF CHARINDEX(@PaymentMethod, 'Card') > 0
+           AND CHARINDEX(@PaymentMethod, 'Cash') = 0
+            BEGIN
+                SET @Card_Amount = ISNULL(@Patient_Net_Payable, 0);
+                SET @Cash_Amount = 0;
+				
+            END;
+
+        /**/
+
+        IF CHARINDEX('Card', @PaymentMethod) > 0
+           AND CHARINDEX('Cash', @PaymentMethod) > 0
+            BEGIN
+                IF @Cash_Amount > 0
+                    BEGIN
+                        SET @Card_Amount = @Patient_Net_Payable - @Cash_Amount;
+						
+                    END;
+            END;
+			
+    END;
+]]></rule>
+    <rule id="r109" commandName="New" view="CollPay" type="Sql" phase="Execute"><![CDATA[SELECT @Total_Payable=SUM(Req_AMt), 
+       @Net_VAT_Payable=ISNULL(SUM(Line_Tax_Amt),0), 
+       @Net_Payable=@Total_Payable, 
+       @Total_Patient_Payable=@Net_Payable, 
+       @Patient_VAT_Payable=ISNULL(@Net_VAT_Payable,0), 
+       @Patient_Net_Payable=ISNULL(@Net_Payable,0),
+	   @Total_Sponsor_Payable=0,
+	   @Sponsor_VAT_Payable=0,
+	   @Net_Sponsor_Payable=0
+FROM [dbo].[FINCollection_Lines]
+WHERE ColID = @Context_ColID
+--AND Line_Type='Service Order'
+AND PaidYN=0]]></rule>
+    <rule id="r110" commandName="Calculate" view="CollPay" type="Sql" phase="Execute"><![CDATA[DECLARE @Unite_Price MONEY, @VATCode INT, @VATRate MONEY, @Nationality NVARCHAR(50);
+
+
+        SELECT @Nationality = Nationality
+        FROM Patient_Master
+        WHERE PatientID = @PatientID;
+
+        /**/
+
+       --SELECT @VATCode = VATCode, 
+       --       @VATRate = VATRate
+       --FROM Category_Master
+       --WHERE CatName = @Service_Category;
+
+        /**/
+
+
+       --SET @Line_Tax_Amt = ISNULL(IIF(@Nationality = 'Saudi Arabia', 0, @VATRate), 0);
+
+        SET @Total_Patient_Payable = @Total_Payable-ISNULL(@Bill_Disc,0);
+        --SET @Patient_VAT_Payable = @Line_Tax_Amt;
+        SET @Patient_Net_Payable = @Net_Payable - ISNULL(@Bill_Disc,0);
+        SET @Total_Sponsor_Payable = 0;
+        SET @Sponsor_VAT_Payable = 0;
+        SET @Net_Sponsor_Payable = 0;
+
+/**/
+
+IF @Arguments_Trigger = 'PaymentMethod'
+   OR @Arguments_Trigger = 'Cash_Amount'
+    BEGIN
+        IF CHARINDEX('Cash', @PaymentMethod) > 0
+           AND CHARINDEX('Card', @PaymentMethod) = 0
+            BEGIN
+
+                /**/
+
+                IF @Cash_Amount > @Patient_Net_Payable
+                    BEGIN
+                        
+                        
+					    SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+                    ELSE
+                    BEGIN
+                        SET @Cash_Amount = @Patient_Net_Payable;
+                        SET @Card_Amount = 0;
+                    END;
+            END;
+
+        /**/
+
+        IF CHARINDEX(@PaymentMethod, 'Card') > 0
+           AND CHARINDEX(@PaymentMethod, 'Cash') = 0
+            BEGIN
+                SET @Card_Amount = ISNULL(@Patient_Net_Payable, 0);
+                SET @Cash_Amount = 0;
+				
+            END;
+
+        /**/
+
+        IF CHARINDEX('Card', @PaymentMethod) > 0
+           AND CHARINDEX('Cash', @PaymentMethod) > 0
+            BEGIN
+                IF @Cash_Amount > 0
+                    BEGIN
+                        SET @Card_Amount = @Patient_Net_Payable - @Cash_Amount;
+						
+                    END;
+            END;
+			
+    END;
+]]></rule>
+    <rule id="r111" commandName="New" type="Sql" phase="Execute" view="Add_Qty"><![CDATA[SET @Qty=0
+SET @Component=@Context_Component]]></rule>
+    <rule id="r103" commandName="New" type="Sql" phase="Execute" view="SelectHospital"><![CDATA[SET @DocID=@Context_DocID
+
+
+
+]]></rule>
+  </businessRules>
+  <actions />
+</dataController>

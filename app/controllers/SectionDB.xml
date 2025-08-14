@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="SectionDB" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="LogUserVC" type="String" label="👤 " computed="true" isVirtual="true" length="5000" htmlEncode="false" />
+    <field name="Sectionsgrid1" type="DataView" label="Sections">
+      <dataView controller="Sections" view="grid1" />
+    </field>
+  </fields>
+  <views>
+    <view id="Sections" type="Form" label="Sections">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="LogUserVC" columns="50" textMode="Static" />
+          </dataFields>
+          <description />
+        </category>
+        <category id="c2" headerText="Sections">
+          <dataFields>
+            <dataField fieldName="Sectionsgrid1" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute"><![CDATA[DECLARE @NAME NVARCHAR(150), @Email NVARCHAR(20), @Joining_Date DATETIME, @Emp_Position NVARCHAR(50);
+SELECT @NAME =UserName 
+FROM [dbo].[Users]
+WHERE UserID = @BusinessRules_UserId;
+SET @LogUserVC = '<p style="color:blue; font-weight: bold; font-size:13px;">' + 'Login User' + '  --  ' + @NAME + '</p>';]]></rule>
+  </businessRules>
+</dataController>

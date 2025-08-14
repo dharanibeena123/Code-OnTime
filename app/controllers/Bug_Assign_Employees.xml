@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Bug_Assign_Employees" label="Bug_Assign_Employees" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Assigne_Employees]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [dbo].[Assigne_Employees]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="AsignID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Asign ID" readOnly="true" />
+    <field name="ProjID" type="Int32" allowNulls="false" label="Proj#" showInSummary="true" />
+    <field name="EMPID" type="Int64" label="Empid" showInSummary="true" allowNulls="false" isPrimaryKey="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" allowNulls="false">
+      <items copy="EMPID=UserID&#xD;&#xA;Emp_Position=Emp_Position" style="Lookup" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" />
+    </field>
+    <field name="Emp_Position" type="String" label="Employee Position" length="50" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" />
+    <field name="IsActive" type="Int16" label="IsActive" />
+    <field name="AccessYN" type="Int64" label="Access YN" computed="true" isVirtual="true">
+      <formula>SELECT AM.AccessYN
+FROM [dbo].[UserRoles] UR
+     INNER JOIN Users U ON UR.UserID = U.UserID
+     INNER JOIN Access_Menu AM ON AM.GroupID = U.GroupID
+                                  AND AM.AccessMenuName = 'ProjectManagement'
+WHERE UR.UserID = @BusinessRules_UserID
+      AND UR.RoleName = 'ProjectManagement'</formula>
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Assigne Employees" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive = 1 AND EMPID != @BusinessRules_UserID" showInSelector="false" sortExpression="AsignID desc">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+        <dataField fieldName="AsignID" columns="15" hidden="true" />
+        <dataField fieldName="EMPID" columns="15" hidden="true" />
+        <dataField fieldName="EmployeeName" />
+        <dataField fieldName="Emp_Position" columns="50" />
+        <dataField fieldName="CreatedBy" rows="5" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="AccessYN" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules />
+</dataController>

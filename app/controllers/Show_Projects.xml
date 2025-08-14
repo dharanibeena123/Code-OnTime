@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Show_Projects" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="ProjectId" type="Int16" label="Project Id">
+      <items style="DropDownList" dataController="Project_Management" dataView="grid1" dataTextField="ProjID" dataValueField="ProjID" />
+    </field>
+    <field name="ProjectName" type="String" label="Project Name" length="50">
+      <items style="DropDownList" dataController="Project_Management" dataView="grid1" dataTextField="Project_Name" dataValueField="Project_Name" />
+    </field>
+  </fields>
+</dataController>

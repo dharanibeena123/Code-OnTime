@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Learning" conflictDetection="overwriteChanges" label="Learning" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Learning" custom="true">
+      <text><![CDATA[select  * from dbo.Learning]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="Id" type="Int64" allowNulls="false" label="Id" showInSummary="true" isPrimaryKey="true" />
+    <field name="Description" type="String" label="Description" length="50" showInSummary="true" allowNulls="false" />
+    <field name="DateType" type="String" label="Date Type" length="50" showInSummary="true" causesCalculate="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Day" text="Day" />
+        <item value="week" text="week" />
+        <item value="Month" text="Month" />
+        <item value="Year" text="Year" />
+      </items>
+    </field>
+    <field name="StartDate" type="DateTime" label="Start Date" showInSummary="true" causesCalculate="true" allowNulls="false" />
+    <field name="EndDate" type="DateTime" label="End Date" showInSummary="true" causesCalculate="true" allowNulls="false" />
+    <field name="DatePeriod" type="Int64" label="Date Period" causesCalculate="true" allowNulls="false" />
+    <field name="CreatedBy" type="String" label="Created By" length="50" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="50" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="WeekDays" type="String" label="Date Period" computed="true" isVirtual="true">
+      <formula>Cast(DatePeriod as Nvarchar)+' - '+DateType</formula>
+    </field>
+    <field name="WorkStartTime" type="DateTime" label="Work Start Time" />
+    <field name="WorkEndTime" type="DateTime" label="Work End Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Learning">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Id" columns="15" hidden="true" />
+        <dataField fieldName="Description" columns="50" />
+        <dataField fieldName="WeekDays" columns="30" />
+        <dataField fieldName="DateType" columns="50" hidden="true" />
+        <dataField fieldName="StartDate" columns="10" />
+        <dataField fieldName="EndDate" columns="10" />
+        <dataField fieldName="DatePeriod" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="50" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" columns="50" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Learning" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Add Learning">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Learning Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Id" columns="15" hidden="true" />
+            <dataField fieldName="Description" columns="50" />
+            <dataField fieldName="DateType" columns="50" />
+            <dataField fieldName="DatePeriod" columns="15" />
+            <dataField fieldName="StartDate" columns="10" textMode="Static" />
+            <dataField fieldName="EndDate" columns="10" textMode="Static" />
+            <dataField fieldName="WorkStartTime" columns="15" dataFormatString="t" />
+            <dataField fieldName="WorkEndTime" columns="15" dataFormatString="t" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" columns="50" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" columns="50" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="ADD LEARNING" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[
+
+SET @StartDate = GetDate()]]></rule>
+    <rule id="r101" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[SET @EndDate=CASE
+    WHEN @DateType = 'Days'       THEN DATEADD(DAY, @DatePeriod, @StartDate)
+    WHEN @DateType = 'Week'       THEN DATEADD(WEEK, @DatePeriod, @StartDate)
+    WHEN @DateType = 'Month'      THEN DATEADD(MONTH, @DatePeriod, @StartDate)
+    WHEN @DateType = 'Year'       THEN DATEADD(YEAR, @DatePeriod, @StartDate)
+END;]]></rule>
+  </businessRules>
+</dataController>

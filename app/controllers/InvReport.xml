@@ -1,0 +1,200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="InvReport" conflictDetection="overwriteChanges" label="InvReport" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" custom="true">
+      <text><![CDATA[SELECT *
+FROM dbo.InvReport]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="EmployeeNo" type="Int64" label="Employee No" showInSummary="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" />
+    <field name="EMPID" type="Int32" label="Empid" showInSummary="true" />
+    <field name="Customer_Name" type="String" label="Customer Name" length="50" showInSummary="true" />
+    <field name="HSN" type="String" label="Hsn" length="50" showInSummary="true" />
+    <field name="Advance" type="Int64" label="Advance" />
+    <field name="Hourly_Rating" type="Int64" label="Hourly Rating" />
+    <field name="H_Hour" type="Int32" label="H Hour" />
+    <field name="TotalAmount" type="Decimal" label="Total Amount" />
+    <field name="Total" type="Decimal" label="Total" />
+    <field name="Other_Expences" type="Decimal" label="Other Expences" />
+    <field name="Final" type="Decimal" label="Final" />
+    <field name="ProjID" type="Int32" label="Proj#" />
+    <field name="Project_Name" type="String" label="Project Name" length="150" />
+    <field name="StartDate" type="DateTime" label="Start Date" />
+    <field name="EndDate" type="DateTime" label="End Date" />
+    <field name="InvoiceDate" type="DateTime" label="Invoice Date" />
+    <field name="Invoice_NO" type="String" label="Invoice NO" length="66" />
+    <field name="OT_Description" type="String" label="OT Description" length="50" />
+    <field name="OT_Amount" type="Decimal" label="OT Amount" />
+    <field name="Value_Amount" type="Decimal" label="Value Amount" />
+    <field name="type" type="Int32" allowNulls="false" label="Type" />
+    <field name="CompanyName" type="String" label="Company Name" length="50" />
+    <field name="CompanyURL" type="String" label="Company URL" length="50" />
+    <field name="GSTNo" type="Int64" label="GST No" />
+    <field name="PhoneNo" type="Int64" label="Phone No" />
+    <field name="Email" type="String" label="Email" length="50" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Inv Report" filter="ProjID=(SELECT ProjID&#xD;&#xA;FROM USERS&#xD;&#xA;WHERE UserID = 1)" reportTemplate="true">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="type" columns="15" />
+        <dataField fieldName="EmployeeNo" columns="15" />
+        <dataField fieldName="EmployeeName" />
+        <dataField fieldName="EMPID" columns="15" />
+        <dataField fieldName="Customer_Name" columns="50" />
+        <dataField fieldName="HSN" columns="50" />
+        <dataField fieldName="Advance" columns="15" />
+        <dataField fieldName="Hourly_Rating" columns="15" />
+        <dataField fieldName="H_Hour" columns="15" />
+        <dataField fieldName="TotalAmount" columns="15" />
+        <dataField fieldName="Total" columns="15" />
+        <dataField fieldName="Other_Expences" columns="15" />
+        <dataField fieldName="Final" columns="15" />
+        <dataField fieldName="ProjID" columns="15" />
+        <dataField fieldName="Project_Name" />
+        <dataField fieldName="StartDate" columns="10" />
+        <dataField fieldName="EndDate" columns="10" />
+        <dataField fieldName="InvoiceDate" columns="10" />
+        <dataField fieldName="Invoice_NO" />
+        <dataField fieldName="OT_Description" columns="50" />
+        <dataField fieldName="OT_Amount" dataFormatString="c" columns="15" />
+        <dataField fieldName="Value_Amount" columns="15" />
+        <dataField fieldName="CompanyName" columns="50" />
+        <dataField fieldName="CompanyURL" columns="50" />
+        <dataField fieldName="GSTNo" columns="15" />
+        <dataField fieldName="PhoneNo" columns="15" />
+        <dataField fieldName="Email" columns="50" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Inv Report">
+      <headerText>$DefaultEditViewDescription</headerText>
+      <categories>
+        <category id="c1" headerText="Inv Report" flow="NewColumn">
+          <description><![CDATA[$DefaultEditDescription]]></description>
+          <dataFields>
+            <dataField fieldName="EmployeeNo" columns="15" />
+            <dataField fieldName="EmployeeName" />
+            <dataField fieldName="EMPID" columns="15" />
+            <dataField fieldName="Customer_Name" columns="50" />
+            <dataField fieldName="HSN" columns="50" />
+            <dataField fieldName="Advance" columns="15" />
+            <dataField fieldName="Hourly_Rating" columns="15" />
+            <dataField fieldName="H_Hour" columns="15" />
+            <dataField fieldName="TotalAmount" columns="15" />
+            <dataField fieldName="Total" columns="15" />
+            <dataField fieldName="Other_Expences" columns="15" />
+            <dataField fieldName="Final" columns="15" />
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="Project_Name" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="InvoiceDate" columns="10" />
+            <dataField fieldName="Invoice_NO" />
+            <dataField fieldName="OT_Description" columns="50" />
+            <dataField fieldName="OT_Amount" dataFormatString="c" columns="15" />
+            <dataField fieldName="Value_Amount" columns="15" />
+            <dataField fieldName="type" columns="15" />
+            <dataField fieldName="CompanyName" columns="50" />
+            <dataField fieldName="CompanyURL" columns="50" />
+            <dataField fieldName="GSTNo" columns="15" />
+            <dataField fieldName="PhoneNo" columns="15" />
+            <dataField fieldName="Email" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Inv Report">
+      <headerText>$DefaultCreateViewDescription</headerText>
+      <categories>
+        <category id="c1" headerText="New Inv Report" flow="NewColumn">
+          <description><![CDATA[$DefaultNewDescription]]></description>
+          <dataFields>
+            <dataField fieldName="EmployeeNo" columns="15" />
+            <dataField fieldName="EmployeeName" />
+            <dataField fieldName="EMPID" columns="15" />
+            <dataField fieldName="Customer_Name" columns="50" />
+            <dataField fieldName="HSN" columns="50" />
+            <dataField fieldName="Advance" columns="15" />
+            <dataField fieldName="Hourly_Rating" columns="15" />
+            <dataField fieldName="H_Hour" columns="15" />
+            <dataField fieldName="TotalAmount" columns="15" />
+            <dataField fieldName="Total" columns="15" />
+            <dataField fieldName="Other_Expences" columns="15" />
+            <dataField fieldName="Final" columns="15" />
+            <dataField fieldName="ProjID" columns="15" />
+            <dataField fieldName="Project_Name" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="InvoiceDate" columns="10" />
+            <dataField fieldName="Invoice_NO" />
+            <dataField fieldName="OT_Description" columns="50" />
+            <dataField fieldName="OT_Amount" dataFormatString="c" columns="15" />
+            <dataField fieldName="Value_Amount" columns="15" />
+            <dataField fieldName="type" columns="15" />
+            <dataField fieldName="CompanyName" columns="50" />
+            <dataField fieldName="CompanyURL" columns="50" />
+            <dataField fieldName="GSTNo" columns="15" />
+            <dataField fieldName="PhoneNo" columns="15" />
+            <dataField fieldName="Email" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a2" commandName="Edit" />
+      <action id="a3" commandName="Delete" />
+      <action id="a6" />
+      <action id="a7" commandName="New" commandArgument="grid1" />
+      <action id="a8" commandName="Duplicate" commandArgument="createForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a2" commandName="Delete" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Delete" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+      <action id="a2" whenKeySelected="true" commandName="Delete" cssClass="DeleteIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

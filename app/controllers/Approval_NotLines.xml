@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Approval_NotLines" conflictDetection="overwriteChanges" label="Approval_NotLines" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Approval_NotLines" custom="true">
+      <text><![CDATA[SELECT *
+FROM Approval_NotLines]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="NotID" type="Decimal" allowNulls="false" label="Not#" showInSummary="true" />
+    <field name="NotLineId" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Not Line#" readOnly="true" />
+    <field name="InvID" type="Decimal" label="Inv#" showInSummary="true" />
+    <field name="TxnID" type="Decimal" label="Txn#" showInSummary="true" />
+    <field name="TxnDate" type="DateTime" label="Txn Date" showInSummary="true" />
+    <field name="TxnType" type="Int32" label="Txn Type" showInSummary="true" />
+    <field name="DocType" type="Int32" label="Doc Type" />
+    <field name="TxnName" type="String" label="Txn Name" length="150" />
+    <field name="Currency" type="String" label="Currency" length="50" />
+    <field name="AccadamyID" type="Int32" allowNulls="false" label="Accadamy#" />
+    <field name="LocationID" type="Int32" label="Location#" />
+    <field name="ItemCode" type="String" label="Item Code" length="1500" />
+    <field name="ItemName" type="String" label="Item Name" length="1500" />
+    <field name="ItemPrice" type="Decimal" label="Item Price" />
+    <field name="TxnPrice" type="Decimal" label="Txn Price" />
+    <field name="UOM" type="String" label="Uom" length="50" />
+    <field name="TotalAmt" type="Decimal" label="Total Amt" />
+    <field name="DiscountAmt" type="Decimal" label="Discount Amt" />
+    <field name="VATAmt" type="Decimal" label="VAT Amt" />
+    <field name="DiscountPr" type="Decimal" label="Discount Pr" />
+    <field name="VATPr" type="Decimal" label="VAT Pr" />
+    <field name="NetAmt" type="Decimal" label="Net Amt" />
+    <field name="ItemType" type="String" label="Item Type" length="50" />
+    <field name="TxnUOM" type="String" label="Txn UOM" length="50" />
+    <field name="TxnQty" type="Decimal" label="Txn Qty" />
+    <field name="VendorID" type="Decimal" label="Vendor#" />
+    <field name="Qty" type="Decimal" label="Qty" />
+    <field name="VendorName" type="String" label="Vendor Name" length="200" />
+    <field name="LineID" type="Decimal" label="Line#" />
+    <field name="TxnNo" type="String" label="Txn No" length="50" />
+    <field name="ProjectName" type="String" label="Project Name" length="150" />
+    <field name="DeptName" type="String" label="Dept Name" length="150" />
+    <field name="Comments" type="String" allowQBE="false" allowSorting="false" label="Comments" />
+    <field name="ToStore" type="String" label="To Store" length="150" />
+    <field name="FromDate" type="DateTime" label="From Date" />
+    <field name="ToDate" type="DateTime" label="To Date" />
+    <field name="FromDesc" type="String" label="From Desc" length="150" />
+    <field name="ToDesc" type="String" label="To Desc" length="150" />
+    <field name="LastDesc" type="String" label="Last Desc" length="150" />
+    <field name="PayTerm" type="String" label="Pay Term" length="100" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="DocDate" type="DateTime" label="Doc Date" />
+    <field name="ProgramDescription" type="String" label="Program Description" length="150" />
+    <field name="StartDate" type="DateTime" label="Start Date" />
+    <field name="EndDate" type="DateTime" label="End Date" />
+    <field name="Days" type="String" label="Days" length="10" />
+    <field name="AccadamyName" type="String" label="Accadamy Name" length="150" />
+    <field name="LocationName" type="String" label="Location Name" length="150" />
+    <field name="ClasID" type="Int32" label="Clas#" />
+    <field name="ClassName" type="String" label="Class Name" length="50" />
+    <field name="Capacity" type="Decimal" label="Capacity" />
+    <field name="ClientID" type="Decimal" label="Client#" />
+    <field name="ClientName" type="String" label="Client Name" length="150" />
+    <field name="CS_LocationID" type="Int64" label="CS Location#" />
+    <field name="CS_LocationName" type="String" label="CS Location Name" length="150" />
+    <field name="CourseID" type="Int32" label="Course#" />
+    <field name="Course_Code" type="String" label="Course Code" length="50" />
+    <field name="CourseName" type="String" label="Course Name" length="150" />
+    <field name="Duration" type="Decimal" label="Duration" />
+    <field name="PrimaryInstructorID" type="Int32" label="Primary Instructor#" />
+    <field name="PrimaryInstructorName" type="String" label="Primary Instructor Name" length="150" />
+    <field name="SecondaryInstructorID" type="Int32" label="Secondary Instructor#" />
+    <field name="SecondaryInstructorName" type="String" label="Secondary Instructor Name" length="150" />
+    <field name="TraineeID" type="Int32" label="Trainee#" />
+    <field name="TraineeRefNo" type="String" label="Trainee Ref No" length="50" />
+    <field name="TraineeTitle" type="String" label="Trainee Title" length="50" />
+    <field name="Trainee_Name" type="String" label="Trainee Name" length="150" />
+    <field name="Trainee_Name_AR" type="String" label="Trainee Name AR" length="150" />
+    <field name="Gender" type="String" label="Gender" length="10" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Approval Lines" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="NotID" columns="15" />
+        <dataField fieldName="TxnNo" columns="50" />
+        <dataField fieldName="ItemCode" rows="5" />
+        <dataField fieldName="ItemName" rows="5" />
+        <dataField fieldName="ItemPrice" columns="15" />
+        <dataField fieldName="ItemType" columns="50" hidden="true" />
+        <dataField fieldName="Qty" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="Instructor" type="Grid" commandId="command1" label="Approval Lines" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="NotID" columns="15" />
+        <dataField fieldName="TxnNo" columns="50" />
+        <dataField fieldName="ItemCode" rows="5" />
+        <dataField fieldName="ItemName" rows="5" />
+        <dataField fieldName="ItemPrice" columns="15" />
+        <dataField fieldName="ItemType" columns="50" hidden="true" />
+        <dataField fieldName="Qty" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="Clients" type="Grid" commandId="command1" label="Approval Lines" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="NotID" columns="15" />
+        <dataField fieldName="TxnNo" columns="50" />
+        <dataField fieldName="ItemCode" rows="5" />
+        <dataField fieldName="ItemName" rows="5" />
+        <dataField fieldName="ItemPrice" columns="15" />
+        <dataField fieldName="ItemType" columns="50" />
+        <dataField fieldName="Qty" columns="15" />
+      </dataFields>
+    </view>
+    <view id="Programs" type="Grid" commandId="command1" label="Approval Lines" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="NotID" columns="15" />
+        <dataField fieldName="TxnNo" columns="50" />
+        <dataField fieldName="DocDate" columns="10" />
+        <dataField fieldName="TraineeRefNo" columns="50" />
+        <dataField fieldName="TraineeTitle" columns="50" />
+        <dataField fieldName="Trainee_Name" rows="5" />
+        <dataField fieldName="Trainee_Name_AR" rows="5" />
+        <dataField fieldName="Gender" columns="10" />
+        <dataField fieldName="ProgramDescription" rows="5" />
+        <dataField fieldName="StartDate" columns="10" />
+        <dataField fieldName="EndDate" columns="10" />
+        <dataField fieldName="Days" columns="10" />
+        <dataField fieldName="AccadamyName" rows="5" />
+        <dataField fieldName="LocationName" rows="5" />
+        <dataField fieldName="ClasID" columns="15" />
+        <dataField fieldName="ClassName" columns="50" />
+        <dataField fieldName="Capacity" columns="15" />
+        <dataField fieldName="ClientID" columns="15" />
+        <dataField fieldName="ClientName" rows="5" />
+        <dataField fieldName="CS_LocationID" columns="15" />
+        <dataField fieldName="CS_LocationName" rows="5" />
+        <dataField fieldName="CourseID" columns="15" />
+        <dataField fieldName="Course_Code" columns="50" />
+        <dataField fieldName="CourseName" rows="5" />
+        <dataField fieldName="Duration" columns="15" />
+        <dataField fieldName="PrimaryInstructorID" columns="15" />
+        <dataField fieldName="PrimaryInstructorName" rows="5" />
+        <dataField fieldName="SecondaryInstructorID" columns="15" />
+        <dataField fieldName="SecondaryInstructorName" rows="5" />
+        <dataField fieldName="TraineeID" columns="15" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" commandName="Select" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

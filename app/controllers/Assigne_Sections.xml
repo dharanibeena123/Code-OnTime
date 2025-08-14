@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Assigne_Sections" conflictDetection="overwriteChanges" label="Assigne_Sections" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Assigne_Sections]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [dbo].[Assigne_Sections]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="Assig_ID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Assig#" readOnly="true" />
+    <field name="EMPID" type="Int64" label="Empid" showInSummary="true" />
+    <field name="RoleID" type="Int32" label="Section ID" showInSummary="true" />
+    <field name="SectionName" type="String" label="Section Name" length="120" showInSummary="true" allowNulls="false">
+      <items style="DropDownList" dataController="Sections" dataView="grid1" dataTextField="RoleName" dataValueField="RoleName" copy="RoleID=RoleID&#xD;&#xA;Section_Description=Role_Description" />
+    </field>
+    <field name="Section_Description" type="String" label="Section Description" length="150" showInSummary="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Assigne Sections">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EMPID" columns="15" />
+        <dataField fieldName="RoleID" columns="15" />
+        <dataField fieldName="SectionName" />
+        <dataField fieldName="Section_Description" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Assigne Sections" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Add  Assigne Sections" baseViewId="createForm1">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Sections Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EMPID" columns="15" />
+            <dataField fieldName="RoleID" columns="15" hidden="true" />
+            <dataField fieldName="SectionName" />
+            <dataField fieldName="Section_Description" columns="50" textMode="Static" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a2" commandName="Edit" />
+      <action id="a3" commandName="Delete" />
+      <action id="a6" />
+      <action id="a7" commandName="New" commandArgument="grid1" />
+      <action id="a8" commandName="Duplicate" commandArgument="createForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a2" commandName="Delete" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Delete" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+      <action id="a2" whenKeySelected="true" commandName="Delete" cssClass="DeleteIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

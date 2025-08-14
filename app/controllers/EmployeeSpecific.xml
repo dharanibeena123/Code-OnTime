@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="EmployeeSpecific" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="EmployeeName" type="String" allowNulls="false" label="Employee Name" length="150">
+      <items style="Lookup" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" copy="EMPID=UserID" />
+    </field>
+    <field name="EMPID" type="Int64" label="EMPID" />
+    <field name="projectName" type="String" label="ProjectName" contextFields="EMPID=EMPID" allowNulls="false">
+      <items style="Lookup" dataController="ViewProject" dataView="grid1" dataTextField="Project_Name" dataValueField="Project_Name" copy="ProjID=ProjID" />
+    </field>
+    <field name="FromDate" type="DateTime" label="From Date" />
+    <field name="ToDate" type="DateTime" label="To Date" />
+    <field name="Status" type="String" label="Status" length="20">
+      <items style="DropDownList">
+        <item value="Open" text="Open" />
+        <item value="Blocked" text="Blocked" />
+        <item value="Completed" text="Completed" />
+        <item value="In Progress" text="In Progress" />
+      </items>
+    </field>
+    <field name="Show_Employee1" type="DataView" label="Show Employee 1">
+      <dataView controller="Show_Employee1" view="v100" />
+    </field>
+    <field name="EmployeeView" type="DataView" label="Employee View">
+      <dataView controller="EmployeeView" view="grid1" />
+    </field>
+    <field name="ag2" type="String" label="$blank" length="50">
+      <items style="Actions" />
+    </field>
+    <field name="ProjID" type="Int16" label="Proj ID" />
+  </fields>
+  <views>
+    <view id="EmployeeView" type="Form" label="Employee View">
+      <categories>
+        <category id="c1" wrap="true" floating="true" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="EmployeeName" columns="50" />
+            <dataField fieldName="projectName" columns="50" />
+            <dataField fieldName="ProjID" columns="15" hidden="true" />
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+            <dataField fieldName="Status" columns="20" />
+          </dataFields>
+        </category>
+        <category id="c4">
+          <dataFields>
+            <dataField fieldName="ag2" columns="50" />
+          </dataFields>
+        </category>
+        <category id="c3">
+          <dataFields>
+            <dataField fieldName="EmployeeView" columns="15">
+              <dataView showActionBar="false" showActionButtons="None" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category id="c2">
+          <dataFields>
+            <dataField fieldName="Show_Employee1" columns="15">
+              <dataView showPageSize="false" showSearchBar="false" showQuickFind="false" showViewSelector="false" />
+            </dataField>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag2" scope="ActionBar" flat="true">
+      <action id="a4" whenLastCommandName="Edit" commandName="SQL" key="Enter" headerText="Submit">
+        <data><![CDATA[UPDATE USERS
+  SET 
+      FromDate = @FromDate, 
+      ToDate = @ToDate, 
+      UID = @EMPID, 
+      TaskStatus = @Status,
+	  ProjID = @ProjID
+WHERE UserID = @BusinessRules_UserID;
+DECLARE @UID INT, @EffortHours INT;
+SELECT @UID = UID
+FROM Users
+WHERE UserID = @BusinessRules_UserID;
+SELECT @EffortHours = EffortHours
+FROM Assigne_Employees
+WHERE EMPID = @UID;
+UPDATE USERS
+  SET 
+      FromDate = @FromDate, 
+      ToDate = @ToDate, 
+      TaskStatus = @Status, 
+      EffHrs = @EffortHours, 
+      ProjID = @ProjID
+WHERE UserID = @UID;
+SET @Result_ExecuteOnClient = 'location.reload(true)';
+
+]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+  </actions>
+  <businessRules />
+</dataController>

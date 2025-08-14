@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="EMployeeOT" conflictDetection="overwriteChanges" label="EMployeeOT" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.EmployeeOT" custom="true">
+      <text><![CDATA[SELECT *
+FROM dbo.EmployeeOT]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="EmpID" type="Int32" label="Emp" readOnly="true" showInSummary="true" allowNulls="false" isPrimaryKey="true" />
+    <field name="Previous_Leave" type="Int64" label="Previous Leave" readOnly="true" showInSummary="true" />
+    <field name="Current_Leave" type="Int64" label="Current Leave" readOnly="true" showInSummary="true" />
+    <field name="Current_WFH" type="Int64" label="Current WFH" readOnly="true" showInSummary="true" />
+    <field name="Total_Leaves" type="Int64" label="Total Leaves" readOnly="true" showInSummary="true" />
+    <field name="Total_WFH" type="Int64" label="Total WFH" readOnly="true" />
+    <field name="Extra_Leaves" type="Int32" label="Extra Leaves" readOnly="true" />
+    <field name="Extra_WFH" type="Int32" label="Extra WFH" readOnly="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" computed="true" isVirtual="true" length="500">
+      <formula>SELECT FullName
+FROM USERS U
+WHERE U.UserID=EmpID</formula>
+    </field>
+    <field name="View_Leaves" type="DataView" label="List of Leave Management">
+      <dataView controller="List_of_Leave_Management" view="Leave" filterFields="UserID" />
+    </field>
+    <field name="View_WFH" type="DataView" label="List of Leave Management">
+      <dataView controller="List_of_Leave_Management" view="WFH" filterFields="UserID" />
+    </field>
+    <field name="EmployeeNo" type="String" label="Employee No" computed="true" isVirtual="true" length="500">
+      <formula>SELECT EmployeeNo
+FROM USERS U
+WHERE U.UserID=EmpID</formula>
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Employee OT">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="EmployeeNo" columns="20" />
+        <dataField fieldName="EmployeeName" columns="20" />
+        <dataField fieldName="Previous_Leave" columns="15" />
+        <dataField fieldName="Current_Leave" columns="15" />
+        <dataField fieldName="Current_WFH" columns="15" />
+        <dataField fieldName="Total_Leaves" columns="15" />
+        <dataField fieldName="Total_WFH" columns="15" />
+        <dataField fieldName="Extra_Leaves" columns="15" />
+        <dataField fieldName="Extra_WFH" columns="15" />
+      </dataFields>
+    </view>
+    <view id="EditForm" commandId="command1" type="Form" label="Details">
+      <categories>
+        <category id="c1" tab="Leaves" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="Previous_Leave" columns="15" hidden="true" />
+            <dataField fieldName="Current_Leave" columns="15" hidden="true" />
+            <dataField fieldName="Current_WFH" columns="15" hidden="true" />
+            <dataField fieldName="Total_Leaves" columns="15" hidden="true" />
+            <dataField fieldName="Total_WFH" columns="15" hidden="true" />
+            <dataField fieldName="Extra_Leaves" columns="15" hidden="true" />
+            <dataField fieldName="Extra_WFH" columns="15" hidden="true" />
+            <dataField fieldName="EmployeeName" rows="5" hidden="true" />
+            <dataField fieldName="View_Leaves" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category id="c2" tab="WFH" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="View_WFH" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="EditForm" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

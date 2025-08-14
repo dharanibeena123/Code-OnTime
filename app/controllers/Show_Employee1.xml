@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Show_Employee1" conflictDetection="overwriteChanges" label="Show_Employee1" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands />
+  <fields>
+    <field name="ProjID" type="Int32" allowNulls="false" label="ProjID" readOnly="true" />
+    <field name="Project_Name" type="String" label="Project Name" length="150" showInSummary="true" />
+    <field name="Comments" type="String" allowNulls="false" label="Comments" length="8" showInSummary="true" />
+    <field name="StoryName" type="String" label="Story Name" length="150" />
+    <field name="Story_Creation" type="DataView" label="Story Creation">
+      <dataView controller="Story_Creation" view="grid1" />
+    </field>
+    <field name="StorySTDate" type="DateTime" label="Story Start Date" />
+    <field name="StoryEDDate" type="DateTime" label="Story End Date" />
+    <field name="STATUS" type="String" allowNulls="false" label="Status" readOnly="true" length="4" showInSummary="true" />
+    <field name="AssigneId" type="String" label="Assigne#" length="10" />
+    <field name="StartDate" type="DateTime" label="Start Date" readOnly="true" />
+    <field name="ToDate" type="DateTime" label="To Date" readOnly="true" />
+    <field name="TaskID" type="Int64" allowNulls="false" label="Task#" readOnly="true" showInSummary="true" isPrimaryKey="true" />
+    <field name="Task_Description" type="String" label="Task Description" length="150" />
+    <field name="TaskName" type="String" label="Task Name" length="150" showInSummary="true" />
+    <field name="TaskStDate" type="DateTime" label="Task Start Date" />
+    <field name="TaskEDDate" type="DateTime" label="Task End Date" />
+    <field name="ReasonforExtend" type="String" label="Reasonfor Extend" length="500" />
+    <field name="ExtendFrom" type="DateTime" label="Extend From" />
+    <field name="ExtendTo" type="DateTime" label="Extend To" />
+    <field name="ExtendYN" type="Int16" label="Extend YN" />
+    <field name="AssigneName" type="String" label="Employee Name" length="500" />
+    <field name="EffortHours" type="Int16" label="Effort Hours" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Employee List" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" sortExpression="TaskID desc" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="TaskID" columns="15" hidden="true" />
+        <dataField fieldName="Project_Name" columns="20" />
+        <dataField fieldName="Comments" columns="20" hidden="true" />
+        <dataField fieldName="AssigneId" columns="10" hidden="true" />
+        <dataField fieldName="StartDate" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="ToDate" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="StoryName" columns="20" />
+        <dataField fieldName="StorySTDate" columns="10" />
+        <dataField fieldName="StoryEDDate" columns="10" />
+        <dataField fieldName="TaskName" columns="20" />
+        <dataField fieldName="TaskStDate" columns="10" />
+        <dataField fieldName="TaskEDDate" columns="10" />
+        <dataField fieldName="Task_Description" columns="20" />
+        <dataField fieldName="ExtendFrom" columns="10" />
+        <dataField fieldName="ExtendTo" columns="10" />
+        <dataField fieldName="ReasonforExtend" columns="20" />
+        <dataField fieldName="STATUS" columns="4" />
+        <dataField fieldName="ExtendYN" columns="15" hidden="true" />
+        <dataField fieldName="AssigneName" rows="5" hidden="true" />
+        <dataField fieldName="EffortHours" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="ExtendYN" test="$row.ExtendYN==1" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Employee" tags="calendar-disabled">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Project_Name" textMode="Static" />
+            <dataField fieldName="TaskID" columns="15" hidden="true" />
+            <dataField fieldName="TaskName" textMode="Static" />
+            <dataField fieldName="Task_Description" columns="50" />
+            <dataField fieldName="Comments" columns="8" />
+            <dataField fieldName="STATUS" columns="4" />
+            <dataField fieldName="AssigneId" columns="10" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" textMode="Static" />
+            <dataField fieldName="ToDate" columns="10" textMode="Static" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="v100" type="Grid" commandId="command1" label="Employee List" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" sortExpression="TaskID desc" reportTemplate="true" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="TaskID" columns="15" hidden="true" />
+        <dataField fieldName="Project_Name" columns="20" />
+        <dataField fieldName="Comments" columns="20" hidden="true" />
+        <dataField fieldName="AssigneId" columns="10" hidden="true" />
+        <dataField fieldName="StartDate" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="ToDate" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="StoryName" columns="20" />
+        <dataField fieldName="StorySTDate" columns="10" />
+        <dataField fieldName="StoryEDDate" columns="10" />
+        <dataField fieldName="TaskName" columns="20" />
+        <dataField fieldName="TaskStDate" columns="10" />
+        <dataField fieldName="TaskEDDate" columns="10" />
+        <dataField fieldName="Task_Description" columns="20" />
+        <dataField fieldName="ExtendFrom" columns="10" />
+        <dataField fieldName="ExtendTo" columns="10" />
+        <dataField fieldName="ReasonforExtend" columns="20" />
+        <dataField fieldName="STATUS" columns="4" />
+        <dataField fieldName="ExtendYN" columns="15" hidden="true" />
+        <dataField fieldName="AssigneName" rows="5" hidden="true" />
+        <dataField fieldName="EffortHours" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="ExtendYN" test="$row.ExtendYN==1" />
+      </styles>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" whenView="grid1" />
+      <action id="a100" commandName="Select" whenView="v100" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionBar" flat="true">
+      <action commandName="SQL" headerText="RUN" id="a100" confirmation="_controller=ParameterForm&#xD;&#xA;_commandArgument=Run&#xD;&#xA;_title=Run&#xD;&#xA;_width=500" whenView="grid1">
+        <data><![CDATA[UPDATE USERS
+  SET 
+      FromDate = @Parameters_FromDate, 
+      ToDate = @Parameters_ToDate, 
+      UID = @Parameters_EMPID
+WHERE UserID = @BusinessRules_UserID;
+DECLARE @UID INT;
+SELECT @UID = UID
+FROM Users
+WHERE UserID = @BusinessRules_UserID;
+UPDATE USERS
+  SET 
+      FromDate = @Parameters_FromDate, 
+      ToDate = @Parameters_ToDate
+WHERE UserID = @UID;
+SET @Result_ExecuteOnClient = 'location.reload(true)';]]></data>
+      </action>
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule type="Sql" id="enableResultSet" commandName="Select" phase="Before"><![CDATA[set @BusinessRules_EnableResultSet = 1
+-- Enable caching of the result set. Duration is specified in seconds.
+-- set @BusinessRules_ResultSetCacheDuration = 30 ]]></rule>
+    <rule type="Sql" id="getData" commandName="Select" phase="Before"><![CDATA[EXEC dbo.[Show_EmployeeList] 
+     @BusinessRules_UserID
+     ]]></rule>
+    <rule type="Sql" id="insert" commandName="Insert" phase="Before"><![CDATA[set @BusinessRules_PreventDefault = 1
+-- implement insert here]]></rule>
+    <rule type="Sql" id="update" commandName="Update" phase="Before"><![CDATA[set @BusinessRules_PreventDefault = 1
+-- implement update here]]></rule>
+    <rule type="Sql" id="delete" commandName="Delete" phase="Before"><![CDATA[set @BusinessRules_PreventDefault = 1
+-- implement delete here]]></rule>
+    <rule id="r100" commandName="Insert" type="Sql" phase="Before"><![CDATA[DECLARE @Effort INT;
+
+SELECT @Effort = EffortHours
+FROM Assigne_Employees
+WHERE EMPID = @EMPID
+  AND ProjID = (
+      SELECT ProjectID
+      FROM Project_Management
+      WHERE Project_Name = @projectName
+  );
+
+IF @Effort IS NULL
+    SET @Effort = 0;
+
+SET @BusinessRules_EffortHours = @Effort;
+]]></rule>
+  </businessRules>
+</dataController>

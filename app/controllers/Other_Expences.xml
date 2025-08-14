@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Other_Expences" conflictDetection="overwriteChanges" label="Other_Expences" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Other_Expences" custom="true">
+      <text><![CDATA[SELECT *
+FROM Other_Expences]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="OTID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Otid" readOnly="true" />
+    <field name="OT_Description" type="String" label="GST" length="50" showInSummary="true" allowNulls="false" />
+    <field name="OT_Amount" type="Decimal" label="Percentage" showInSummary="true" allowNulls="false" />
+    <field name="UserID" type="Int32" label="User#" showInSummary="true" />
+    <field name="ProjID" type="Int16" label="Proj ID" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Other Expences" filter="ProjID= (SELECT ProjID&#xD;&#xA;FROM Users&#xD;&#xA;where UserID=@BusinessRules_UserId)">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="OT_Description" columns="50" />
+        <dataField fieldName="OT_Amount" columns="15" aggregate="Sum" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Other Expences" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Other Expences">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Other Expences" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="OT_Description" columns="50" textMode="Static" />
+            <dataField fieldName="OT_Amount" columns="15" textMode="Text" />
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+            <dataField fieldName="ProjID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Edit" commandArgument="editForm1" headerText="Add Tax" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[SELECT @UserID=UserID,@ProjID=ProjID
+FROM Users
+where UserID=@BusinessRules_UserId]]></rule>
+    <rule id="r101" commandName="Insert|Update|Delete" type="Sql" phase="After"><![CDATA[SET @Result_ExecuteOnClient = 'location.reload(true)';
+
+]]></rule>
+  </businessRules>
+</dataController>

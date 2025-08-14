@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="GoalAssigneTo" label="GoalAssigneTo" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Goal_Management" custom="true">
+      <text><![CDATA[select * from dbo.Goal_Management
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="GoalId" type="Int32" allowNulls="false" label="Goal Id" length="50" showInSummary="true" isPrimaryKey="true" />
+    <field name="GoalName" type="String" label="Goal Name" length="50" allowNulls="false" />
+    <field name="GoalDescription" type="String" label="Goal Description" length="150" showInSummary="true" allowNulls="false" />
+    <field name="StartDate" type="DateTime" label="Start Date" showInSummary="true" allowNulls="false" calculated="true" />
+    <field name="EndDate" type="DateTime" label="End Date" showInSummary="true" allowNulls="false" calculated="true" />
+    <field name="Status" type="String" label="Status" length="150" showInSummary="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="1" text="Active" />
+        <item value="0" text="In_Active" />
+      </items>
+    </field>
+    <field name="Comments" type="String" label="Comments" length="150" allowNulls="false" />
+    <field name="DocumentsUpload" type="String" allowQBE="false" allowSorting="false" label="Documents Upload" allowNulls="false" length="150" />
+    <field name="ApprovedBy" type="String" label="Approved By" length="50" allowNulls="false">
+      <items style="DropDownList" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" copy="ApprovedByID=UserID" />
+    </field>
+    <field name="ApprovedByID" type="Int16" label="Approved By ID" />
+    <field name="CreatedBy" type="String" label="Created By" length="50" allowNulls="false" />
+    <field name="AssignedTo" type="String" label="Assigned To" length="50" allowNulls="false">
+      <items style="DropDownList" dataController="Users" dataView="ActiveEmployees" dataValueField="FullName" dataTextField="FullName" copy="AssignedToID=UserID" />
+    </field>
+    <field name="AssignedToID" type="Int16" label="Assigned To ID" />
+    <field name="PercentageOfCompletion" type="String" label="Percentage Of Completion" length="50" allowNulls="false" />
+    <field name="Attachments" type="DataView" label="Attachments">
+      <dataView controller="Attachments" view="grid1" filterFields="GoalId" />
+    </field>
+    <field name="AccessYN" type="Int64" label="Access YN" computed="true" isVirtual="true">
+      <formula>SELECT DISTINCT 
+       US.AccessYN
+FROM Access_Menu US
+     INNER JOIN USERS U ON US.GroupID = U.GroupID
+                           AND U.UserID = @BusinessRules_UserID
+     INNER JOIN UserRoles UR ON UR.UserID = @BusinessRules_UserID
+WHERE UR.RoleName = 'GoalApprovals'
+      AND UR.UserID = @BusinessRules_UserID</formula>
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Assigne To" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" filter="AssignedToID=@BusinessRules_UserID Or ApprovedByID = @BusinessRules_UserID ">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="GoalId" columns="50" hidden="true" />
+        <dataField fieldName="GoalName" columns="10" />
+        <dataField fieldName="GoalDescription" columns="50" />
+        <dataField fieldName="StartDate" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="EndDate" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="Status" columns="50" />
+        <dataField fieldName="Comments" columns="10" />
+        <dataField fieldName="DocumentsUpload" columns="150" />
+        <dataField fieldName="ApprovedBy" columns="50" />
+        <dataField fieldName="CreatedBy" columns="50" />
+        <dataField fieldName="AssignedTo" columns="50" />
+        <dataField fieldName="PercentageOfCompletion" columns="15" />
+        <dataField fieldName="AssignedToID" columns="15" hidden="true" />
+        <dataField fieldName="ApprovedByID" columns="15" hidden="true" />
+        <dataField fieldName="AccessYN" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Goal Management">
+      <headerText />
+      <categories>
+        <category id="c1" headerText=" Goal Management" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="GoalId" columns="50" hidden="true" />
+            <dataField fieldName="GoalName" columns="50" textMode="Static" />
+            <dataField fieldName="GoalDescription" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" textMode="Static" />
+            <dataField fieldName="EndDate" columns="10" textMode="Static" />
+            <dataField fieldName="Status" columns="50" textMode="Static" />
+            <dataField fieldName="Comments" columns="10" textMode="Static" />
+            <dataField fieldName="DocumentsUpload" columns="15" hidden="true" />
+            <dataField fieldName="ApprovedBy" columns="50" textMode="Static" />
+            <dataField fieldName="CreatedBy" columns="50" hidden="true" />
+            <dataField fieldName="AssignedTo" columns="50" textMode="Static" />
+            <dataField fieldName="PercentageOfCompletion" columns="15" />
+            <dataField fieldName="AssignedToID" columns="15" hidden="true" />
+            <dataField fieldName="ApprovedByID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="Attachaments" id="c2">
+          <dataFields>
+            <dataField fieldName="Attachments" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+            <dataField fieldName="AccessYN" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form" headerText="Edit">
+      <action id="a1" commandName="Edit" whenClientScript="[AccessYN]==0" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+      <action commandName="Delete" id="a101" />
+      <action commandName="Edit" id="a102" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[SET @EffortHours= (DATEDIFF(DAY, @StartDate, @EndDate) + 1) *]]></rule>
+  </businessRules>
+</dataController>

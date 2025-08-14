@@ -1,0 +1,666 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Patient_Master" conflictDetection="overwriteChanges" label="Patient_Master" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Patient_Master]" custom="true">
+      <text><![CDATA[SELECT  * FROM [dbo].[Patient_Master]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="PatientID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Patient#" readOnly="true" />
+    <field name="Nationality" type="String" label="Nationality" length="50" showInSummary="true" causesCalculate="true" allowNulls="false">
+      <items dataView="grid1" />
+    </field>
+    <field name="Religion" type="String" label="Religion" length="50" showInSummary="true">
+      <items style="DropDownList">
+        <item value="Muslim" text="Muslim" />
+      </items>
+    </field>
+    <field name="Martial_Status" type="String" label="Martial Status" length="50" showInSummary="true" contextFields="LookUpTypeID=9">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="Occupations" type="String" label="Occupations" length="50" showInSummary="true" />
+    <field name="Doc_Type_ID" type="Int32" label="Doc Type#" showInSummary="true" />
+    <field name="IDYN" type="Int32" label="ID YN" allowNulls="false" causesCalculate="true">
+      <items style="RadioButtonList">
+        <item value="1" text="Yes" />
+        <item value="0" text="No" />
+      </items>
+    </field>
+    <field name="ID_Types" type="String" label="ID Types" length="50" causesCalculate="true">
+      <items style="DropDownList">
+        <item value="Iqama" text="Iqama" />
+        <item value="National Card" text="National Card" />
+        <item value="Passport" text="Passport" />
+      </items>
+    </field>
+    <field name="IDNo" type="String" label="ID No" length="20" causesCalculate="true" />
+    <field name="ReasonForNoID" type="String" label="Reason For No ID" length="50">
+      <items style="DropDownList">
+        <item value="Patient Is New Born" text="Patient Is New Born" />
+      </items>
+    </field>
+    <field name="MobNo" type="Decimal" label="Mob No" allowNulls="false" />
+    <field name="Registration_Date" type="DateTime" label="Registration Date" allowNulls="false" />
+    <field name="Prefix" type="String" label="Prefix" length="10" contextFields="LookUpTypeID=8" allowNulls="false" causesCalculate="true">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="FirstName" type="String" allowNulls="false" label="First Name" length="100" />
+    <field name="MiddleName" type="String" label="Middle Name" length="50" />
+    <field name="LastName" type="String" label="Last Name" length="100" allowNulls="false" />
+    <field name="Gender" type="String" label="Gender" length="20" contextFields="LookUpTypeID=6" allowNulls="false" causesCalculate="true">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="DOB" type="DateTime" label="Date of Birth" allowNulls="false" causesCalculate="true" />
+    <field name="HijriDOB" type="String" label="Hijri DOB" length="20" causesCalculate="true" />
+    <field name="Age" type="Int64" label="Age" />
+    <field name="Email" type="String" label="Email" length="50" allowNulls="false" />
+    <field name="HospitalName" type="String" label="Hospital Name" length="150" allowNulls="false">
+      <items style="DropDownList" dataController="Hospital_Infromation" dataView="grid1" dataTextField="HospitalName" dataValueField="HospitalName" copy="HID=HID" />
+    </field>
+    <field name="HID" type="Int32" label="Hid" />
+    <field name="PatientAddress" type="String" label="Patient Address" length="1000" />
+    <field name="Howdidyouhearaboutus" type="String" label="Howdidyouhearaboutus" length="500" allowNulls="false" />
+    <field name="PaymentMode" type="String" label="Payment Mode" length="100" />
+    <field name="PatientName" type="String" label="Patient Name" length="1000" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="Barcode" type="String" label="Barcode" computed="true" isVirtual="true" length="1000">
+      <formula>'MR No'+' -&gt;'+MrNumVC+'  ,  '+'PatientName'+' -&gt; '+PatientName</formula>
+    </field>
+    <field name="AppointmentView" type="DataView" label="Appointment View">
+      <dataView controller="AppointmentView" view="AllApp" filterFields="PatientID" />
+    </field>
+    <field name="MrNum" type="Int64" label="Mr Num" allowNulls="false" />
+    <field name="MrNumVC" type="String" label="MR NO" length="100" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Patient Master" sortExpression="PatientID Desc" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="MrNumVC" columns="50" />
+        <dataField fieldName="MrNum" columns="15" hidden="true" />
+        <dataField fieldName="PatientName" />
+        <dataField fieldName="ID_Types" columns="50" />
+        <dataField fieldName="IDNo" columns="20" />
+        <dataField fieldName="ReasonForNoID" columns="50" />
+        <dataField fieldName="MobNo" columns="15" />
+        <dataField fieldName="Registration_Date" columns="10" />
+        <dataField fieldName="Gender" columns="20" />
+        <dataField fieldName="DOB" columns="10" />
+        <dataField fieldName="HijriDOB" columns="20" />
+        <dataField fieldName="Age" columns="15" />
+        <dataField fieldName="Email" columns="50" />
+        <dataField fieldName="Nationality" columns="50" />
+        <dataField fieldName="Religion" columns="50" />
+        <dataField fieldName="Martial_Status" columns="50" />
+        <dataField fieldName="HospitalName" />
+        <dataField fieldName="Howdidyouhearaboutus" />
+        <dataField fieldName="FirstName" hidden="true" />
+        <dataField fieldName="Occupations" columns="50" hidden="true" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="IDYN" columns="15" hidden="true" />
+        <dataField fieldName="Prefix" columns="10" hidden="true" />
+        <dataField fieldName="MiddleName" columns="50" hidden="true" />
+        <dataField fieldName="LastName" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="PatientAddress" hidden="true" />
+        <dataField fieldName="PaymentMode" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="Barcode" rows="5" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="DocTypeID" test="$row.Doc_Type_ID==2" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Patient" baseViewId="createForm1">
+      <headerText />
+      <categories>
+        <category headerText="Patient Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Prefix" columns="10" tag="lookup-details-hidden" />
+            <dataField fieldName="FirstName" columns="50" />
+            <dataField fieldName="MiddleName" columns="50" />
+            <dataField fieldName="LastName" columns="50" />
+            <dataField fieldName="Gender" columns="20" tag="lookup-details-hidden" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="HijriDOB" columns="20" />
+            <dataField fieldName="Age" columns="15" hidden="true" />
+            <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+            <dataField fieldName="Registration_Date" columns="10" />
+            <dataField fieldName="Email" columns="50" />
+            <dataField fieldName="PatientName" rows="5" hidden="true" />
+            <dataField fieldName="Martial_Status" columns="50" tag="lookup-details-hidden" />
+          </dataFields>
+        </category>
+        <category headerText="QR Code" id="c2" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Barcode" columns="50" tag="Tag input-qrcode-250x290 (enables QR code enhancement) Tag input-qrcode-value-hidden Tag input-qrcode-correct-level-(L|M|Q|H) " />
+          </dataFields>
+        </category>
+        <category headerText="ID Information" id="c3" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50" tag="lookup-details-hidden">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="IDNo" columns="20">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="ReasonForNoID" columns="50" tag="lookup-details-hidden">
+              <visibility>
+                <expression test="[IDYN]==0" type="ClientScript" />
+              </visibility>
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Other Information" id="c4" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Nationality" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="Religion" columns="50" tag="lookup-details-hidden" />
+          </dataFields>
+        </category>
+        <category headerText="Registred Branch" id="c5" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="HospitalName" rows="5" tag="lookup-details-hidden" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="PaymentMode" rows="5" hidden="true" />
+            <dataField fieldName="Occupations" columns="50" />
+            <dataField fieldName="PatientAddress" rows="2" columns="50" />
+            <dataField fieldName="Howdidyouhearaboutus" rows="2" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Infromation" id="c6" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="CreatedBy" columns="50" />
+            <dataField fieldName="CreatedDateTime" columns="10" />
+            <dataField fieldName="UpdatedBy" columns="50" />
+            <dataField fieldName="UpdatedDateTime" columns="10" />
+            <dataField fieldName="MrNumVC" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Create Patient">
+      <headerText />
+      <categories>
+        <category headerText="Patient Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Prefix" columns="10" />
+            <dataField fieldName="FirstName" columns="50" />
+            <dataField fieldName="MiddleName" columns="50" />
+            <dataField fieldName="LastName" columns="50" />
+            <dataField fieldName="Gender" columns="20" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="HijriDOB" columns="20" textMode="Static" />
+            <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+            <dataField fieldName="Age" columns="15" hidden="true" />
+            <dataField fieldName="Registration_Date" columns="10" />
+            <dataField fieldName="Email" columns="50" />
+            <dataField fieldName="PatientName" rows="5" hidden="true" />
+            <dataField fieldName="Martial_Status" columns="50" />
+            <dataField fieldName="Barcode" columns="50" tag="Tag input-qrcode-250x290 (enables QR code enhancement) Tag input-qrcode-value-hidden Tag input-qrcode-correct-level-(L|M|Q|H) " hidden="true" />
+            <dataField fieldName="MrNum" columns="15" textMode="Static" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="ID Information" id="c2" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="IDNo" columns="20">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="ReasonForNoID" columns="50">
+              <visibility>
+                <expression test="[IDYN]==0" type="ClientScript" />
+              </visibility>
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Other Information" id="c3" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Nationality" columns="50" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="Religion" columns="50" />
+            <dataField fieldName="PaymentMode" rows="5" hidden="true" />
+            <dataField fieldName="PatientAddress" rows="2" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Registred Branch" id="c4" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="HospitalName" rows="5" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="Howdidyouhearaboutus" rows="2" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Infromation" id="c5" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="CreatedBy" columns="50" />
+            <dataField fieldName="CreatedDateTime" columns="10" />
+            <dataField fieldName="UpdatedBy" columns="50" />
+            <dataField fieldName="UpdatedDateTime" columns="10" />
+            <dataField fieldName="MrNumVC" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="HomeRegistraion" type="Grid" label="Patient Master" sortExpression="PatientID Desc" tags="view-style-grid&#xD;&#xA;view-style-cards&#xD;&#xA;view-style-list&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false" commandId="command1">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="MrNumVC" columns="50" tag="item-count" />
+        <dataField fieldName="MrNum" columns="15" hidden="true" />
+        <dataField fieldName="PatientName" />
+        <dataField fieldName="ID_Types" columns="50" />
+        <dataField fieldName="IDNo" columns="20" />
+        <dataField fieldName="ReasonForNoID" columns="50" />
+        <dataField fieldName="MobNo" columns="15" tag="item-para" />
+        <dataField fieldName="Registration_Date" columns="10" hidden="true" />
+        <dataField fieldName="Gender" columns="20" />
+        <dataField fieldName="DOB" columns="10" hidden="true" />
+        <dataField fieldName="HijriDOB" columns="20" hidden="true" />
+        <dataField fieldName="Age" columns="15" hidden="true" />
+        <dataField fieldName="Email" columns="50" hidden="true" />
+        <dataField fieldName="Nationality" columns="50" />
+        <dataField fieldName="Religion" columns="50" hidden="true" />
+        <dataField fieldName="Martial_Status" columns="50" hidden="true" />
+        <dataField fieldName="HospitalName" hidden="true" />
+        <dataField fieldName="Howdidyouhearaboutus" hidden="true" />
+        <dataField fieldName="FirstName" hidden="true" />
+        <dataField fieldName="Occupations" columns="50" hidden="true" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="IDYN" columns="15" hidden="true" />
+        <dataField fieldName="Prefix" columns="10" hidden="true" />
+        <dataField fieldName="MiddleName" columns="50" hidden="true" />
+        <dataField fieldName="LastName" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="PatientAddress" hidden="true" />
+        <dataField fieldName="PaymentMode" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="Barcode" rows="5" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="DocTypeID" test="$row.Doc_Type_ID==2" />
+      </styles>
+    </view>
+    <view id="QEdit" type="Form" commandId="command1" label="Review Patient" baseViewId="createForm1">
+      <headerText />
+      <categories>
+        <category headerText="Patient Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Prefix" columns="10" tag="lookup-details-hidden" />
+            <dataField fieldName="FirstName" columns="50" />
+            <dataField fieldName="MiddleName" columns="50" />
+            <dataField fieldName="LastName" columns="50" />
+            <dataField fieldName="Gender" columns="20" tag="lookup-details-hidden" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="HijriDOB" columns="20" />
+            <dataField fieldName="Age" columns="15" hidden="true" />
+            <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+            <dataField fieldName="Registration_Date" columns="10" />
+            <dataField fieldName="Email" columns="50" />
+            <dataField fieldName="PatientName" rows="5" hidden="true" />
+            <dataField fieldName="Martial_Status" columns="50" tag="lookup-details-hidden" />
+          </dataFields>
+        </category>
+        <category headerText="QR Code" id="c2" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Barcode" columns="50" tag="Tag input-qrcode-250x290 (enables QR code enhancement) Tag input-qrcode-value-hidden Tag input-qrcode-correct-level-(L|M|Q|H) " />
+          </dataFields>
+        </category>
+        <category headerText="ID Information" id="c3" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50" tag="lookup-details-hidden">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="IDNo" columns="20">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="ReasonForNoID" columns="50" tag="lookup-details-hidden">
+              <visibility>
+                <expression test="[IDYN]==0" type="ClientScript" />
+              </visibility>
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Other Information" id="c4" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Nationality" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="Religion" columns="50" tag="lookup-details-hidden" />
+          </dataFields>
+        </category>
+        <category headerText="Registred Branch" id="c5" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="HospitalName" rows="5" tag="lookup-details-hidden" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="PaymentMode" rows="5" hidden="true" />
+            <dataField fieldName="Occupations" columns="50" />
+            <dataField fieldName="PatientAddress" rows="2" columns="50" />
+            <dataField fieldName="Howdidyouhearaboutus" rows="2" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Infromation" id="c6" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="CreatedBy" columns="50" />
+            <dataField fieldName="CreatedDateTime" columns="10" />
+            <dataField fieldName="UpdatedBy" columns="50" />
+            <dataField fieldName="UpdatedDateTime" columns="10" />
+          </dataFields>
+        </category>
+        <category id="c7" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="AppointmentView" columns="15">
+              <dataView showActionBar="false" showActionButtons="None" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+            <dataField fieldName="MrNumVC" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="QuickCreate" type="Form" commandId="command1" label="Create Patient">
+      <headerText />
+      <categories>
+        <category headerText="Patient Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Prefix" columns="10" />
+            <dataField fieldName="FirstName" columns="50" />
+            <dataField fieldName="LastName" columns="50" />
+            <dataField fieldName="Gender" columns="20" />
+            <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="Registration_Date" columns="10" hidden="true" />
+            <dataField fieldName="Email" columns="50" hidden="true" />
+            <dataField fieldName="PatientName" rows="5" hidden="true" />
+            <dataField fieldName="Martial_Status" columns="50" hidden="true" />
+            <dataField fieldName="Barcode" columns="50" tag="Tag input-qrcode-250x290 (enables QR code enhancement) Tag input-qrcode-value-hidden Tag input-qrcode-correct-level-(L|M|Q|H) " hidden="true" />
+            <dataField fieldName="MrNum" columns="15" textMode="Static" hidden="true" />
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="IDNo" columns="20">
+              <visibility>
+                <expression test="[IDYN]==1" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="ReasonForNoID" columns="50">
+              <visibility>
+                <expression test="[IDYN]==0" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="Nationality" columns="50" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="Religion" columns="50" hidden="true" />
+            <dataField fieldName="PaymentMode" rows="5" hidden="true" />
+            <dataField fieldName="PatientAddress" rows="2" columns="50" hidden="true" />
+            <dataField fieldName="HospitalName" rows="5" hidden="true" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="Howdidyouhearaboutus" rows="2" columns="50" hidden="true" />
+            <dataField fieldName="HijriDOB" columns="20" hidden="true" />
+            <dataField fieldName="Age" columns="15" hidden="true" />
+            <dataField fieldName="MiddleName" columns="50" hidden="true" />
+            <dataField fieldName="MrNumVC" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Importgrid" type="Grid" commandId="command1" label="Patient Master" sortExpression="PatientID Desc" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="MrNumVC" columns="30" />
+        <dataField fieldName="MrNum" columns="15" hidden="true" />
+        <dataField fieldName="FirstName" />
+        <dataField fieldName="LastName" />
+        <dataField fieldName="MiddleName" columns="50" />
+        <dataField fieldName="PatientName" hidden="true" />
+        <dataField fieldName="DOB" columns="10" />
+        <dataField fieldName="ID_Types" columns="50" />
+        <dataField fieldName="ReasonForNoID" columns="50" />
+        <dataField fieldName="IDNo" columns="20" />
+        <dataField fieldName="Gender" columns="20" />
+        <dataField fieldName="MobNo" columns="15" />
+        <dataField fieldName="Nationality" columns="50" />
+        <dataField fieldName="Registration_Date" columns="10" hidden="true" />
+        <dataField fieldName="HijriDOB" columns="20" hidden="true" />
+        <dataField fieldName="Age" columns="15" hidden="true" />
+        <dataField fieldName="Email" columns="50" />
+        <dataField fieldName="Religion" columns="50" hidden="true" />
+        <dataField fieldName="Martial_Status" columns="50" hidden="true" />
+        <dataField fieldName="HospitalName" hidden="true" />
+        <dataField fieldName="Howdidyouhearaboutus" hidden="true" />
+        <dataField fieldName="Occupations" columns="50" hidden="true" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="IDYN" columns="15" hidden="true" />
+        <dataField fieldName="Prefix" columns="10" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="PatientAddress" hidden="true" />
+        <dataField fieldName="PaymentMode" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="Barcode" rows="5" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="DocTypeID" test="$row.Doc_Type_ID==2" />
+      </styles>
+    </view>
+    <view id="ImportForm" type="Form" commandId="command1" label="Create Patient">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Patient _Master" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="MrNumVC" rows="5" />
+            <dataField fieldName="Nationality" columns="50" />
+            <dataField fieldName="IDYN" columns="15" />
+            <dataField fieldName="ID_Types" columns="50" hidden="true" />
+            <dataField fieldName="IDNo" columns="20" />
+            <dataField fieldName="ReasonForNoID" columns="50" />
+            <dataField fieldName="MobNo" columns="15" />
+            <dataField fieldName="FirstName" rows="5" />
+            <dataField fieldName="MiddleName" columns="50" />
+            <dataField fieldName="LastName" rows="5" />
+            <dataField fieldName="Gender" columns="20" />
+            <dataField fieldName="DOB" columns="10" />
+            <dataField fieldName="Registration_Date" columns="10" hidden="true" />
+            <dataField fieldName="HijriDOB" columns="20" hidden="true" />
+            <dataField fieldName="Age" columns="15" hidden="true" />
+            <dataField fieldName="PatientName" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" whenView="grid1" />
+      <action id="a100" commandName="Select" commandArgument="QEdit" whenView="HomeRegistraion" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" whenView="grid1" />
+      <action id="a100" commandName="New" commandArgument="QuickCreate" cssClass="NewIcon" whenView="HomeRegistraion" headerText="Quick Create" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+      <action id="a100" whenKeySelected="true" commandName="Edit" commandArgument="QEdit" cssClass="EditIcon" whenView="HomeRegistraion" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" commandArgument="Importgrid" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionBar" flat="true" headerText="Improt">
+      <action commandName="Import" id="a100" commandArgument="ImportForm" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute" view="createForm1|editForm1|QuickCreate|QEdit"><![CDATA[SET @IDYN=1
+SET @Registration_Date=GETDATE()
+SET @Doc_Type_ID=2
+/**/
+DECLARE @MNOM bigint
+SELECT @MNOM=ISNULL(MAX(MrNum),0)
+FROM Patient_Master
+
+SET @MrNum=@MNOM+1
+
+SET @MrNumVC='TMC000000'+CAST(@MrNum AS nVARCHAR)
+
+SELECT  @HospitalName=HospitalName,
+        @HID=HID
+FROM Users
+WHERE UserID=@BusinessRules_UserId ]]></rule>
+    <rule id="r101" commandName="Calculate" type="Sql" phase="Execute" view="createForm1|editForm1|QuickCreate|QEdit"><![CDATA[IF @Prefix = 'Mr'
+   OR @Prefix = 'Dr'
+    BEGIN
+        SET @Gender = 'Male';
+    END;
+
+/**/
+
+IF @Prefix = 'Miss'
+    BEGIN
+        SET @Gender = 'Female';
+    END;
+
+/**/
+
+IF @IDYN = 0
+    BEGIN
+        SET @ID_Types = NULL;
+        SET @IDNo = NULL;
+    END;
+
+/**/
+
+IF @IDYN = 1
+    BEGIN
+        SET @ReasonForNoID = NULL;
+    END;
+
+/**/
+
+IF @Nationality='Saudi Arabia' and @ID_Types = 'Iqama'
+   AND LEFT(ISNULL(@IDNo, '1'), 1) != '1'
+    BEGIN
+        SET @IDNo = '1';
+    END;
+
+/**/
+
+IF @Nationality !='Saudi Arabia' and @ID_Types is not null
+   AND LEFT(ISNULL(@IDNo, '1'), 1) != '2'
+    BEGIN
+        SET @IDNo = '2';
+    END;
+/**/
+SET @HijriDOB=CONVERT(VARCHAR(11), @DOB, 131)
+/**/
+	IF LEFT(ISNULL(@MobNo, 0), 5) != (Select [dbo].GetMobCode(@Nationality, 'admin'))
+	BEGIN
+	SET @MobNo = (Select [dbo].GetMobCode(@Nationality, 'admin'))
+	END
+/**/
+IF LEN(@IDNo) < 10
+   OR LEN(@IDNo) > 10
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'IDNo,IDNo Should Be 10 Digits IDNo';
+    END;]]></rule>
+    <rule id="r102" commandName="Insert|Update" type="Sql" phase="Before" view="createForm1|editForm1|QuickCreate|QEdit"><![CDATA[IF @IDYN = 1
+   AND (@ID_Types IS NULL
+        OR @IDNo IS NULL)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'IDNo,Required Field... ID_Types and IDNo';
+    END;
+
+/**/
+
+IF @IDYN = 0
+   AND @ReasonForNoID IS NULL
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'ReasonForNoID,Required Field... ';
+    END;
+
+/**/
+
+IF LEN(@IDNo) < 10
+   OR LEN(@IDNo) > 10
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'IDNo,IDNo Should Be 10 Digits IDNo';
+    END;
+SET @PatientName = ISNULL(@Prefix, '') + ' ' + @FirstName + ' ' + ISNULL(@MiddleName, '') + ' ' + @LastName;
+SET @Age = (DATEDIFF(year, @DOB, GETDATE()));
+
+--SET @HijriDOB=CONVERT(VARCHAR(11),@DOB,131) ]]></rule>
+    <rule id="r103" commandName="New" type="Sql" phase="Execute" view="ImportForm"><![CDATA[SET @Registration_Date=GETDATE()
+SET @Doc_Type_ID=2
+
+
+SELECT  @HospitalName=HospitalName,
+        @HID=HID
+FROM Users
+WHERE UserID=@BusinessRules_UserId 
+
+SET @HijriDOB=CONVERT(VARCHAR(11), @DOB, 131)]]></rule>
+    <rule id="r104" commandName="Insert" type="Sql" phase="Before" view="ImportForm"><![CDATA[SET @PatientName = @FirstName + ' ' + ISNULL(@MiddleName, '') + ' ' + @LastName;
+SET @Age = (DATEDIFF(year, @DOB, GETDATE()));]]></rule>
+  </businessRules>
+</dataController>

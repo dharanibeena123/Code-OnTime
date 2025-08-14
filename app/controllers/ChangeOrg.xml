@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="ChangeOrg" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="HID" type="Int32" label="Org#" showInSummary="true" allowNulls="false">
+      <items dataView="grid1" copy="OrgName=Name" />
+    </field>
+    <field name="StoreID" type="Int32" label="Store#" showInSummary="true" contextFields="OrgID=OrgID" allowNulls="false">
+      <items copy="StoreName=StoreName&#xD;&#xA;&#xD;&#xA;" dataView="grid1" />
+    </field>
+    <field name="StoreName" type="String" label="Store Name" length="50" contextFields="UserID=UserID" allowNulls="false">
+      <items style="Lookup" dataController="UserHospitalAccess" dataView="grid1" dataTextField="HospitalName" dataValueField="StoreName" copy="StoreID=StoreID&#xD;&#xA;HospitalName=HospitalName&#xD;&#xA;HID=HID" />
+    </field>
+    <field name="HospitalName" type="String" label="OrgName" length="50" />
+    <field name="LocationID" type="Int32" label="Location ID" />
+    <field name="LocationName" type="String" label="Location Name" length="150" allowNulls="false" contextFields="UserID=UserID">
+      <items style="Lookup" dataController="Assigne_Locations" dataView="grid1" dataTextField="LocationName" dataValueField="LocationName" copy="LocationID=LocationID" />
+    </field>
+    <field name="DepID" type="Int16" label="Dep ID" />
+    <field name="Dep_Name" type="String" label="Dep Name" length="150" allowNulls="false" contextFields="UserID=UserID">
+      <items dataView="grid1" copy="DepID=DepID" />
+    </field>
+    <field name="UserID" type="Int16" label="User ID" />
+  </fields>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[SET @UserID=@Context_UserID]]></rule>
+  </businessRules>
+  <views>
+    <view id="ChangeAcademy" type="Form" label="Change">
+      <categories>
+        <category id="c1" headerText="Change Org" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="StoreName" columns="50" textMode="Text" />
+            <dataField fieldName="Dep_Name" rows="5" />
+            <dataField fieldName="LocationName" rows="5" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="StoreID" columns="15" hidden="true" />
+            <dataField fieldName="HospitalName" columns="50" textMode="Static" hidden="true" />
+            <dataField fieldName="LocationID" columns="15" hidden="true" />
+            <dataField fieldName="DepID" columns="15" hidden="true" />
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+</dataController>

@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Extended_Leave_Management" label="Extended_Leave_Management" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Leave_Management" custom="true">
+      <text><![CDATA[SELECT *
+FROM Leave_Management]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="LeaveID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Leave#" readOnly="true" />
+    <field name="LeaveType" type="String" label="Leave Type" length="150" showInSummary="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Causual leave" text="Causual leave" />
+        <item value="Sick leaves" text="Sick leaves" />
+        <item value="Earned leave" text="Earned leave" />
+      </items>
+    </field>
+    <field name="Reason" type="String" allowQBE="false" allowSorting="false" label="Reason" showInSummary="true" allowNulls="false" />
+    <field name="EmpID" type="Int32" label="Emp#" showInSummary="true" allowNulls="false" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="ApproverID" type="Int32" label="Approver#" showInSummary="true" />
+    <field name="ApproverName" type="String" label="Approver Name" length="150" allowNulls="false" />
+    <field name="FromDate" type="DateTime" label="From Date" allowNulls="false" causesCalculate="true" />
+    <field name="ToDate" type="DateTime" label="To Date" allowNulls="false" causesCalculate="true" />
+    <field name="Remarks" type="String" allowQBE="false" allowSorting="false" label="Remarks" />
+    <field name="LeaveStatus" type="String" label="Leave Status" length="150" allowNulls="false">
+      <items style="DropDownList">
+        <item value="Draft" text="Draft" />
+        <item value="Send For Approval" text="Send For Approval" />
+        <item value="Approved" text="Approved" />
+        <item value="Rejected" text="Rejected" />
+      </items>
+    </field>
+    <field name="Days" type="Int16" label="Days" causesCalculate="true" />
+    <field name="Type" type="Int16" label="Type">
+      <items style="DropDownList">
+        <item value="1" text="Leave" />
+        <item value="2" text="WFH" />
+        <item value="3" text="Extra Leave" />
+        <item value="4" text="Extra WFH" />
+      </items>
+    </field>
+    <field name="WFHType" type="String" label="WFHType" length="150" allowNulls="false">
+      <items style="DropDownList">
+        <item value="WFH" text="WFH" />
+        <item value="Extra WFH" text="Extra WFH" />
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="Leave" type="Grid" commandId="command1" label="Leave Management" filter="EmpID=@BusinessRules_UserID AND Type=3" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeName" columns="20" />
+        <dataField fieldName="FromDate" columns="20" />
+        <dataField fieldName="ToDate" columns="20" />
+        <dataField fieldName="Days" columns="15" />
+        <dataField fieldName="LeaveType" columns="20" />
+        <dataField fieldName="Reason" columns="20" />
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="ApproverID" columns="15" hidden="true" />
+        <dataField fieldName="ApproverName" columns="20" />
+        <dataField fieldName="Remarks" columns="20" />
+        <dataField fieldName="LeaveStatus" columns="20" />
+        <dataField fieldName="Type" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Approve" test="$row.LeaveStatus=='Approved'" />
+        <expression type="ClientScript" result="SendForApp" test="$row.LeaveStatus=='Send For Approval'" />
+        <expression type="ClientScript" result="Draft" test="$row.LeaveStatus=='Draft'" />
+        <expression type="ClientScript" result="Reject" test="$row.LeaveStatus=='Rejected'" />
+      </styles>
+    </view>
+    <view id="LeaveEdit" type="Form" commandId="command1" label="Review Leave Management" baseViewId="LeaveCreate">
+      <headerText />
+      <categories />
+    </view>
+    <view id="LeaveCreate" type="Form" commandId="command1" label="New Leave Management">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmployeeName" columns="20" textMode="Static" />
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+            <dataField fieldName="Days" columns="15" textMode="Static" />
+            <dataField fieldName="LeaveType" />
+            <dataField fieldName="Reason" rows="5" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="ApproverID" columns="15" hidden="true" />
+            <dataField fieldName="ApproverName" columns="20" textMode="Static" />
+            <dataField fieldName="Remarks" rows="5" hidden="true" />
+            <dataField fieldName="LeaveStatus" rows="5" hidden="true" />
+            <dataField fieldName="Type" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="WFH" type="Grid" commandId="command1" label="Leave Management" filter="EmpID=@BusinessRules_UserID AND Type=4" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeName" columns="20" />
+        <dataField fieldName="FromDate" columns="20" />
+        <dataField fieldName="ToDate" columns="20" />
+        <dataField fieldName="Days" columns="15" />
+        <dataField fieldName="LeaveType" columns="20" hidden="true">
+          <headerText>WFH Type</headerText>
+        </dataField>
+        <dataField fieldName="WFHType" columns="20" textMode="Static" />
+        <dataField fieldName="Reason" columns="20" />
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="ApproverID" columns="15" hidden="true" />
+        <dataField fieldName="ApproverName" columns="20" />
+        <dataField fieldName="Remarks" columns="20" />
+        <dataField fieldName="LeaveStatus" columns="20" />
+        <dataField fieldName="Type" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Approve" test="$row.LeaveStatus=='Approved'" />
+        <expression type="ClientScript" result="Draft" test="$row.LeaveStatus=='Draft'" />
+        <expression type="ClientScript" result="Reject" test="$row.LeaveStatus=='Rejected'" />
+        <expression type="ClientScript" result="SendForApp" test="$row.LeaveStatus=='Send For Approval'" />
+      </styles>
+    </view>
+    <view id="WFHCreate" type="Form" commandId="command1" label="New Leave Management">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmployeeName" columns="20" textMode="Static" />
+            <dataField fieldName="FromDate" columns="10" />
+            <dataField fieldName="ToDate" columns="10" />
+            <dataField fieldName="Days" columns="15" textMode="Static" />
+            <dataField fieldName="LeaveType" textMode="Static" hidden="true">
+              <headerText>WFH Type</headerText>
+            </dataField>
+            <dataField fieldName="WFHType" columns="20" textMode="Static" />
+            <dataField fieldName="Reason" rows="5" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="ApproverID" columns="15" hidden="true" />
+            <dataField fieldName="ApproverName" columns="20" textMode="Static" />
+            <dataField fieldName="Remarks" rows="5" hidden="true" />
+            <dataField fieldName="LeaveStatus" rows="5" hidden="true" />
+            <dataField fieldName="Type" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="WFHEdit" type="Form" commandId="command1" label="Review Leave Management" baseViewId="WFHCreate">
+      <headerText />
+      <categories />
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="LeaveEdit" whenView="Leave" />
+      <action id="a101" commandName="Select" commandArgument="WFHEdit" whenView="WFH" />
+      <action id="a3" commandName="Delete" whenClientScript="[LeaveStatus]=='Send For Approval'" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[LeaveStatus]=='Send For Approval'" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="LeaveCreate" cssClass="NewIcon" whenView="Leave" headerText="Add Extra Leaves" />
+      <action id="a100" commandName="New" commandArgument="WFHCreate" cssClass="NewIcon" whenView="WFH" headerText="Add Extra WFH" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="LeaveEdit" cssClass="EditIcon" whenView="Leave" whenClientScript="[LeaveStatus]=='Send For Approval'" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute" view="LeaveCreate"><![CDATA[SELECT @EmpID=UserID, 
+       @EmployeeName=FullName,
+	   @ApproverName=Manager,
+	   @ApproverID=ManagerID
+FROM USERS
+WHERE USERID = @BusinessRules_UserID
+
+SET @LeaveStatus='Send For Approval'
+SET @Type=3]]></rule>
+    <rule id="r102" commandName="New" type="Sql" phase="Execute" view="WFHCreate"><![CDATA[SELECT @EmpID=UserID, 
+       @EmployeeName=FullName,
+	   @ApproverName=Manager,
+	   @ApproverID=ManagerID
+FROM USERS
+WHERE USERID = @BusinessRules_UserID
+
+SET @LeaveStatus='Send For Approval'
+SET @WFHType='Extra WFH'
+SET @Type=4]]></rule>
+    <rule id="r101" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[
+SET @Days =
+(
+    SELECT COUNT(*)  -- Count working days only
+    FROM master.dbo.spt_values
+    WHERE type = 'P'
+          AND DATEADD(DAY, number, @FromDate) BETWEEN @FromDate AND @ToDate
+          AND DATENAME(WEEKDAY, DATEADD(DAY, number, @FromDate)) <> 'Sunday'  -- Exclude Sundays
+          AND NOT(DATENAME(WEEKDAY, DATEADD(DAY, number, @FromDate)) = 'Saturday'
+                  AND (
+                  -- Exclude 2nd Saturday of the month (8th–14th)
+                  DATEPART(DAY, DATEADD(DAY, number, @FromDate)) BETWEEN 8 AND 14
+                  OR -- Exclude 4th Saturday of the month (22nd–28th)
+                  DATEPART(DAY, DATEADD(DAY, number, @FromDate)) BETWEEN 22 AND 28))
+          AND DATEADD(DAY, number, @FromDate) NOT IN
+    (
+        SELECT Date
+        FROM Holiday_Calendar
+        WHERE Date BETWEEN @FromDate AND @ToDate
+    )
+);]]></rule>
+    <rule id="r103" commandName="Insert" type="Sql" phase="Before"><![CDATA[	IF EXISTS
+(
+    SELECT 1
+    FROM Leave_Management
+    WHERE (FromDate BETWEEN @FromDate AND @ToDate
+          OR ToDate BETWEEN @FromDate AND @ToDate)
+          AND EmpID = @EmpID
+  and LeaveStatus !='Rejected'
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'you cannot apply leaves or WFH...Because You Alredy Applied Leave or WFH Between These days.';
+    END;]]></rule>
+    <rule id="r104" commandName="Insert|Update" type="Sql" phase="Before"><![CDATA[DECLARE @Total_Leaves INT, @Total_WFH INT;
+SELECT @Total_Leaves = Total_Leaves, 
+       @Total_WFH = Total_WFH
+FROM Leave_Validation(@BusinessRules_UserID);
+IF @Type=3 AND  @Total_Leaves > 0
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'you cannot apply Extra Leaves...Because You have Leave Days.'
+    END;
+	IF @Type=4AND  @Total_WFH > 0
+
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'you cannot apply Extra WFH... Because You have WFH Days.';
+    END;
+	IF @Days <=0 
+
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Days Cannot be Zero(0) Please Check The Date.';
+    END;
+	IF @ApproverID IS NULL
+   OR @ApproverName IS NULL
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'ApproverName Name Is null.';
+    END;
+	--IF CAST(@FromDate AS DATE) < CAST(Getdate() AS DATE)
+
+ --   BEGIN
+ --       SET @BusinessRules_PreventDefault = 1;
+ --       SET @Result_ShowAlert = 'you cannot apply Leaves... Leaves Date Can not be Less Than Todays Date.';
+ --   END;]]></rule>
+    <rule id="r106" commandName="Update " type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT 1
+    FROM Leave_Management
+    WHERE 
+        (
+            (FromDate BETWEEN @FromDate AND @ToDate)
+            OR (ToDate BETWEEN @FromDate AND @ToDate)
+            OR (@FromDate BETWEEN FromDate AND ToDate)
+            OR (@ToDate BETWEEN FromDate AND ToDate)
+        )
+        AND EmpID = @EmpID
+        AND LeaveID != @LeaveID
+)
+BEGIN
+    SET @BusinessRules_PreventDefault = 1;
+    SET @Result_ShowAlert = 'You cannot apply for Leave or WFH because you already applied between these dates.';
+END;
+]]></rule>
+  </businessRules>
+</dataController>

@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="QTDashBoard" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="Q1" type="DataView" label="Quater 1">
+      <dataView controller="Quaters_Information" view="Q1" />
+    </field>
+    <field name="Q2" type="DataView" label="Quater 2">
+      <dataView controller="Quaters_Information" view="Q2" />
+    </field>
+    <field name="Q3" type="DataView" label="Quater 3">
+      <dataView controller="Quaters_Information" view="Q3" />
+    </field>
+    <field name="Q4" type="DataView" label="Quater 4">
+      <dataView controller="Quaters_Information" view="Q4" />
+    </field>
+    <field name="AdminstrationYN" type="Int16" label="Adminstration" />
+    <field name="AdminEmployeeOT" type="DataView" label="Employee OT">
+      <dataView controller="EMployeeOT" view="AdminEmp_OT" />
+    </field>
+    <field name="EmployeeOT" type="DataView" label="Employee OT">
+      <dataView controller="EMployeeOT" view="grid1" />
+    </field>
+    <field name="Leave" type="DataView" label="Leaves">
+      <dataView controller="Leave_Management" view="Leave" />
+    </field>
+    <field name="Leaves_WFH" type="DataView" label="Leaves WFH">
+      <dataView controller="Leaves_WFH" view="grid1" />
+    </field>
+    <field name="WFH" type="DataView" label="WFH">
+      <dataView controller="Leave_Management" view="WFH" />
+    </field>
+    <field name="View_Leaves" type="DataView" label="List of Leave Management">
+      <dataView controller="List_of_Leave_Management" view="Leave" filterSource="EmployeeOT" filterFields="EmpID" />
+    </field>
+    <field name="View_WFH" type="DataView" label="List of Leave Management">
+      <dataView controller="List_of_Leave_Management" view="WFH" filterSource="EmployeeOT" filterFields="EmpID" />
+    </field>
+    <field name="Extended_Leaves" type="DataView" label="Extra Leaves">
+      <dataView controller="Extended_Leave_Management" view="Leave" />
+    </field>
+    <field name="Extended_WFH" type="DataView" label="Extra WFH">
+      <dataView controller="Extended_Leave_Management" view="WFH" />
+    </field>
+    <field name="ISWFH" type="Int16" label="Is" computed="true" isVirtual="true" />
+    <field name="ISLeaves" type="Int16" label="ISLeaves" computed="true" isVirtual="true" />
+  </fields>
+  <views>
+    <view id="LeaveManagement" type="Form" label="Leave Management">
+      <categories>
+        <category tab="Quater 1" id="c1" wizard="Leaves &amp; WFH" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Q1" columns="15" />
+            <dataField fieldName="AdminstrationYN" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category tab="Quater 2" id="c3" wizard="Leaves &amp; WFH">
+          <dataFields>
+            <dataField fieldName="Q2" columns="15" />
+          </dataFields>
+        </category>
+        <category tab="Quater 3" id="c4" wizard="Leaves &amp; WFH">
+          <dataFields>
+            <dataField fieldName="Q3" columns="15" />
+          </dataFields>
+        </category>
+        <category tab="Quater 4" id="c5" wizard="Leaves &amp; WFH">
+          <dataFields>
+            <dataField fieldName="Q4" columns="15" />
+          </dataFields>
+        </category>
+        <category tab="Employee OT" wizard="Employee OT" id="c2">
+          <visibility>
+            <expression test="[AdminstrationYN]== 1" type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="AdminEmployeeOT" columns="15" />
+          </dataFields>
+        </category>
+        <category wizard="My Leaves &amp; WFH" id="c6" flow="NewRow">
+          <visibility>
+            <expression test="[AdminstrationYN]== 0" type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="Leaves_WFH" columns="15" />
+          </dataFields>
+        </category>
+        <category id="c7" wizard="My Leaves &amp; WFH" headerText="WFH" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+          <visibility>
+            <expression test="[AdminstrationYN]== 0" type="ClientScript" />
+          </visibility>
+        </category>
+        <category id="c8" wizard="My Leaves &amp; WFH" headerText="Leaves" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Leave" columns="15" />
+          </dataFields>
+          <visibility>
+            <expression test="[AdminstrationYN]== 0" type="ClientScript" />
+          </visibility>
+        </category>
+        <category id="c9" wizard="My Leaves &amp; WFH" headerText="Add Extra Leaves">
+          <visibility>
+            <expression test="[AdminstrationYN]== 0 " type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="Extended_Leaves" columns="15" />
+          </dataFields>
+        </category>
+        <category id="c10" wizard="My Leaves &amp; WFH" headerText="Add Extra WFH">
+          <visibility>
+            <expression test="[AdminstrationYN]== 0 " type="ClientScript" />
+          </visibility>
+          <dataFields>
+            <dataField fieldName="Extended_WFH" columns="15" />
+            <dataField fieldName="ISWFH" columns="15" hidden="true" />
+            <dataField fieldName="ISLeaves" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute"><![CDATA[SELECT @AdminstrationYN = CASE
+                            WHEN RoleGroup_Name = 'Administration'
+                            THEN 1
+                            ELSE 0
+                        END
+FROM Users
+WHERE USERID =@BusinessRules_UserID
+
+
+SELECT @ISLeaves = Total_Leaves, 
+       @ISWFH = Total_WFH
+FROM Leave_Validation(@BusinessRules_UserID)]]></rule>
+  </businessRules>
+</dataController>

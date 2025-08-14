@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="DashBoards" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <views>
+    <view id="form1" type="Form" label="DashBoard">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Project_Management" columns="15" tag="view-style-calendar" />
+            <dataField fieldName="Rate_Employee" columns="15" />
+            <dataField fieldName="Users" columns="15" tag="view-style-list" />
+          </dataFields>
+        </category>
+        <category id="c2" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Task_Details" columns="15" tag="view-style-charts" />
+            <dataField fieldName="Story_Creation" columns="15" tag="view-style-charts" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <fields>
+    <field name="Project_Management" type="DataView" label="Project Management">
+      <dataView controller="Project_Management" view="grid1" />
+    </field>
+    <field name="Task_Details" type="DataView" label="Task Details">
+      <dataView controller="Task_Details" view="grid1" />
+    </field>
+    <field name="Rate_Employee" type="DataView" label="Rate Employee">
+      <dataView controller="Rate_Employee" view="grid1" />
+    </field>
+    <field name="Users" type="DataView" label="Users">
+      <dataView controller="Users" view="ActiveEmployees" />
+    </field>
+    <field name="Story_Creation" type="DataView" label="Story Creation">
+      <dataView controller="Story_Creation" view="grid1" />
+    </field>
+  </fields>
+</dataController>

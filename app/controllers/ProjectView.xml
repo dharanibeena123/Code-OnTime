@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="ProjectView" conflictDetection="overwriteChanges" label="ProjectView" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Project_Management" custom="true">
+      <text><![CDATA[SELECT PM.[ProjID], 
+       PM.[Project_Name], 
+       PM.[CreatedBy], 
+       PM.[CreatedDatetime], 
+       PM.[UpdatedBy], 
+       PM.[UpdatedDatetime], 
+       PM.[Description], 
+       PM.[StartDate], 
+       PM.[EndDate], 
+       PM.[Status], 
+       PM.[EffortHours], 
+       AE.EMPID
+FROM Project_Management PM
+     INNER JOIN Assigne_Employees AE ON PM.ProjID = AE.ProjID]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ProjID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Proj#" readOnly="true" />
+    <field name="Project_Name" type="String" label="Project Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" showInSummary="true" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" showInSummary="true" />
+    <field name="Description" type="String" label="Description" length="50" />
+    <field name="StartDate" type="DateTime" label="Start Date" causesCalculate="true" allowNulls="false" />
+    <field name="EndDate" type="DateTime" label="End Date" causesCalculate="true" allowNulls="false" />
+    <field name="Status" type="String" label="Status" length="50">
+      <items style="RadioButtonList">
+        <item value="Active" text="Active" />
+        <item value="In Active" text="In Active" />
+      </items>
+    </field>
+    <field name="EffortHours" type="Int64" label="Effort Hours(8 hours perday)" causesCalculate="true" />
+    <field name="EMPID" type="Int64" label="Empid" allowNulls="false" isPrimaryKey="true" />
+    <field name="AssignedEmployees" type="String" label="AssignedEmployees" computed="true" isVirtual="true" length="150" />
+    <field name="ListOfEmployees" type="String" label="ListOfEmployees" allowNulls="false" length="4000" computed="true" isVirtual="true" />
+    <field name="Assign_Employees" type="DataView" label="Assign Employees">
+      <dataView controller="Assign_Employees" view="LogEmployee" filterFields="ProjID" />
+    </field>
+    <field name="Story_Creation" type="DataView" label="Story Creation">
+      <dataView controller="Story_Creation" view="LogTasks" filterFields="ProjID" />
+    </field>
+    <field name="CountEmployees" type="Int64" label="AssignedEmployees" computed="true" isVirtual="true" />
+    <field name="AccessYN" type="Int64" label="Access YN" computed="true" isVirtual="true">
+      <formula>SELECT AM.AccessYN
+FROM [dbo].[UserRoles] UR
+     INNER JOIN Users U ON UR.UserID = U.UserID
+     INNER JOIN Access_Menu AM ON AM.GroupID = U.GroupID
+                                  AND AM.AccessMenuName = 'ProjectManagement'
+WHERE UR.UserID = @BusinessRules_UserID
+      AND UR.RoleName = 'ProjectManagement'</formula>
+    </field>
+    <field name="UpdatePassYN" type="Int64" label="Update Pass YN" computed="true" isVirtual="true">
+      <formula>SELECT UpdatePassYN
+FROM Users
+WHERE UserID = @BusinessRules_UserID</formula>
+    </field>
+    <field name="Bugs_Creation" type="DataView" label="Bugs Creation">
+      <dataView controller="Bugs_Creation" view="employee" filterFields="ProjID" />
+    </field>
+    <field name="Emp_Position" type="String" label="Emp Position" length="150" computed="true" isVirtual="true" />
+    <field name="AssigneBugCreation" type="DataView" label="Bugs Creation">
+      <dataView controller="Bugs_Creation" view="AssignEmployeeBugs" filterFields="ProjID" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Project Management" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none&#xD;&#xA;view-style-calendar-disabled" filter="EMPID=@BusinessRules_UserID">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Project_Name" />
+        <dataField fieldName="AssignedEmployees" columns="50" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="Description" columns="50" hidden="true" />
+        <dataField fieldName="StartDate" columns="10" />
+        <dataField fieldName="EndDate" columns="10" />
+        <dataField fieldName="Status" columns="50" />
+        <dataField fieldName="EffortHours" columns="15" />
+        <dataField fieldName="EMPID" columns="15" />
+        <dataField fieldName="ListOfEmployees" rows="5" hidden="true" />
+        <dataField fieldName="CountEmployees" columns="15" hidden="true" />
+        <dataField fieldName="AccessYN" columns="15" hidden="true" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+        <dataField fieldName="Emp_Position" rows="5" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Project Management" baseViewId="createForm1">
+      <headerText />
+      <categories>
+        <category id="c3" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Project_Name" columns="50" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="EffortHours" columns="15" textMode="Static" />
+            <dataField fieldName="Status" columns="50" />
+          </dataFields>
+        </category>
+        <category tab="Assigne Employee" id="c1" flow="NewRow">
+          <dataFields>
+            <dataField fieldName="Assign_Employees" columns="15" />
+          </dataFields>
+        </category>
+        <category tab="Stories" id="c2">
+          <dataFields>
+            <dataField fieldName="Story_Creation" columns="15" />
+            <dataField fieldName="ProjID" columns="15" hidden="true" />
+            <dataField fieldName="CreatedBy" rows="5" hidden="true" />
+            <dataField fieldName="CreatedDatetime" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" rows="5" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" columns="10" hidden="true" />
+            <dataField fieldName="Description" columns="50" hidden="true" />
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="AssignedEmployees" rows="5" hidden="true" />
+            <dataField fieldName="ListOfEmployees" rows="5" hidden="true" />
+            <dataField fieldName="CountEmployees" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category tab="Bugs Creation" id="c4">
+          <dataFields>
+            <dataField fieldName="Bugs_Creation" columns="15" />
+            <dataField fieldName="Emp_Position" rows="5" hidden="true" />
+          </dataFields>
+          <visibility>
+            <expression test="[Emp_Position]=='Quality Analyst'" type="ClientScript" />
+          </visibility>
+        </category>
+        <category tab="Assigned Bugs" id="c5">
+          <dataFields>
+            <dataField fieldName="AssigneBugCreation" columns="15" />
+          </dataFields>
+          <visibility>
+            <expression test="[Emp_Position] !='Quality Analyst'" type="ClientScript" />
+          </visibility>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Project Management">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Project_Name" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="Description" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="EffortHours" columns="15" textMode="Static" />
+            <dataField fieldName="Status" columns="50" />
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="Emp_Position" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[AccessYN]==0" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" whenClientScript="[AccessYN]==0" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a101" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="LogEmployee" whenClientScript="[AccessYN]==0" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+      <action commandName="Delete" id="a100" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r101" commandName="Select" type="Sql" phase="Execute"><![CDATA[SELECT  @ListOfEmployees=STUFF(
+(
+    SELECT DISTINCT 
+           ', ' + CAST([EmployeeName] AS VARCHAR(10))
+    FROM [dbo].[Assigne_Employees] t2
+    WHERE t2.[ProjID] = t1.[ProjID] FOR XML PATH('')
+), 1, 1, '')
+FROM [Assigne_Employees] t1
+WHERE t1.[ProjID] = @ProjID
+GROUP BY [ProjID];
+
+SELECT @CountEmployees=COUNT(EMPID)
+FROM Assigne_Employees
+WHERE ProjID = @ProjID
+
+
+SET @AssignedEmployees=CAST(@CountEmployees AS NVARCHAR)+' - '+@ListOfEmployees
+
+SELECT @Emp_Position=Emp_Position
+FROM USERS 
+WHERE USERID = @BusinessRules_UserID]]></rule>
+    <rule id="r100" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[SET @EffortHours = 
+(
+    SELECT COUNT(*) * 8  -- Multiply by 8 hours per working day
+    FROM master.dbo.spt_values
+    WHERE type = 'P'
+      AND DATEADD(DAY, number, @StartDate) BETWEEN @StartDate AND @EndDate
+      AND DATENAME(WEEKDAY, DATEADD(DAY, number, @StartDate)) <> 'Sunday'  -- Exclude Sundays
+      AND NOT (
+            DATENAME(WEEKDAY, DATEADD(DAY, number, @StartDate)) = 'Saturday' 
+            AND (
+                -- Exclude 2nd Saturday of the month (8-14th day)
+                DATEPART(DAY, DATEADD(DAY, number, @StartDate)) BETWEEN 8 AND 14
+                OR
+                -- Exclude 4th Saturday of the month (22-28th day)
+                DATEPART(DAY, DATEADD(DAY, number, @StartDate)) BETWEEN 22 AND 28
+            )
+      )
+     
+);
+]]></rule>
+    <rule id="r102" commandName="Insert|Update" type="Sql" phase="Before"><![CDATA[IF @EndDate < @StartDate
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'EndDate,EndDate Can Not be Less Than Start Date.';
+    END;]]></rule>
+  </businessRules>
+</dataController>

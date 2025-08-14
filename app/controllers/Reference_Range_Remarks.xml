@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Reference_Range_Remarks" conflictDetection="overwriteChanges" label="Reference_Range_Remarks" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[LAB].[Reference_Range_Remarks]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [LAB].[Reference_Range_Remarks]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="RefID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Ref#" readOnly="true" />
+    <field name="ProdID" type="Int64" label="Ser#" showInSummary="true" />
+    <field name="Site" type="String" label="Site" length="50" showInSummary="true">
+      <items style="DropDownList" dataController="Hospital_Infromation" dataView="Mastergrid" dataTextField="HospitalName" dataValueField="HospitalName" />
+    </field>
+    <field name="Equipment" type="String" label="Equipment" length="50" showInSummary="true">
+      <items style="DropDownList">
+        <item value="Accent 200" text="Accent 200" />
+      </items>
+    </field>
+    <field name="ActiveYN" type="Int32" label="Active YN" showInSummary="true">
+      <items style="RadioButtonList">
+        <item value="1" text="Yes" />
+        <item value="0" text="No" />
+      </items>
+    </field>
+    <field name="Remarks" type="String" label="Remarks" length="50" showInSummary="true" />
+    <field name="Test_Method" type="String" label="Test Method" length="150" />
+    <field name="Footer" type="String" label="Footer" length="50" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Reference Range Remarks" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="ProdID" columns="15" />
+        <dataField fieldName="Site" columns="50" />
+        <dataField fieldName="Equipment" columns="50" />
+        <dataField fieldName="ActiveYN" columns="15" />
+        <dataField fieldName="Remarks" columns="50" />
+        <dataField fieldName="Test_Method" />
+        <dataField fieldName="Footer" columns="50" />
+        <dataField fieldName="CreatedBy" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+        <dataField fieldName="UpdatedBy" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Reference Range Remarks" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Reference Range Remarks">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Reference Range Remarks" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="ProdID" columns="15" />
+            <dataField fieldName="Site" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Equipment" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="ActiveYN" columns="15" tag="lookup-details-hidden" />
+            <dataField fieldName="Remarks" columns="50" />
+            <dataField fieldName="Test_Method" />
+            <dataField fieldName="Footer" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" whenClientScript="[Master.IsApprovedYN] == 0" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[Master.IsApprovedYN] == 0" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="New" whenClientScript="[Master.IsApprovedYN] == 0" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" whenClientScript="[Master.IsApprovedYN] == 0" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

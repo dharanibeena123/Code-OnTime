@@ -1,0 +1,306 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Hospital_Infromation" conflictDetection="overwriteChanges" label="Hospital_Infromation" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Hospital_Infromation]" custom="true">
+      <text><![CDATA[SELECT * 
+FROM [dbo].[Hospital_Infromation]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="HID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Hid" readOnly="true" />
+    <field name="HospitalName" type="String" label="Hospital Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="Short_Name" type="String" label="Short Name" length="50" showInSummary="true" />
+    <field name="Curency" type="String" label="Curency" length="50" showInSummary="true" allowNulls="false">
+      <items style="DropDownList">
+        <item value="SAR" text="SAR" />
+        <item value="Indian Rupees" text="Indian Rupees" />
+        <item value="EURO" text="EURO" />
+        <item value="US DOLLAR" text="US DOLLAR" />
+      </items>
+    </field>
+    <field name="VatReg_No" type="String" label="Vat Reg No" length="100" showInSummary="true" allowNulls="false" />
+    <field name="IsParentYN" type="String" label="Is Parent YN" length="50" showInSummary="true" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="Parent" text="Parent" />
+        <item value="Child" text="Child" />
+      </items>
+    </field>
+    <field name="ParentID" type="Int32" label="Parent Name">
+      <items style="Lookup" dataController="Hospital_Infromation" dataView="Parent" dataTextField="HospitalName" dataValueField="HID" copy="Parent_HospitalName=HospitalName" />
+    </field>
+    <field name="Parent_HospitalName" type="String" label="Parent Hospital Name" length="150">
+      <items style="Lookup" dataController="Hospital_Infromation" dataView="Parent" dataTextField="HospitalName" dataValueField="HospitalName" copy="ParentID=HID" />
+    </field>
+    <field name="Is_ActiveYN" type="String" label="Is Active YN" length="50" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="Yes" text="Yes" />
+        <item value="No" text="No" />
+      </items>
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="Parent_HospitalName_1" type="String" label="Parent Hospital Name" length="150" computed="true" isVirtual="true">
+      <formula>Parent_HospitalName</formula>
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Hospital Infromation" filter="IsParentYN='Child'" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="HID" columns="15" />
+        <dataField fieldName="IsParentYN" columns="50" hidden="true" />
+        <dataField fieldName="HospitalName" />
+        <dataField fieldName="Short_Name" columns="50" hidden="true" />
+        <dataField fieldName="Curency" columns="50" hidden="true" />
+        <dataField fieldName="VatReg_No" hidden="true" />
+        <dataField fieldName="ParentID" columns="15" hidden="true" />
+        <dataField fieldName="Parent_HospitalName_1" rows="5" />
+        <dataField fieldName="Parent_HospitalName" hidden="true" />
+        <dataField fieldName="Is_ActiveYN" columns="50" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="IsParentYN" test="$row.IsParentYN=='Parent'" />
+        <expression type="ClientScript" result="IsParentYNNo" test="$row.IsParentYN=='Child'" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Hospital Infromation" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Hospital Infromation">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Parent Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="IsParentYN" columns="50" />
+            <dataField fieldName="ParentID" columns="15" hidden="true" />
+            <dataField fieldName="Parent_HospitalName">
+              <visibility>
+                <expression test="[IsParentYN]=='Child'" type="ClientScript" />
+              </visibility>
+            </dataField>
+            <dataField fieldName="HID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="Hospital Infromation" id="c2">
+          <dataFields>
+            <dataField fieldName="HospitalName" />
+            <dataField fieldName="Short_Name" columns="50" />
+            <dataField fieldName="Curency" columns="50" />
+            <dataField fieldName="VatReg_No" />
+            <dataField fieldName="Is_ActiveYN" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c3">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Parent" type="Grid" commandId="command1" label="Hospital Infromation" filter="IsParentYN='Parent'" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="HospitalName" />
+        <dataField fieldName="IsParentYN" columns="50" />
+        <dataField fieldName="Parent_HospitalName" hidden="true" />
+        <dataField fieldName="Short_Name" columns="50" hidden="true" />
+        <dataField fieldName="Curency" columns="50" hidden="true" />
+        <dataField fieldName="VatReg_No" hidden="true" />
+        <dataField fieldName="ParentID" columns="15" hidden="true" />
+        <dataField fieldName="Is_ActiveYN" columns="50" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="IsParentYN" test="$row.IsParentYN=='Parent'" />
+        <expression type="ClientScript" result="IsParentYNNo" test="$row.IsParentYN=='Child'" />
+      </styles>
+    </view>
+    <view id="Mastergrid" type="Grid" commandId="command1" label="Hospital Infromation" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none" showInSelector="false" groupExpression="Parent_HospitalName">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="HID" columns="15" />
+        <dataField fieldName="IsParentYN" columns="50" />
+        <dataField fieldName="HospitalName" columns="30" />
+        <dataField fieldName="Short_Name" columns="20" />
+        <dataField fieldName="Curency" columns="20" />
+        <dataField fieldName="VatReg_No" columns="20" />
+        <dataField fieldName="ParentID" columns="15" hidden="true" />
+        <dataField fieldName="Parent_HospitalName_1" columns="30" hidden="true" />
+        <dataField fieldName="Parent_HospitalName" columns="30" />
+        <dataField fieldName="Is_ActiveYN" columns="50" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="IsParentYN" test="$row.IsParentYN=='Parent'" />
+        <expression type="ClientScript" result="IsParentYNNo" test="$row.IsParentYN=='Child'" />
+      </styles>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[SET @IsParentYN='Parent'
+
+SET @Is_ActiveYN='Yes']]></rule>
+    <rule id="r101" commandName="Insert" type="Sql" phase="Before"><![CDATA[IF EXISTS
+(
+    SELECT *
+    FROM [dbo].[Hospital_Infromation]
+    WHERE [HospitalName] = @HospitalName
+)
+    BEGIN
+
+        /* prevent the default action processing */
+
+        SET @BusinessRules_PreventDefault = 1;
+
+        /* set the focus on the field and display an error */
+
+        SET @Result_Focus = 'HospitalName,Alredy Exists this Hospital.';
+    END;
+/**/
+
+IF @IsParentYN='Child' AND @Parent_HospitalName IS NULL
+BEGIN
+  /* prevent the default action processing */
+    set @BusinessRules_PreventDefault = 1
+    /* set the focus on the field and display an error */
+    set @Result_Focus = 'ParentID,Required field.'
+END
+/**/
+IF @IsParentYN = 'Parent' and @Parent_HospitalName = null
+BEGIN
+SET @ParentID=@HID
+SET @Parent_HospitalName=@HospitalName
+END
+
+IF EXISTS
+(
+    SELECT *
+    FROM [dbo].[Hospital_Infromation]
+    WHERE [HospitalName] = @HospitalName
+)
+    BEGIN
+
+        /* prevent the default action processing */
+
+        SET @BusinessRules_PreventDefault = 1;
+
+        /* set the focus on the field and display an error */
+
+        SET @Result_Focus = 'HospitalName,Alredy Exists this Hospital.';
+    END;
+/**/
+
+IF @IsParentYN='Child' AND @Parent_HospitalName IS NULL
+BEGIN
+  /* prevent the default action processing */
+    set @BusinessRules_PreventDefault = 1
+    /* set the focus on the field and display an error */
+    set @Result_Focus = 'ParentID,Required field.'
+END
+/**/
+IF @IsParentYN = 'Parent' and @Parent_HospitalName = null
+BEGIN
+SET @ParentID=@HID
+SET @Parent_HospitalName=@HospitalName
+END
+
+]]></rule>
+    <rule id="r102" commandName="Update" type="Sql" phase="Before"><![CDATA[declare @HName nvarchar(150)
+SELECT @HospitalName = [HospitalName]  from [dbo].[Hospital_Infromation] where [HID]=@HID
+IF(@HName != @HospitalName) 
+begin
+IF(
+    SELECT count(HospitalName)
+    FROM [dbo].[Hospital_Infromation]
+    WHERE [HID]=@HID
+) > 0
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'HospitalName,Already Exist Cannot Create Duplicate HospitalName.';
+    END;
+
+end
+/**/
+
+IF @IsParentYN='Child' AND @Parent_HospitalName IS NULL
+BEGIN
+  /* prevent the default action processing */
+    set @BusinessRules_PreventDefault = 1
+    /* set the focus on the field and display an error */
+    set @Result_Focus = 'ParentID,Required field.'
+END
+/**/
+IF @IsParentYN = 'Parent' and @ParentID > 0
+BEGIN
+SET @ParentID = null
+SET @Parent_HospitalName = null
+END
+
+IF @IsParentYN = 'Child' and @Parent_HospitalName = null
+BEGIN
+set @BusinessRules_PreventDefault = 1
+ 
+    set @Result_ShowAlert = 'ParentID,Required field.'
+END
+]]></rule>
+  </businessRules>
+</dataController>

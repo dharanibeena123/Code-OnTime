@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="LookUpValues" conflictDetection="overwriteChanges" label="LookUpValues" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="LookUpValues" custom="true">
+      <text><![CDATA[Select * from LookUpValues]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="LookUpTypeId" type="Int32" allowNulls="false" label="Look Up Type#" showInSummary="true" />
+    <field name="ValueInt" type="Int32" allowNulls="false" label="Value" showInSummary="true" isPrimaryKey="true" />
+    <field name="Value_No" type="Int64" label="Value No" />
+    <field name="ValueDescription" type="String" label="Name" length="50" showInSummary="true" allowNulls="false" />
+    <field name="IsActive" type="String" label="Is Active" length="10" contextFields="LookUpTypeId=2" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="Active" text="Active" />
+        <item value="In Active" text="In Active" />
+      </items>
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="LookUp Values" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="LookUpTypeId" columns="15" hidden="true" />
+        <dataField fieldName="ValueInt" columns="15" hidden="true" />
+        <dataField fieldName="Value_No" columns="15" />
+        <dataField fieldName="ValueDescription" columns="50" />
+        <dataField fieldName="IsActive" columns="5" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Edit LookUp Value" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New LookUp Value">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Look Up Values" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="LookUpTypeId" columns="15" hidden="true" />
+            <dataField fieldName="ValueInt" columns="15" textMode="Static" hidden="true" />
+            <dataField fieldName="Value_No" columns="15" textMode="Static" />
+            <dataField fieldName="ValueDescription" columns="50" />
+            <dataField fieldName="IsActive" columns="5" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="Delete" id="a100" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Custom" headerText="Close" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Custom" headerText="Close" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="Insert" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="New" commandName="Cancel" headerText="Close" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="New" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true" />
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute"><![CDATA[SET @IsActive='Active'
+
+SELECT @Value_No=ISNULL(MAX(Value_No), 0) + 1
+FROM LookUpValues
+WHERE LookUpTypeId = @LookUpTypeId]]></rule>
+  </businessRules>
+  <blobAdapterConfig>Field: Photo
+Storage-System: File
+Path-Template: ~\UploadDocuments\Attachments\{LookUpTypeId}-{ValueInt}-{PhotoFileName}</blobAdapterConfig>
+</dataController>

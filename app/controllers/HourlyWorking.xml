@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="HourlyWorking" conflictDetection="overwriteChanges" label="HourlyWorking" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="HourlyRating_Table" custom="true">
+      <text><![CDATA[SELECT *
+FROM HourlyRating_Table]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="HID" type="Int32" allowNulls="false" isPrimaryKey="true" label="Hid" readOnly="true" />
+    <field name="UserID" type="Int32" label="User#" showInSummary="true" />
+    <field name="EmployeeNo" type="Int64" label="Employee No" showInSummary="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" />
+    <field name="Hourly_Rating" type="Int64" label="Hourly Rating" showInSummary="true" />
+    <field name="ProjID" type="Int32" label="Proj#" showInSummary="true" />
+    <field name="H_Hour" type="Int16" label="Hours" />
+    <field name="TotalAmount" type="Decimal" label="Total Amount" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Employees List" filter="ProjID= (SELECT ProjID&#xD;&#xA;FROM Users&#xD;&#xA;where UserID=@BusinessRules_UserId)">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="EmployeeNo" columns="15" />
+        <dataField fieldName="EmployeeName" />
+        <dataField fieldName="H_Hour" columns="15" aggregate="Sum" />
+        <dataField fieldName="Hourly_Rating" columns="15" aggregate="Sum" />
+        <dataField fieldName="TotalAmount" columns="15" aggregate="Sum" />
+        <dataField fieldName="ProjID" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Add  Hourly Rating">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+            <dataField fieldName="EmployeeNo" columns="15" textMode="Static" />
+            <dataField fieldName="EmployeeName" textMode="Static" />
+            <dataField fieldName="ProjID" columns="15" hidden="true" />
+            <dataField fieldName="H_Hour" columns="15" />
+            <dataField fieldName="Hourly_Rating" columns="15" />
+            <dataField fieldName="TotalAmount" columns="15" aggregate="Sum" textMode="Static" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" />
+      <action id="a2" commandName="Edit" commandArgument="editForm1" headerText="Add Hourly Rating" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Update" type="Sql" phase="Before"><![CDATA[SET @TotalAmount=ISNULL(@H_Hour,0)*ISNULL(@Hourly_Rating,0)
+SET @Result_ExecuteOnClient = 'location.reload(true)';]]></rule>
+  </businessRules>
+</dataController>

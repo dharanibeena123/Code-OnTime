@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Task_Details" conflictDetection="overwriteChanges" label="Task_Details" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Task_Details]" custom="true">
+      <text><![CDATA[SELECT * FROM [dbo].[Task_Details]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="TaskID" type="Int64" allowNulls="false" isPrimaryKey="true" label="TaskID" readOnly="true" />
+    <field name="StoryId" type="Int32" allowNulls="false" label="Task#" showInSummary="true" />
+    <field name="EmpID" type="Int32" allowNulls="false" label="Emp#" showInSummary="true" />
+    <field name="SubTaskName" type="String" label="Task Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="StartDate" type="DateTime" label="Start Date" allowNulls="false" causesCalculate="true" />
+    <field name="EndDate" type="DateTime" label="End Date" allowNulls="false" causesCalculate="true" />
+    <field name="EffortHours" type="Int64" label="Effort Hours" causesCalculate="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="Status" type="String" label="Status" length="50">
+      <items style="DropDownList">
+        <item value="Open" text="Open" />
+        <item value="Completed" text="Completed" />
+        <item value="In Progress" text="In Progress" />
+        <item value="Blocked" text="Blocked" />
+      </items>
+    </field>
+    <field name="Task_Description" type="String" label="Task Description" length="200" allowNulls="false" />
+    <field name="To_Do_Hours" type="Int64" label="To Do Hours" causesCalculate="true" />
+    <field name="Total_Hours" type="Int64" label="Total Hours" causesCalculate="true" />
+    <field name="comments" type="String" label="comments" length="150" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Task Details" sortExpression="TaskID desc">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="TaskID" columns="15" hidden="true" />
+        <dataField fieldName="StoryId" columns="15" hidden="true" />
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="SubTaskName" />
+        <dataField fieldName="Task_Description" columns="30" />
+        <dataField fieldName="StartDate" columns="10" />
+        <dataField fieldName="EndDate" columns="10" />
+        <dataField fieldName="To_Do_Hours" columns="15" />
+        <dataField fieldName="EffortHours" columns="15" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="Status" columns="50" />
+        <dataField fieldName="Total_Hours" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Open" test="$row.Status=='Open'" />
+        <expression type="ClientScript" result="InProgress" test="$row.Status=='In Progress'" />
+        <expression type="ClientScript" result="Blocked" test="$row.Status=='Blocked'" />
+        <expression type="ClientScript" result="Completed" test="$row.Status=='Completed'" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Edit Task ">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Task _Details" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="StoryId" columns="15" hidden="true" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="SubTaskName" />
+            <dataField fieldName="Task_Description" columns="30" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="To_Do_Hours" columns="15" textMode="Static" />
+            <dataField fieldName="EffortHours" columns="15" textMode="Text" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="Total_Hours" columns="15" textMode="Static" hidden="true" />
+            <dataField fieldName="Status" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Task Details">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Task Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="StoryId" columns="15" hidden="true" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="SubTaskName" />
+            <dataField fieldName="Task_Description" columns="30" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="To_Do_Hours" columns="15" textMode="Static" hidden="true" />
+            <dataField fieldName="EffortHours" columns="15" textMode="Text" hidden="true" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="Total_Hours" columns="15" textMode="Static">
+              <headerText>To Do Hours</headerText>
+            </dataField>
+            <dataField fieldName="Status" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="SQL" headerText="Delete" cssClass="material-icon-delete" whenClientScript="[Master.Status]=='In Progress' ||[Master.Status]=='Open'">
+        <data><![CDATA[DECLARE @STAT NVARCHAR(30)
+SELECT @STAT=Status
+FROM Task_Details
+WHERE TaskID = @TaskID
+
+IF @STAT = 'Completed'
+    
+    BEGIN
+        DELETE FROM Task_Details
+        WHERE TaskID = @TaskID;
+    END
+	ELSE
+	BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Task Not Completed You Can Not Delete.';
+    END;
+]]></data>
+      </action>
+      <action commandName="SQL" headerText="Update Effort Hours" confirmation="_controller=ParameterForm&#xD;&#xA;_commandArgument=EffortHours&#xD;&#xA;_title=Update Effort Hours&#xD;&#xA;_width=500" id="a100" roles="xxx">
+        <data><![CDATA[IF EXISTS (
+SELECT* FROM
+Task_Details
+WHERE TaskID=@Parameters_TaskID
+AND Total_Hours <> ISNULL(@Parameters_EffortHours, 0) + ISNULL(@Parameters_To_Do_Hours, 0)
+)
+
+
+BEGIN
+    SET @BusinessRules_PreventDefault = 1;
+    SET @Result_ShowAlert = 'Error: Effort Hours + To-Do Hours cannot be greater than Total Hours.';
+    --PRINT @Result_ShowAlert; -- Debugging Message
+END
+
+]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenClientScript="[Master.Status]=='In Progress' ||[Master.Status]=='Open'" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="Add Task" whenClientScript="[Master.Status]=='In Progress' ||[Master.Status]=='Open'" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a101" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="LogEmployee" whenClientScript="[AccessYN]==0 &amp;&amp; [Master.Status]=='In Progress' ||[Master.Status]=='Open'" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[SET @Total_Hours = 
+(
+    SELECT COUNT(*) * 8  -- Multiply by 8 hours per working day
+    FROM master.dbo.spt_values
+    WHERE type = 'P'
+      AND DATEADD(DAY, number, @StartDate) BETWEEN @StartDate AND @EndDate
+      AND DATENAME(WEEKDAY, DATEADD(DAY, number, @StartDate)) <> 'Sunday'  -- Exclude Sundays
+      AND NOT (
+            DATENAME(WEEKDAY, DATEADD(DAY, number, @StartDate)) = 'Saturday' 
+            AND (
+                -- Exclude 2nd Saturday of the month (8-14th day)
+                DATEPART(DAY, DATEADD(DAY, number, @StartDate)) BETWEEN 8 AND 14
+                OR
+                -- Exclude 4th Saturday of the month (22-28th day)
+                DATEPART(DAY, DATEADD(DAY, number, @StartDate)) BETWEEN 22 AND 28
+            )
+      )
+     
+);
+
+
+-- Ensure NULL values are handled correctly
+
+--SET @EffortHours = ISNULL(@EffortHours, 0);
+
+SET @To_Do_Hours =CASE 
+
+                       WHEN @EffortHours > 0 THEN @Total_Hours - @EffortHours
+
+                       ELSE @Total_Hours
+
+                   END;]]></rule>
+    <rule id="r101" commandName="Insert|Update" type="Sql" phase="Before"><![CDATA[DECLARE @PStarDate DATETIME, @PEdDat DATETIME, @extyn INT, @EXSTDATE DATETIME, @EXENDDATE DATETIME;
+
+-- Get the story creation start and end dates for the specific StoryId
+SELECT @PStarDate = CAST(StartDate AS DATE), 
+       @PEdDat = CAST(EndDate AS DATE), 
+       @extyn = ExtendYN, 
+       @EXSTDATE = ExtendFrom, 
+       @EXENDDATE = ExtendTo
+FROM Story_Creation
+WHERE [StoryId] = @StoryId;
+
+-- Validate the StartDate and EndDate
+IF NOT(CAST(@StartDate AS DATE) BETWEEN @PStarDate AND @PEdDat
+       AND CAST(@EndDate AS DATE) BETWEEN @PStarDate AND @PEdDat)
+   AND ISNULL(@extyn, 0) = 0
+    BEGIN
+        -- Set flags and result message if validation fails
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'StartDate,EndDate must be between the Story Creation Start Date and End Date, and EndDate must not be before StartDate.';
+    END;
+IF(CAST(@EndDate AS DATE) < CAST(@StartDate AS DATE))
+  AND ISNULL(@extyn, 0) = 0
+    BEGIN
+        -- Set flags and result message if validation fails
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'EndDate,EndDate must be between the Story Creation Start Date and End Date.';
+    END;
+IF NOT(CAST(@StartDate AS DATE) BETWEEN @EXSTDATE AND @EXENDDATE
+       AND CAST(@EndDate AS DATE) BETWEEN @EXSTDATE AND @EXENDDATE)
+   AND ISNULL(@extyn, 0) = 1
+    BEGIN
+        -- Set flags and result message if validation fails
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'StartDate,EndDate must be between the Story Creation Extend FromDate and Extend ToDate, and EndDate must not be before StartDate.';
+    END;
+IF(CAST(@EndDate AS DATE) < CAST(@EXSTDATE AS DATE))
+  AND ISNULL(@extyn, 0) = 1
+    BEGIN
+        -- Set flags and result message if validation fails
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'EndDate,EndDate must be between the Story Creation Extend FromDate and Extend ToDate.';
+    END;]]></rule>
+    <rule id="r102" commandName="Update" type="Sql" phase="Before"><![CDATA[-- Calculate Total Effort + To-Do Hours
+
+DECLARE @CalTot INT;
+
+SET @CalTot = ABS(ISNULL(@To_Do_Hours, 0)) + ABS(ISNULL(@EffortHours, 0));
+ 
+-- Validation: Prevent action if Total Hours is less than (Effort + To-Do)
+
+IF @Total_Hours < @CalTot
+
+    BEGIN
+
+        -- Prevent processing
+
+        SET @BusinessRules_PreventDefault = 1;
+ 
+        -- Set focus on the required field with an error message
+
+        SET @Result_Focus = 'EffortHours, Total Hours is less than the sum of To-Do and Effort Hours.';
+
+    END;
+ ]]></rule>
+  </businessRules>
+</dataController>

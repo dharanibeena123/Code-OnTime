@@ -1,0 +1,345 @@
+<application snapshot="true" integrity="checked" xmlns="urn:schemas-codeontime-com:data-aquarium-application" xmlns:m="urn:codeontime:data-map" xmlns:dm="urn:schemas-codeontime-com:data-model">
+  <pages>
+    <page name="DashBoard" path="Dash Board" index="1020" customStyle="material-icon-dashboard" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="DashBoards" view="form1" showActionButtons="None" text="Dash Board" />
+      </dataViews>
+    </page>
+    <page name="RoleManagement" path="Role Management" index="1030" roles="Administration,RoleManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-account_tree">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Roles_Group" view="grid1" text="Role Management" />
+        <dataView id="view2" container="c101" controller="Access_Menu" view="grid1" filterFields="GroupID" filterSource="view1" />
+      </dataViews>
+    </page>
+    <page name="EmployeeManagement" path="Employee Management" index="1050" title="Employee Management" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always" url="about:blank" customStyle="material-icon-groups" />
+    <page name="ActiveEmployees" path="Employee Management | Active Employees" index="1060" roles="Administration,EmployeeManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-group_add_rounded">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Users" view="ActiveEmployees" text="Active Employees" />
+        <dataView id="view2" container="c101" controller="UserRoles" view="grid1" filterFields="UserID" filterSourceController="Users" filterSource="view1" showActionBar="false" showActionButtons="None" showDescription="false" showViewSelector="false" showDetailsInListMode="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+      </dataViews>
+    </page>
+    <page name="InActiveEmployees" path="Employee Management | In Active Employees" index="1070" roles="Administration,EmployeeManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-block">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Users" view="NotActiveEmployee" text="In Active Employees" />
+        <dataView id="view2" container="c101" controller="UserRoles" view="grid1" filterFields="UserID" filterSource="view1" showActionBar="false" showActionButtons="None" showDescription="false" showViewSelector="false" showDetailsInListMode="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+      </dataViews>
+    </page>
+    <page name="ProjectManagement" path="Project Management" index="1080" roles="Administration,ProjectManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-assignment">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Project_Management" view="grid1" text="Project Management" roles="Administration" />
+        <dataView id="view2" container="c101" controller="ProjectView" view="grid1" roles="ProjectManagement" text="Project Management" />
+      </dataViews>
+    </page>
+    <page name="EmployeeSpecific" path="EmployeeSpecific" index="1090" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-pending_actions">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="EmployeeSpecific" view="EmployeeView" startCommandName="Edit" text="Employee Specific" />
+      </dataViews>
+    </page>
+    <page name="GoalManagement" path="Goal Management" index="1100" roles="Administration,GoalManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-track_changes">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view2" container="c101" controller="Goal_ManagementAdmin" view="grid1" roles="Administration" text="Goal Management" />
+      </dataViews>
+    </page>
+    <page name="Performance_Management" path="Performance Management" index="1110" title="Performance Management" roles="Administration,PerformanceManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-assessment" url="about:blank" />
+    <page name="RateEmployee" path="Performance Management | Rate Employee" index="1120" roles="Administration,PerformanceManagement" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-thumb_up">
+      <containers>
+        <container id="c102" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view2" container="c102" controller="EmployeeRating" view="grid1" roles="Administration" text="Rate Employee" />
+      </dataViews>
+    </page>
+    <page name="Administration" path="Administration" index="1130" title="Administration" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always" url="about:blank" customStyle="material-icon-admin_panel_settings">
+      <containers>
+      </containers>
+      <dataViews>
+      </dataViews>
+    </page>
+    <page name="LookUpDetails" path="Administration | Look Up Details" index="1140" roles="Administration,LookUpDetails" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-blur_on">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="LookUpType" view="grid1" text="Look Up Details" />
+        <dataView id="view2" container="c101" controller="LookUpValues" view="grid1" filterSource="view1" filterFields="LookUpTypeId" />
+      </dataViews>
+    </page>
+    <page name="AccessMenu" path="Administration | Access Menu" index="1150" title="Access Menu" roles="*" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-menu">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Roles" view="grid1" />
+      </dataViews>
+    </page>
+    <page name="Ratings" path="Administration | Ratings" index="1160" title="Ratings" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-grade">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Ratings" view="grid1" />
+      </dataViews>
+    </page>
+    <page name="WorkStatus" path="Administration | Work Status" index="1170" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always" title="Work Status">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Work_Status" view="On_WFH" showActionBar="false" showDescription="false" showViewSelector="false" activator="Tab" text="WFH" showDetailsInListMode="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+        <dataView id="view2" container="c101" controller="Work_Status" view="On_Leave" activator="Tab" text="Leave" />
+        <dataView id="view3" container="c101" controller="Work_Status" view="In_Office" activator="Tab" text="Office" />
+      </dataViews>
+    </page>
+    <page name="Approvals" path="Approvals" index="1180" roles="GoalApprovals" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-thumb_up">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="GoalAssigneTo" view="grid1" text="Approvals" />
+      </dataViews>
+    </page>
+    <page name="HolidayCalendar" path="Holiday Calendar" index="1190" roles="*" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-event">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="HOLIDAY_INFORMATION" view="grid1" text="Holiday Calendar" />
+      </dataViews>
+    </page>
+    <page name="InVoices" path="Invoices" index="1200" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-receipt_long">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Invoices" view="Invoices" startCommandName="Edit" text="Invoices" />
+      </dataViews>
+    </page>
+    <page name="Home" path="Profile Details" index="1210" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-account_box">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="UserDB" view="LoginUserDetails" showActionBar="false" showActionButtons="None" showDescription="false" showViewSelector="false" showDetailsInListMode="false" showPageSize="false" showSearchBar="false" showQuickFind="false" text="Profile Details" />
+      </dataViews>
+    </page>
+    <page name="LeaveManagement" path="Leave Management" index="1220" roles="*" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-event" url="about:blank">
+      <containers>
+      </containers>
+      <dataViews>
+      </dataViews>
+    </page>
+    <page name="LeavesWFH" path="Leave Management | Leaves &amp; WFH" index="1230" roles="*" useExtenders="false" offline="false" kiosk="false" generate="Always">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="QTDashBoard" view="LeaveManagement" showActionButtons="None" text="Leaves &amp; WFH" activator="Tab" />
+      </dataViews>
+    </page>
+    <page name="TodaysAttendance" path="Leave Management | Todays Attendance" index="1240" roles="Administration" useExtenders="false" offline="false" kiosk="false" generate="Always">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+        <dataView id="view1" container="c101" controller="Work_Status" view="On_WFH" showActionBar="false" showDescription="false" showViewSelector="false" activator="Tab" text="WFH" showDetailsInListMode="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+        <dataView id="view2" container="c101" controller="Work_Status" view="On_Leave" activator="Tab" text="Leave" />
+        <dataView id="view3" container="c101" controller="Work_Status" view="In_Office" activator="Tab" text="Office" />
+      </dataViews>
+    </page>
+  </pages>
+  <userControls>
+    <userControl name="Login" prefix="uc" generate="FirstTimeOnly">
+      <body>&lt;link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"&gt;
+    &lt;link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css"&gt;
+    &lt;!--&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"&gt;--&gt;
+
+    &lt;link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"&gt;
+ &lt;%--   &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"&gt;&lt;/script&gt;--%&gt;
+    &lt;style&gt;
+        
+       .container{
+
+    position: relative;
+    top: 20%;
+    height:46%;
+    background-color: white;
+    width: 29%;
+    float: right;
+    right: 130px;
+    border-radius:8px;
+}
+
+       .app-min-lg .container {
+    width: 17%;
+    height: 46%;
+}
+
+
+    .logo{
+  /* The image used */
+  min-height: 600px;
+
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+    .app-bootstrap:not(.has-navbar-static-top) {
+    padding-top: 0;
+    padding-bottom:0;
+}
+ 
+ .app-min-md .carousel-indicators {
+
+    display: none;
+}      
+&lt;/style&gt;            
+&lt;div data-app-role="page" data-content-framework="bootstrap"&gt;
+        
+        &lt;!-- Main jumbotron for a primary marketing message or call to action --&gt;
+         &lt;div id="carousel-example-generic" class="carousel slide" data-ride="carousel"&gt;
+                &lt;!-- Indicators --&gt;
+                &lt;ol class="carousel-indicators"&gt;
+                    &lt;li data-target="#carousel-example-generic" data-slide-to="0" class="active"&gt;&lt;/li&gt;
+                    &lt;li data-target="#carousel-example-generic" data-slide-to="1"&gt;&lt;/li&gt;
+                    &lt;li data-target="#carousel-example-generic" data-slide-to="2"&gt;&lt;/li&gt;
+                &lt;/ol&gt;
+                &lt;!-- Wrapper for slides --&gt;
+                &lt;div class="carousel-inner"&gt;
+                    &lt;div class="item active" style="height:700px"&gt;
+
+                        &lt;img src="./images/bcimg.jpg" style="width:50%;height:100%" /&gt;                        
+                        &lt;div class="logo" style="float: left;width: 50%;top:6%;"&gt;
+                            
+                        &lt;/div&gt;
+                        &lt;div class="container"&gt;
+            
+                &lt;div class="navbar-collapse"&gt;
+                    &lt;div class="navbar-form navbar-right" role="form"&gt;
+                        &lt;h3 style="color: #1ccf1c;""&gt;Login&lt;/h3&gt;
+                        &lt;br /&gt;                         
+                        &lt;div class="form-group"&gt;
+                            &lt;input id="login-user-name" type="text" placeholder="Username" class="form-control" autocapitalize="off"&gt;
+                        &lt;/div&gt;
+                        &lt;br /&gt; 
+                        &lt;br /&gt;                                      
+                        &lt;div class="form-group"&gt;
+                            &lt;input id="login-password" type="password" placeholder="Password" class="form-control"&gt;
+                        &lt;/div&gt;
+                        &lt;br /&gt;
+                        &lt;br /&gt;
+                        &lt;button id="login-button" class="btn btn-success"&gt;SIGN IN&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;!--/.navbar-collapse --&gt;
+            &lt;/div&gt;                       
+                        &lt;!--&lt;div class="carousel-caption"&gt;
+                            &lt;h2&gt;Connect, Optimize and Automate Your Enterprise Fleet&lt;/h2&gt;
+                            &lt;p&gt;Our enterprise fleet management platform gives you the big picture by connecting your assets, people and work together on one platform to improve safety, efficiency and compliance.&lt;/p&gt;
+                        &lt;/div&gt;--&gt;
+                    &lt;/div&gt;
+                    
+                &lt;/div&gt;
+
+              
+
+               &lt;/div&gt;               
+            
+            
+        &lt;/div&gt;
+    &lt;/div&gt; 
+
+
+&lt;/div&gt;
+
+
+    &lt;script type="text/javascript"&gt;
+        (function () {
+            var resources = Web.MembershipResources.Messages;
+
+            function performLogin(username, password) {
+
+                var userNameElem = $('#login-user-name'),
+                    passwordElem = $('#login-password');
+
+                if (!username)
+                    username = userNameElem.val();
+                if (!password)
+                    password = passwordElem.val();
+
+                if (!username)
+                    $app.alert(resources.BlankUserName, function () {
+                        userNameElem.focus();
+                    });
+                else if (!password)
+                    $app.alert(resources.BlankPassword, function () {
+                        passwordElem.focus();
+                    });
+                else
+                    $app.login(username, password, true,
+                        function () {
+                            setTimeout(function() {
+                              $app._navigated = true;
+                              // Option #1 - navigate to the protected page specified in ReturnUrl 
+                              //var returnUrl = window.location.href.match(/\?ReturnUrl=(.+)$/);
+                              //window.location.replace(returnUrl &amp;&amp; decodeURIComponent(returnUrl[1]) || __baseUrl);
+
+                              // Option #2 - always allow the app to choose the landing page after the successful login
+                              window.location.replace(__baseUrl);
+                            });
+                        },
+                        function () {
+                            $app.alert(resources.InvalidUserNameAndPassword, function () {
+                                userNameElem.focus();
+                            });
+                        });
+                return false;
+            }
+
+            $(document)
+                .on('click', '#login-button', function () {
+                    performLogin();
+                })
+                .on('click', '#admin-login', function () {
+                    performLogin('admin', 'admin123%');
+                })
+                .on('click', '#user-login', function () {
+                    performLogin('user', 'user123%');
+                })
+                .on('keydown', 'input', function (event) {
+                    if (event.which == 13) {
+                        event.preventDefault();
+                        performLogin();
+                        return false;
+                    }
+                });
+        })();
+    &lt;/script&gt;
+
+            </body>
+    </userControl>
+    <userControl name="RefreshData" prefix="uc" generate="FirstTimeOnly" />
+  </userControls>
+</application>

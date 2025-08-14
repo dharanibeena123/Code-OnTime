@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode title="^SiteHome^Home^SiteHome^" description="" url="~/Default.aspx">
+    <siteMapNode title="Dash Board" description="" url="~/Pages/DashBoard.aspx" roles="Administration" cssClass="material-icon-dashboard" />
+    <siteMapNode title="Role Management" description="" url="~/Pages/RoleManagement.aspx" roles="Administration,RoleManagement" cssClass="material-icon-account_tree" />
+    <siteMapNode title="Employee Management" description="" roles="Administration" cssClass="material-icon-groups">
+      <siteMapNode title="Active Employees" description="" url="~/Pages/ActiveEmployees.aspx" roles="Administration,EmployeeManagement" cssClass="material-icon-group_add_rounded" />
+      <siteMapNode title="In Active Employees" description="" url="~/Pages/InActiveEmployees.aspx" roles="Administration,EmployeeManagement" cssClass="material-icon-block" />
+    </siteMapNode>
+    <siteMapNode title="Project Management" description="" url="~/Pages/ProjectManagement.aspx" roles="Administration,ProjectManagement" cssClass="material-icon-assignment" />
+    <siteMapNode title="EmployeeSpecific" description="" url="~/Pages/EmployeeSpecific.aspx" roles="Administration" cssClass="material-icon-pending_actions" />
+    <siteMapNode title="Goal Management" description="" url="~/Pages/GoalManagement.aspx" roles="Administration,GoalManagement" cssClass="material-icon-track_changes" />
+    <siteMapNode title="Performance Management" description="" roles="Administration,PerformanceManagement" cssClass="material-icon-assessment">
+      <siteMapNode title="Rate Employee" description="" url="~/Pages/RateEmployee.aspx" roles="Administration,PerformanceManagement" cssClass="material-icon-thumb_up" />
+    </siteMapNode>
+    <siteMapNode title="Administration" description="" roles="Administration" cssClass="material-icon-admin_panel_settings">
+      <siteMapNode title="Look Up Details" description="" url="~/Pages/LookUpDetails.aspx" roles="Administration,LookUpDetails" cssClass="material-icon-blur_on" />
+      <siteMapNode title="Access Menu" description="" url="~/Pages/AccessMenu.aspx" roles="*" cssClass="material-icon-menu" />
+      <siteMapNode title="Ratings" description="" url="~/Pages/Ratings.aspx" roles="Administration" cssClass="material-icon-grade" />
+      <siteMapNode title="Work Status" description="" url="~/Pages/WorkStatus.aspx" roles="Administration" />
+    </siteMapNode>
+    <siteMapNode title="Approvals" description="" url="~/Pages/Approvals.aspx" roles="GoalApprovals" cssClass="material-icon-thumb_up" />
+    <siteMapNode title="Holiday Calendar" description="" url="~/Pages/HolidayCalendar.aspx" roles="*" cssClass="material-icon-event" />
+    <siteMapNode title="Invoices" description="" url="~/Pages/InVoices.aspx" roles="Administration" cssClass="material-icon-receipt_long" />
+    <siteMapNode title="Profile Details" description="" url="~/Pages/Home.aspx" cssClass="material-icon-account_box" />
+    <siteMapNode title="Leave Management" description="" roles="*" cssClass="material-icon-event">
+      <siteMapNode title="Leaves &amp; WFH" description="" url="~/Pages/LeavesWFH.aspx" roles="*" />
+      <siteMapNode title="Todays Attendance" description="" url="~/Pages/TodaysAttendance.aspx" roles="Administration" />
+    </siteMapNode>
+  </siteMapNode>
+</siteMap>

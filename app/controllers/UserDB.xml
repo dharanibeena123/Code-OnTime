@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="UserDB" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="Users" type="DataView" label="Users">
+      <dataView controller="Users" view="LogUser" />
+    </field>
+    <field name="Approver" type="DataView" label="Approver">
+      <dataView controller="Approver" view="grid1" />
+    </field>
+  </fields>
+  <views>
+    <view id="LoginUserDetails" type="Form" label="Login User Details">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="Users" columns="15">
+              <dataView showActionBar="false" showDescription="false" showViewSelector="false" showPageSize="false" showSearchBar="false" showQuickFind="false" />
+            </dataField>
+          </dataFields>
+        </category>
+        <category headerText="Notification" id="c2">
+          <dataFields>
+            <dataField fieldName="Approver" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions />
+</dataController>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="EmployeeDB" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <fields>
+    <field name="LogUserVC" type="String" label="👤 " computed="true" isVirtual="true" length="5000" htmlEncode="false" />
+    <field name="Employee_Master" type="DataView" label="👤 ">
+      <dataView controller="Employee_Master" view="grid1" />
+    </field>
+  </fields>
+  <views>
+    <view id="Employee" type="Form" label="Employee Management" tags="item-heading-none">
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="LogUserVC" columns="50" textMode="Static" />
+          </dataFields>
+          <description />
+        </category>
+        <category id="c2" headerText="Employee Master">
+          <dataFields>
+            <dataField fieldName="Employee_Master" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute"><![CDATA[DECLARE @NAME NVARCHAR(150), @Email NVARCHAR(20), @Joining_Date DATETIME, @Emp_Position NVARCHAR(50);
+SELECT @NAME =UserName 
+FROM [dbo].[Users]
+WHERE UserID = @BusinessRules_UserId;
+SET @LogUserVC = '<p style="color:blue; font-weight: bold; font-size:13px;">' + 'Login User' + '  --  ' + @NAME + '</p>';]]></rule>
+  </businessRules>
+</dataController>

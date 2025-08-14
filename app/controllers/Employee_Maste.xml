@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Employee_Maste" conflictDetection="overwriteChanges" label="Employee_Maste" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[dbo].[Employee_Master]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [dbo].[Employee_Master]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="EMPID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Empid" readOnly="true" />
+    <field name="EmployeeName" type="String" label="Employee Name" length="150" showInSummary="true" allowNulls="false" />
+    <field name="Emp_IDNo" type="String" label="Employee ID.No" length="10" showInSummary="true" />
+    <field name="Joining_Date" type="DateTime" label="Joining Date" showInSummary="true" allowNulls="false" />
+    <field name="Emp_Position" type="String" label="Employee Position" length="50" showInSummary="true" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Employee Master" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Emp_IDNo" columns="10" />
+        <dataField fieldName="EmployeeName" />
+        <dataField fieldName="Joining_Date" columns="10" tag="calendar-disabled&#xD;&#xA;" />
+        <dataField fieldName="Emp_Position" columns="50" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" tag="calendar-disabled" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" tag="calendar-disabled" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Employee Details" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Add Employee Details">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Employee Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="Emp_IDNo" columns="10" />
+            <dataField fieldName="EmployeeName" />
+            <dataField fieldName="Joining_Date" columns="10" />
+            <dataField fieldName="Emp_Position" columns="50" />
+            <dataField fieldName="CreatedBy" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="10" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action commandName="SQL" headerText="Conver to User" id="a100">
+        <data><![CDATA[DECLARE @UName NVARCHAR(150);
+IF EXISTS
+(
+    SELECT *
+    FROM Users
+    WHERE EmpID = @EmpID
+)
+    BEGIN
+        SELECT @UName = UserName
+        FROM Users
+        WHERE EmpID = @EmpID;
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = @UName + 'This Employee Alredy in Users.';
+    END;
+    ELSE
+    BEGIN
+        EXEC [dbo].[Create_user] 
+             @BusinessRules_UserName, 
+             @EmpID;
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowViewMessage = 'User Created Successfully..........';
+    END;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" headerText="Add Employee" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="grid1" />
+      <action id="a2" whenKeySelected="true" commandName="Delete" cssClass="DeleteIcon" whenView="grid1" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

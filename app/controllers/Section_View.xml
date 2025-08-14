@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Section_View" conflictDetection="overwriteChanges" label="Section_View" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="dbo.Section_View" custom="true">
+      <text><![CDATA[SELECT *
+FROM dbo.Section_View]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UserID" type="Int32" label="User#" showInSummary="true" allowNulls="false" isPrimaryKey="true" />
+    <field name="RoleID" type="Int32" allowNulls="false" label="Role#" showInSummary="true" isPrimaryKey="true" />
+    <field name="EMPID" type="Int64" allowNulls="false" label="Empid" showInSummary="true" isPrimaryKey="true" />
+    <field name="RoleName" type="String" label="Section Name" length="120" showInSummary="true" />
+    <field name="Role_Description" type="String" label="Description" length="150" showInSummary="true" />
+    <field name="Task_Details_VIew" type="DataView" label="Task Details VIew">
+      <dataView controller="Task_Details_VIew" view="grid1" filterFields="RoleID,UserID,EmpID" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Sections" filter="UserID IN (SELECT  UserID FROM UserRoles&#xD;&#xA;WHERE UserID=@BusinessRules_UserId)" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="RoleID" columns="15" hidden="true" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="EMPID" columns="15" hidden="true" />
+        <dataField fieldName="RoleName" columns="50" />
+        <dataField fieldName="Role_Description" columns="50" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Task Details">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Section Details" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+            <dataField fieldName="RoleID" columns="15" hidden="true" />
+            <dataField fieldName="EMPID" columns="15" hidden="true" />
+            <dataField fieldName="RoleName" columns="50" />
+            <dataField fieldName="Role_Description" columns="50" />
+          </dataFields>
+        </category>
+        <category headerText="Task Details" id="c2">
+          <dataFields>
+            <dataField fieldName="Task_Details_VIew" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

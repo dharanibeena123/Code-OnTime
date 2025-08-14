@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="EmployeeRating" conflictDetection="overwriteChanges" label="EmployeeRating" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Users " custom="true">
+      <text><![CDATA[SELECT *
+FROM Users ]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UserID" type="Int32" allowNulls="false" isPrimaryKey="true" label="User#" readOnly="true" />
+    <field name="EmployeeNo" type="Int64" label="Employee No" showInSummary="true" />
+    <field name="UserName" type="String" allowNulls="false" label="Email" length="120" showInSummary="true" />
+    <field name="FullName" type="String" allowNulls="false" label="Employee Name" length="150" showInSummary="true" />
+    <field name="Password" type="String" allowNulls="false" label="Password" length="100" />
+    <field name="DecPass" type="String" label="Dec Pass" length="50" showInSummary="true" />
+    <field name="Email" type="String" label="Email" length="100" showInSummary="true" />
+    <field name="Contact_Number" type="Decimal" label="Contact Number" />
+    <field name="Joining_Date" type="DateTime" label="Joining Date" />
+    <field name="Emp_Position" type="String" label="Emp Position" length="50" />
+    <field name="Latitude" type="Decimal" label="Latitude" />
+    <field name="Longitude" type="Decimal" label="Longitude" />
+    <field name="CreatedBy" type="String" label="Created By" length="120" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="FromDate" type="DateTime" label="From Date" />
+    <field name="ToDate" type="DateTime" label="To Date" />
+    <field name="DocType" type="Int32" label="Doc Type" />
+    <field name="Picture" type="Byte[]" onDemand="true" sourceFields="UserID" onDemandHandler="UsersPicture" onDemandStyle="Thumbnail" allowQBE="false" allowSorting="false" label="Picture" />
+    <field name="IsActive" type="Int32" label="Is Active" />
+    <field name="Photo" type="String" allowQBE="false" allowSorting="false" label="Photo" />
+    <field name="PhotoFileName" type="String" label="Photo File Name" length="150" />
+    <field name="PhotoContentType" type="String" label="Photo Content Type" length="150" />
+    <field name="UpdatePassYN" type="Int32" label="Update Pass YN" />
+    <field name="PhotoLength" type="Int32" label="Photo Length" />
+    <field name="GroupID" type="Int64" label="Group#" />
+    <field name="RoleGroup_Name" type="String" label="Role Group Name" length="150" />
+    <field name="OldPassword" type="String" label="Old Password" length="100" />
+    <field name="OldDecPassword" type="String" label="Old Dec Password" length="100" />
+    <field name="UID" type="Int32" label="Uid" />
+    <field name="TaskStatus" type="String" label="Task Status" length="50" />
+    <field name="Current_Rating" type="String" label="Current Rating" length="50" allowNulls="false">
+      <items style="ListBox" dataController="Ratings" dataView="grid1" dataTextField="RatingName" dataValueField="RatingName" />
+    </field>
+    <field name="GoalRating" type="Int64" label="Goal Rating" computed="true" isVirtual="true" length="150">
+      <formula>SELECT  avg(GM.[PercentageOfCompletion])
+FROM Goal_Management GM
+WHERE GM.AssignedToID = UserID
+</formula>
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Employee Rating" filter="IsActive=1" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="15" />
+        <dataField fieldName="FullName" />
+        <dataField fieldName="DecPass" columns="50" hidden="true" />
+        <dataField fieldName="Email" hidden="true" />
+        <dataField fieldName="Contact_Number" columns="15" hidden="true" />
+        <dataField fieldName="Emp_Position" columns="50" hidden="true" />
+        <dataField fieldName="Latitude" columns="15" hidden="true" />
+        <dataField fieldName="Longitude" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="Picture" columns="15" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="Photo" rows="5" hidden="true" />
+        <dataField fieldName="UserName" hidden="true" />
+        <dataField fieldName="PhotoFileName" hidden="true" />
+        <dataField fieldName="PhotoContentType" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+        <dataField fieldName="GroupID" columns="15" hidden="true" />
+        <dataField fieldName="RoleGroup_Name" hidden="true" />
+        <dataField fieldName="UID" columns="15" hidden="true" />
+        <dataField fieldName="TaskStatus" columns="50" hidden="true" />
+        <dataField fieldName="GoalRating" columns="15" />
+        <dataField fieldName="Current_Rating" columns="50" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Edit Employee Rating">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmployeeNo" columns="15" textMode="Static" />
+            <dataField fieldName="FullName" columns="30" textMode="Static" />
+            <dataField fieldName="UserName" columns="50" textMode="Static" hidden="true" />
+            <dataField fieldName="GoalRating" columns="15" textMode="Static" />
+            <dataField fieldName="Current_Rating" columns="50" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="LogEmployees" type="Grid" commandId="command1" label="Employee Rating" filter="IsActive=1 and UserID=@BusinessRules_UserID" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="15" />
+        <dataField fieldName="FullName" />
+        <dataField fieldName="DecPass" columns="50" hidden="true" />
+        <dataField fieldName="Email" hidden="true" />
+        <dataField fieldName="Contact_Number" columns="15" hidden="true" />
+        <dataField fieldName="Emp_Position" columns="50" hidden="true" />
+        <dataField fieldName="Latitude" columns="15" hidden="true" />
+        <dataField fieldName="Longitude" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="Picture" columns="15" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="Photo" rows="5" hidden="true" />
+        <dataField fieldName="UserName" hidden="true" />
+        <dataField fieldName="PhotoFileName" hidden="true" />
+        <dataField fieldName="PhotoContentType" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+        <dataField fieldName="GroupID" columns="15" hidden="true" />
+        <dataField fieldName="RoleGroup_Name" hidden="true" />
+        <dataField fieldName="UID" columns="15" hidden="true" />
+        <dataField fieldName="TaskStatus" columns="50" hidden="true" />
+        <dataField fieldName="GoalRating" columns="15" />
+        <dataField fieldName="Current_Rating" columns="50" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" whenView="grid1" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action commandName="Edit" id="a100" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="EMployeeOTold" label="EMployeeOTold" conflictDetection="overwriteChanges" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Users" custom="true">
+      <text><![CDATA[SELECT *
+FROM Users ]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UserID" type="Int32" allowNulls="false" isPrimaryKey="true" label="EmployeeID" readOnly="true" />
+    <field name="UserName" type="String" label="Email" length="120" showInSummary="true" allowNulls="false" />
+    <field name="FullName" type="String" label="Employee Full Name" length="100" allowNulls="false" />
+    <field name="Password" type="String" label="Password" length="100" allowNulls="false" causesCalculate="true" />
+    <field name="DecPass" type="String" label="Dec Pass" length="50">
+      <formula />
+    </field>
+    <field name="Email" type="String" label="Email" length="100" showInSummary="true" allowNulls="false" />
+    <field name="Contact_Number" type="Decimal" label="Contact Number" allowNulls="false" />
+    <field name="Joining_Date" type="DateTime" label="Joining Date" allowNulls="false" />
+    <field name="Emp_Position" type="String" label="Employee Position" length="150" allowNulls="false" contextFields="LookUpTypeID=2">
+      <items style="DropDownList" dataController="LookUpValues" dataView="grid1" dataTextField="ValueDescription" dataValueField="ValueDescription" />
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="120" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" showInSummary="true" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="Picture" type="Byte[]" label="Picture" sourceFields="UserID" onDemand="true" onDemandHandler="UsersPicture" onDemandStyle="Thumbnail" />
+    <field name="IsActive" type="Int32" label="Status" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="1" text="Enabled" />
+        <item value="0" text="Disabled" />
+      </items>
+    </field>
+    <field name="Photo" type="Byte[]" label="Photo" sourceFields="UserID" onDemand="true" onDemandHandler="UsersPhoto" onDemandStyle="Thumbnail" />
+    <field name="PhotoFileName" type="String" label="Photo File Name" length="150" />
+    <field name="PhotoContentType" type="String" label="Photo Content Type" length="150" />
+    <field name="PhotoLength" type="Int64" label="Photo Length" />
+    <field name="UpdatePassYN" type="Int16" label="Update Pass YN" />
+    <field name="OldPassword" type="String" label="Old Password" length="150" computed="true" isVirtual="true" allowNulls="false" />
+    <field name="RoleGroup_Name" type="String" label="Employee Role" length="150" allowNulls="false">
+      <items style="DropDownList" dataController="Roles_Group" dataView="grid1" dataTextField="RoleGroup_Name" dataValueField="RoleGroup_Name" copy="GroupID=GroupID" />
+    </field>
+    <field name="GroupID" type="Int64" label="Group ID" />
+    <field name="GoalRating" type="Int64" label="Globle Rating" computed="true" isVirtual="true" length="150">
+      <formula>SELECT  avg(GM.[PercentageOfCompletion])
+FROM Goal_Management GM
+WHERE GM.AssignedToID = UserID
+</formula>
+    </field>
+    <field name="Current_Rating" type="String" label="Current Rating" length="50" allowNulls="false">
+      <items style="DropDownList" dataController="Ratings" dataView="grid1" dataTextField="RatingName" dataValueField="RatingName" />
+    </field>
+    <field name="EmployeeNo" type="Int64" allowNulls="false" label="Employee No" length="150" />
+    <field name="Leaves" type="Int16" label="Leaves" computed="true" isVirtual="true">
+      <formula>SELECT SUM(LM.Days)
+FROM Leave_Management LM
+WHERE LM.EmpID=UserID
+AND Type=1</formula>
+    </field>
+    <field name="WFH" type="Int16" label="WFH" computed="true" isVirtual="true">
+      <formula>SELECT SUM(LM.Days)
+FROM Leave_Management LM
+WHERE LM.EmpID=UserID
+AND Type=2</formula>
+    </field>
+    <field name="View_Leaves" type="DataView" label="List of Leave Management">
+      <dataView controller="List_of_Leave_Management" view="Leave" filterFields="UserID" />
+    </field>
+    <field name="View_WFH" type="DataView" label="List of Leave Management">
+      <dataView controller="List_of_Leave_Management" view="WFH" filterFields="UserID" />
+    </field>
+  </fields>
+  <views>
+    <view id="EMployeeOT" type="Grid" commandId="command1" label="Employee OT" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive=1 AND UserID = @BusinessRules_UserID" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="30" />
+        <dataField fieldName="FullName" columns="30">
+          <headerText>Employee Name</headerText>
+        </dataField>
+        <dataField fieldName="Leaves" columns="15" />
+        <dataField fieldName="WFH" columns="15" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Enabled" test="$row.IsActive==1" />
+        <expression type="ClientScript" result="Disabled" test="$row.IsActive==0" />
+      </styles>
+    </view>
+    <view id="EmployeeOTEdit" type="Form" commandId="command1" label="New User">
+      <headerText />
+      <categories>
+        <category headerText="Employee Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="FullName" columns="50" textMode="Static" />
+            <dataField fieldName="Leaves" columns="15" />
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="AdminEmp_OT" type="Grid" commandId="command1" label="Employee OT" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive=1" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="30" />
+        <dataField fieldName="FullName" columns="30">
+          <headerText>Employee Name</headerText>
+        </dataField>
+        <dataField fieldName="Leaves" columns="15" />
+        <dataField fieldName="WFH" columns="15" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Enabled" test="$row.IsActive==1" />
+        <expression type="ClientScript" result="Disabled" test="$row.IsActive==0" />
+      </styles>
+    </view>
+    <view id="AdminEdit" type="Form" commandId="command1" label="New User">
+      <headerText />
+      <categories>
+        <category id="c1" tab="Leaves" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="FullName" columns="50" textMode="Static" hidden="true" />
+            <dataField fieldName="Leaves" columns="15" hidden="true" />
+            <dataField fieldName="WFH" columns="15" hidden="true" />
+            <dataField fieldName="View_Leaves" columns="15" />
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category id="c2" tab="WFH">
+          <dataFields>
+            <dataField fieldName="View_WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a105" commandName="Select" commandArgument="EmployeeOTEdit" whenView="EMployeeOT" />
+      <action id="a100" commandName="Select" commandArgument="AdminEdit" whenView="AdminEmp_OT" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Custom" headerText="Close" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Custom" headerText="Close" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" headerText="Close" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action commandName="Edit" id="a100" whenLastCommandName="Edit" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute" view="xxx"><![CDATA[SELECT   @Leaves=Leaves, @WFH=WFH
+FROM Quaters_Information
+WHERE CAST(GETDATE() AS DATE) BETWEEN StartDate AND EndDate
+]]></rule>
+  </businessRules>
+  <blobAdapterConfig />
+</dataController>

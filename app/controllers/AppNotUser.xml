@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="AppNotUser" conflictDetection="overwriteChanges" label="AppNotUser" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="AppNotUser" custom="true">
+      <text><![CDATA[SELECT DocID InvID, 
+       DocNo TxnID, 
+       DocType TxnType, 
+       DocID Inv_HeadID, 
+       DocID SSID, 
+       DocID EmpID,
+	   DocID OC_ID,
+	   DocID PayRollID,
+	   DocID VendorID,
+	   DocID HeadID,
+	   DocID ItemID,
+	   DocID CntID,
+	   DocID VacId,
+       *
+FROM AppNotUser]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="NotID" type="Decimal" allowNulls="false" label="Not#" showInSummary="true" isPrimaryKey="true" />
+    <field name="DocID" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="DocNo" type="Int64" allowNulls="false" label="Doc No" showInSummary="true" />
+    <field name="OrgID" type="Int32" allowNulls="false" label="Org#" showInSummary="true" />
+    <field name="StoreID" type="Int32" allowNulls="false" label="Store#" showInSummary="true" />
+    <field name="AppID" type="Int32" allowNulls="false" label="App#" />
+    <field name="Lavel" type="Int32" allowNulls="false" label="Level" />
+    <field name="UserId" type="Int32" allowNulls="false" label="User#" isPrimaryKey="true" />
+    <field name="UserName" type="String" allowNulls="false" label="User Name" length="150" />
+    <field name="ApprovalStatus" type="Int32" allowNulls="false" label="Approval Status">
+      <items style="DropDownList">
+        <item value="0" text="Draft" />
+        <item value="1" text="Yes" />
+        <item value="3" text="Forwarded" />
+        <item value="2" text="Rejected" />
+      </items>
+    </field>
+    <field name="DocWIth" type="Int32" allowNulls="false" label="Doc With Whom">
+      <items style="DropDownList">
+        <item value="0" text="No" />
+        <item value="1" text="yes" />
+      </items>
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="Remarks" type="String" label="Remarks" length="500" />
+    <field name="InvID" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="TxnID" type="Int64" allowNulls="false" label="Doc No" showInSummary="true" />
+    <field name="TxnType" type="Int32" label="Txn Type" showInSummary="true" />
+    <field name="DocType" type="Int32" label="Txn Type" showInSummary="true">
+      <formula />
+    </field>
+    <field name="Inv_HeadID" type="Int64" label="Inv Head ID" />
+    <field name="SSID" type="Decimal" label="Ssid" />
+    <field name="EmpID" type="Int32" label="Emp ID" />
+    <field name="AppNotLines" type="DataView" label="App Not Lines">
+      <dataView controller="AppNotLines" view="grid1" />
+    </field>
+    <field name="TxnNo" type="String" label="TRX No" length="50">
+      <formula />
+    </field>
+    <field name="DelegateUser" type="String" label="Delegate User" length="100" />
+    <field name="OC_ID" type="Int64" label="OC ID" />
+    <field name="PayRollID" type="Int64" label="Pay Roll ID" />
+    <field name="VendorID" type="Int64" label="Vendor ID" />
+    <field name="HeadID" type="Int64" label="Head ID" />
+    <field name="ItemID" type="Decimal" label="Doc#" showInSummary="true" />
+    <field name="CntID" type="Int64" label="Cnt ID" />
+    <field name="VacId" type="Int64" label="Vac Id" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Notification Users" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" sortExpression="NotID desc ,Lavel asc">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="TxnNo" columns="25" />
+        <dataField fieldName="DocNo" columns="15" hidden="true" />
+        <dataField fieldName="OrgID" columns="15" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="AppID" columns="15" hidden="true" />
+        <dataField fieldName="NotID" columns="15" hidden="true" />
+        <dataField fieldName="Lavel" columns="15" />
+        <dataField fieldName="UserId" columns="15" hidden="true" />
+        <dataField fieldName="UserName" columns="25" />
+        <dataField fieldName="DelegateUser" columns="20" />
+        <dataField fieldName="ApprovalStatus" columns="20" />
+        <dataField fieldName="DocWIth" columns="15" />
+        <dataField fieldName="Remarks" />
+        <dataField fieldName="InvID" columns="15" hidden="true" />
+        <dataField fieldName="TxnID" columns="15" hidden="true" />
+        <dataField fieldName="TxnType" columns="15" hidden="true" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="Inv_HeadID" columns="15" hidden="true" />
+        <dataField fieldName="SSID" columns="15" hidden="true" />
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="OC_ID" columns="15" hidden="true" />
+        <dataField fieldName="PayRollID" columns="15" hidden="true" />
+        <dataField fieldName="VendorID" columns="15" hidden="true" />
+        <dataField fieldName="HeadID" columns="15" hidden="true" />
+        <dataField fieldName="ItemID" columns="15" hidden="true" />
+        <dataField fieldName="CntID" columns="15" hidden="true" />
+        <dataField fieldName="VacId" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Notification Users" baseViewId="createForm1">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Notification Information" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="NotID" columns="15" hidden="true" />
+            <dataField fieldName="DocID" columns="15" hidden="true" />
+            <dataField fieldName="TxnNo" columns="50" />
+            <dataField fieldName="DocNo" columns="15" hidden="true" />
+            <dataField fieldName="OrgID" columns="15" hidden="true" />
+            <dataField fieldName="StoreID" columns="15" hidden="true" />
+            <dataField fieldName="AppID" columns="15" hidden="true" />
+            <dataField fieldName="Lavel" columns="15" />
+            <dataField fieldName="UserId" columns="15" hidden="true" />
+            <dataField fieldName="UserName" />
+            <dataField fieldName="ApprovalStatus" columns="15" />
+            <dataField fieldName="DocWIth" columns="15" hidden="true" />
+            <dataField fieldName="Remarks" />
+            <dataField fieldName="InvID" columns="15" hidden="true" />
+            <dataField fieldName="TxnID" columns="15" hidden="true" />
+            <dataField fieldName="TxnType" columns="15" hidden="true" />
+            <dataField fieldName="DocType" columns="15" hidden="true" />
+            <dataField fieldName="Inv_HeadID" columns="15" hidden="true" />
+            <dataField fieldName="SSID" columns="15" hidden="true" />
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="Update Information" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="VacId" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="Notification Users">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="NotID" columns="15" hidden="true" />
+            <dataField fieldName="DocID" columns="15" hidden="true" />
+            <dataField fieldName="DocNo" columns="15" />
+            <dataField fieldName="OrgID" columns="15" hidden="true" />
+            <dataField fieldName="StoreID" columns="15" hidden="true" />
+            <dataField fieldName="AppID" columns="15" hidden="true" />
+            <dataField fieldName="Lavel" columns="15" />
+            <dataField fieldName="UserId" columns="15" />
+            <dataField fieldName="UserName" />
+            <dataField fieldName="ApprovalStatus" columns="15" />
+            <dataField fieldName="DocWIth" columns="15" />
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="Remarks" />
+            <dataField fieldName="VacId" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Custom" headerText="Close" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Custom" headerText="Close" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" headerText="Close" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" whenView="createForm1" commandName="Select" commandArgument="editForm1" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionBar" flat="true">
+      <action commandName="SQL" headerText="Refresh" id="a100">
+        <data><![CDATA[SET @Result_Refresh = 1
+]]></data>
+      </action>
+    </actionGroup>
+  </actions>
+</dataController>

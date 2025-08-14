@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Work_Status" conflictDetection="overwriteChanges" label="Work_Status" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Work_Status" custom="true">
+      <text><![CDATA[SELECT * FROM Work_Status]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UserID" type="Int32" allowNulls="false" isPrimaryKey="true" label="User#" readOnly="true" />
+    <field name="EmployeeNo" type="Int64" label="Employee No" showInSummary="true" />
+    <field name="FullName" type="String" allowNulls="false" label="Employee Name" length="150" showInSummary="true" />
+    <field name="Email" type="String" label="Email" length="100" showInSummary="true" />
+    <field name="Emp_Position" type="String" label="Emp Position" length="50" showInSummary="true" />
+    <field name="IsActive" type="Int32" label="Is Active" showInSummary="true" />
+    <field name="RoleGroup_Name" type="String" label="Role Group Name" length="150" />
+    <field name="Work_Status" type="String" allowNulls="false" label="Work Status" readOnly="true" length="9" />
+  </fields>
+  <views>
+    <view id="In_Office" type="Grid" commandId="command1" label="Work Status" filter="Work_Status='In Office'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="20" />
+        <dataField fieldName="FullName" columns="20" />
+        <dataField fieldName="Email" hidden="true" />
+        <dataField fieldName="Emp_Position" columns="20" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="RoleGroup_Name" hidden="true" />
+        <dataField fieldName="Work_Status" columns="20" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="On_WFH" type="Grid" commandId="command1" label="Work Status" filter="Work_Status='On WFH'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="20" />
+        <dataField fieldName="FullName" columns="20" />
+        <dataField fieldName="Email" hidden="true" />
+        <dataField fieldName="Emp_Position" columns="20" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="RoleGroup_Name" hidden="true" />
+        <dataField fieldName="Work_Status" columns="20" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="On_Leave" type="Grid" commandId="command1" label="Work Status" filter="Work_Status='On Leave'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmployeeNo" columns="20" />
+        <dataField fieldName="FullName" columns="20" />
+        <dataField fieldName="Email" hidden="true" />
+        <dataField fieldName="Emp_Position" columns="20" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="RoleGroup_Name" hidden="true" />
+        <dataField fieldName="Work_Status" columns="20" hidden="true" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,788 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="LabSampleCollection" conflictDetection="overwriteChanges" label="LabSampleCollection" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[LAB].[LabSampleCollection]" custom="true">
+      <text><![CDATA[SELECT *
+FROM [LAB].[LabSampleCollection]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="SampleID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Sample ID/Pack Slip No" readOnly="true" />
+    <field name="DocID" type="Decimal" allowNulls="false" label="Doc#" showInSummary="true" />
+    <field name="Visit_No" type="String" label="Visit No" length="50" showInSummary="true" />
+    <field name="Visit_Type" type="String" label="Visit Type" length="50" showInSummary="true" />
+    <field name="Doc_Type_ID" type="Int32" label="Doc Type#" showInSummary="true" />
+    <field name="LineID" type="Int32" label="Line#" showInSummary="true" />
+    <field name="Line_Type" type="String" label="Line Type" length="50" />
+    <field name="Transaction_Date" type="DateTime" label="Transaction Date" />
+    <field name="Order_No" type="Int32" label="Order No" />
+    <field name="Order_No_VC" type="String" label="Order No VC" length="50" />
+    <field name="Generic_Name" type="String" label="Generic Name" length="50" />
+    <field name="Services_Item_Code" type="String" label="Services Item Code" length="50" />
+    <field name="Service_Description" type="String" allowQBE="false" allowSorting="false" label="Service Description" />
+    <field name="Service_Category" type="String" label="Service Category" length="50" />
+    <field name="Qty" type="Decimal" label="Qty" />
+    <field name="UOM" type="String" label="Uom" length="10" />
+    <field name="Unit_Price" type="Decimal" label="Unit Price" />
+    <field name="Line_Total" type="Decimal" label="Line Total" />
+    <field name="Line_Tax_Amt" type="Decimal" label="Line Tax Amt" />
+    <field name="Line_Net" type="Decimal" label="Line Net" />
+    <field name="HID" type="Int32" label="Hid" />
+    <field name="HospitalName" type="String" label="Hospital Name" length="150" />
+    <field name="StoreID" type="Int32" label="Store#" />
+    <field name="Department" type="String" label="Department" length="50" />
+    <field name="PatientID" type="Int64" label="Patient#" />
+    <field name="DoctorID" type="Decimal" label="Doctor#" />
+    <field name="DoctorName" type="String" label="Doctor Name" length="150" />
+    <field name="Patient_Co_Pay" type="Decimal" label="Patient Co Pay" />
+    <field name="Patient_Max_Amt" type="Decimal" label="Patient Max Amt" />
+    <field name="Sponsor_Co_Pay" type="Decimal" label="Sponsor Co Pay" />
+    <field name="Total_Patient_Payable" type="Decimal" label="Total Patient Payable" />
+    <field name="Patient_VAT_Payable" type="Decimal" label="Patient VAT Payable" />
+    <field name="Patient_Net_Payable" type="Decimal" label="Patient Net Payable" />
+    <field name="Total_Sponsor_Payable" type="Decimal" label="Total Sponsor Payable" />
+    <field name="Sponsor_VAT_Payable" type="Decimal" label="Sponsor VAT Payable" />
+    <field name="Net_Sponsor_Payable" type="Decimal" label="Net Sponsor Payable" />
+    <field name="Payment_Method" type="String" label="Payment Method" length="30" />
+    <field name="Card_Equpiment" type="String" label="Card Equpiment" length="20" />
+    <field name="Card_No" type="String" label="Card No" length="50" />
+    <field name="Cash_Amount" type="Decimal" label="Cash Amount" />
+    <field name="Card_Amount" type="Decimal" label="Card Amount" />
+    <field name="IsApprovedYN" type="Int32" label="Is Approved YN" />
+    <field name="ApprovalStatus" type="String" label="Approval Status" length="50" />
+    <field name="Bank_Name" type="String" label="Bank Name" length="50" />
+    <field name="Receipt_No" type="String" label="Receipt No" length="50" />
+    <field name="Expiry_Date" type="DateTime" label="Expiry Date" />
+    <field name="Card_Equpiment2" type="String" label="Card Equpiment2" length="20" />
+    <field name="Card_No2" type="String" label="Card No2" length="50" />
+    <field name="Card_Amount2" type="Decimal" label="Card Amount2" />
+    <field name="Bank_Name2" type="String" label="Bank Name2" length="50" />
+    <field name="Receipt_No2" type="String" label="Receipt No2" length="50" />
+    <field name="Expiry_Date2" type="DateTime" label="Expiry Date2" />
+    <field name="Dose" type="Decimal" label="Dose" />
+    <field name="Units" type="String" label="Units" length="50" />
+    <field name="Start_Date" type="DateTime" label="Start Date" />
+    <field name="No_Days" type="Decimal" label="No Days" />
+    <field name="Drug_Instruction" type="String" label="Drug Instruction" length="50" />
+    <field name="PackageYN" type="Int32" label="Package YN" />
+    <field name="PaidYN" type="Int32" label="Paid YN" />
+    <field name="PayStatus" type="Int32" label="Pay Status" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="Bill_Status" type="Int32" label="Bill Status" />
+    <field name="PackageID" type="Int32" label="Package#" />
+    <field name="PackageCode" type="String" label="Package Code" length="150" />
+    <field name="Specimen" type="String" label="Specimen" length="50" />
+    <field name="LabStatus" type="String" label="Lab Status" length="50">
+      <items style="DropDownList">
+        <item value="Sample Collected" text="Sample Collected" />
+        <item value="Sample Sended" text="Sample Sended" />
+        <item value="Sample Rejected" text="Sample Rejected" />
+        <item value="Sample Received" text="Sample Received" />
+        <item value="Sample Accepted" text="Sample Accepted" />
+      </items>
+    </field>
+    <field name="Container_Name" type="String" label="Container Name" length="150" />
+    <field name="Code" type="String" label="Code" length="50" />
+    <field name="PatientDetails" type="String" label="Patient Details" computed="true" isVirtual="true" length="4000" htmlEncode="false">
+      <formula />
+    </field>
+    <field name="OrderDetails" type="String" label="Order Details" computed="true" isVirtual="true" length="4000">
+      <formula>'Order No' + '-' + Order_No_VC + ' , ' + 'Visit No' + ' - ' + Visit_No + ' , ' + 'Service Code' + '-' + Services_Item_Code + ' , ' + 'Service Name' + '-' + Service_Description + ' , ' + ISNULL(CAST(OrderDate AS NVARCHAR),'')</formula>
+    </field>
+    <field name="Numeric_Field" type="Decimal" label="Numeric" />
+    <field name="Alpha_Numeric" type="String" label="Alpha Numeric" length="150" />
+    <field name="ResultType" type="String" label="Result Type" length="50" />
+    <field name="Status_Remarks" type="String" label="Status Remarks" length="150" />
+    <field name="Internal_Comments" type="String" label="Internal Comments" length="150" />
+    <field name="LabPerformResults" type="DataView" label="Lab Perform Results">
+      <dataView controller="LabPerformResults" view="grid1" filterFields="SampleID" />
+    </field>
+    <field name="ResultValidation" type="String" label="Result" length="150" />
+    <field name="ResultStatus" type="String" label="Result Status" length="150">
+      <items style="DropDownList">
+        <item value="Result Pending" text="Result Pending" />
+        <item value="Result Certify" text="Result Certify" />
+        <item value="Result Rectify" text="Result Rectify" />
+      </items>
+    </field>
+    <field name="OrderDate" type="DateTime" label="Order Date" dataFormatString="YYYY-MM-DD HH:MI:SS" />
+  </fields>
+  <views>
+    <view id="SampleCollect" type="Grid" commandId="command1" label="Sample Collection" sortExpression="SampleID DESC" showInSelector="false" filter="LabStatus ='Sample Collected'" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" tag="item-aside" hidden="true" />
+        <dataField fieldName="SampleID" columns="20" />
+        <dataField fieldName="PatientDetails" rows="5" />
+        <dataField fieldName="OrderDetails" rows="5" />
+        <dataField fieldName="Order_No_VC" columns="50" hidden="true" />
+        <dataField fieldName="Visit_No" columns="50" hidden="true" />
+        <dataField fieldName="Visit_Type" columns="50" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="LineID" columns="15" hidden="true" />
+        <dataField fieldName="Line_Type" columns="50" hidden="true" />
+        <dataField fieldName="Transaction_Date" columns="10" tag="calendar-disabled" hidden="true" />
+        <dataField fieldName="Order_No" columns="15" hidden="true" />
+        <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+        <dataField fieldName="Services_Item_Code" columns="50" hidden="true" />
+        <dataField fieldName="Service_Description" rows="5" hidden="true" />
+        <dataField fieldName="Service_Category" columns="50" hidden="true" />
+        <dataField fieldName="Qty" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="UOM" columns="10" hidden="true" />
+        <dataField fieldName="Unit_Price" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Total" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Tax_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Net" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="HospitalName" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="Department" columns="50" hidden="true" />
+        <dataField fieldName="PatientID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorName" columns="30" textMode="Static">
+          <headerText>Consulting Doctor</headerText>
+        </dataField>
+        <dataField fieldName="Patient_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Max_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Patient_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Net_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Net_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Payment_Method" columns="30" hidden="true" />
+        <dataField fieldName="Card_Equpiment" columns="20" hidden="true" />
+        <dataField fieldName="Card_No" columns="50" hidden="true" />
+        <dataField fieldName="Cash_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Card_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+        <dataField fieldName="ApprovalStatus" columns="50" hidden="true" />
+        <dataField fieldName="Bank_Name" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Card_Equpiment2" columns="20" hidden="true" />
+        <dataField fieldName="Card_No2" columns="50" hidden="true" />
+        <dataField fieldName="Card_Amount2" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Bank_Name2" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No2" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date2" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Dose" columns="15" hidden="true" />
+        <dataField fieldName="Units" columns="50" hidden="true" />
+        <dataField fieldName="Start_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="No_Days" columns="15" hidden="true" />
+        <dataField fieldName="Drug_Instruction" columns="50" hidden="true" />
+        <dataField fieldName="PackageYN" columns="15" hidden="true" />
+        <dataField fieldName="PaidYN" columns="15" hidden="true" />
+        <dataField fieldName="PayStatus" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="30">
+          <headerText>Ordered Doctor</headerText>
+        </dataField>
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Bill_Status" columns="15" hidden="true" />
+        <dataField fieldName="PackageID" columns="15" hidden="true" />
+        <dataField fieldName="PackageCode" hidden="true" />
+        <dataField fieldName="Specimen" columns="50" />
+        <dataField fieldName="Container_Name" columns="30" />
+        <dataField fieldName="Code" columns="50" hidden="true" />
+        <dataField fieldName="LabStatus" columns="50" />
+        <dataField fieldName="OrderDate" columns="10" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="LabStatus" test="$row.LabStatus=='Sample Collected'" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Sample Collection" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New Sample Collection">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Sample Collection" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="DocID" columns="15" />
+            <dataField fieldName="Visit_No" columns="50" />
+            <dataField fieldName="Visit_Type" columns="50" />
+            <dataField fieldName="Doc_Type_ID" columns="15" />
+            <dataField fieldName="LineID" columns="15" />
+            <dataField fieldName="Line_Type" columns="50" />
+            <dataField fieldName="Transaction_Date" columns="10" />
+            <dataField fieldName="Order_No" columns="15" />
+            <dataField fieldName="Order_No_VC" columns="50" />
+            <dataField fieldName="Generic_Name" columns="50" />
+            <dataField fieldName="Services_Item_Code" columns="50" />
+            <dataField fieldName="Service_Description" rows="5" />
+            <dataField fieldName="Service_Category" columns="50" />
+            <dataField fieldName="Qty" dataFormatString="c" columns="15" />
+            <dataField fieldName="UOM" columns="10" />
+            <dataField fieldName="Unit_Price" dataFormatString="c" columns="15" />
+            <dataField fieldName="Line_Total" dataFormatString="c" columns="15" />
+            <dataField fieldName="Line_Tax_Amt" dataFormatString="c" columns="15" />
+            <dataField fieldName="Line_Net" dataFormatString="c" columns="15" />
+            <dataField fieldName="HID" columns="15" />
+            <dataField fieldName="HospitalName" />
+            <dataField fieldName="StoreID" columns="15" />
+            <dataField fieldName="Department" columns="50" />
+            <dataField fieldName="PatientID" columns="15" />
+            <dataField fieldName="DoctorID" columns="15" />
+            <dataField fieldName="DoctorName" />
+            <dataField fieldName="Patient_Co_Pay" dataFormatString="c" columns="15" />
+            <dataField fieldName="Patient_Max_Amt" dataFormatString="c" columns="15" />
+            <dataField fieldName="Sponsor_Co_Pay" dataFormatString="c" columns="15" />
+            <dataField fieldName="Total_Patient_Payable" dataFormatString="c" columns="15" />
+            <dataField fieldName="Patient_VAT_Payable" dataFormatString="c" columns="15" />
+            <dataField fieldName="Patient_Net_Payable" dataFormatString="c" columns="15" />
+            <dataField fieldName="Total_Sponsor_Payable" dataFormatString="c" columns="15" />
+            <dataField fieldName="Sponsor_VAT_Payable" dataFormatString="c" columns="15" />
+            <dataField fieldName="Net_Sponsor_Payable" dataFormatString="c" columns="15" />
+            <dataField fieldName="Payment_Method" columns="30" />
+            <dataField fieldName="Card_Equpiment" columns="20" />
+            <dataField fieldName="Card_No" columns="50" />
+            <dataField fieldName="Cash_Amount" dataFormatString="c" columns="15" />
+            <dataField fieldName="Card_Amount" dataFormatString="c" columns="15" />
+            <dataField fieldName="IsApprovedYN" columns="15" />
+            <dataField fieldName="ApprovalStatus" columns="50" />
+            <dataField fieldName="Bank_Name" columns="50" />
+            <dataField fieldName="Receipt_No" columns="50" />
+            <dataField fieldName="Expiry_Date" columns="10" />
+            <dataField fieldName="Card_Equpiment2" columns="20" />
+            <dataField fieldName="Card_No2" columns="50" />
+            <dataField fieldName="Card_Amount2" dataFormatString="c" columns="15" />
+            <dataField fieldName="Bank_Name2" columns="50" />
+            <dataField fieldName="Receipt_No2" columns="50" />
+            <dataField fieldName="Expiry_Date2" columns="10" />
+            <dataField fieldName="Dose" columns="15" />
+            <dataField fieldName="Units" columns="50" />
+            <dataField fieldName="Start_Date" columns="10" />
+            <dataField fieldName="No_Days" columns="15" />
+            <dataField fieldName="Drug_Instruction" columns="50" />
+            <dataField fieldName="PackageYN" columns="15" />
+            <dataField fieldName="PaidYN" columns="15" />
+            <dataField fieldName="PayStatus" columns="15" />
+            <dataField fieldName="Bill_Status" columns="15" />
+            <dataField fieldName="PackageID" columns="15" />
+            <dataField fieldName="PackageCode" />
+            <dataField fieldName="Specimen" columns="50" />
+            <dataField fieldName="LabStatus" columns="50" />
+            <dataField fieldName="Container_Name" columns="30" hidden="true" />
+            <dataField fieldName="Code" columns="50" hidden="true" />
+          </dataFields>
+        </category>
+        <category headerText="Log Details" id="c2">
+          <dataFields>
+            <dataField fieldName="CreatedBy" />
+            <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" />
+            <dataField fieldName="UpdatedBy" />
+            <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="SampleAccept" type="Grid" commandId="command1" label="Sample Accept" sortExpression="SampleID DESC" showInSelector="false" filter="LabStatus ='Sample Received'" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" tag="item-aside" hidden="true" />
+        <dataField fieldName="SampleID" columns="20" />
+        <dataField fieldName="PatientDetails" rows="5" />
+        <dataField fieldName="OrderDetails" rows="5" />
+        <dataField fieldName="Order_No_VC" columns="50" hidden="true" />
+        <dataField fieldName="Visit_No" columns="50" hidden="true" />
+        <dataField fieldName="Visit_Type" columns="50" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="LineID" columns="15" hidden="true" />
+        <dataField fieldName="Line_Type" columns="50" hidden="true" />
+        <dataField fieldName="Transaction_Date" columns="10" tag="calendar-disabled" hidden="true" />
+        <dataField fieldName="Order_No" columns="15" hidden="true" />
+        <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+        <dataField fieldName="Services_Item_Code" columns="50" hidden="true" />
+        <dataField fieldName="Service_Description" rows="5" hidden="true" />
+        <dataField fieldName="Service_Category" columns="50" hidden="true" />
+        <dataField fieldName="Qty" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="UOM" columns="10" hidden="true" />
+        <dataField fieldName="Unit_Price" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Total" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Tax_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Net" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="HospitalName" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="Department" columns="50" hidden="true" />
+        <dataField fieldName="PatientID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorName" columns="30">
+          <headerText>Consulting Doctor</headerText>
+        </dataField>
+        <dataField fieldName="Patient_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Max_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Patient_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Net_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Net_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Payment_Method" columns="30" hidden="true" />
+        <dataField fieldName="Card_Equpiment" columns="20" hidden="true" />
+        <dataField fieldName="Card_No" columns="50" hidden="true" />
+        <dataField fieldName="Cash_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Card_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+        <dataField fieldName="ApprovalStatus" columns="50" hidden="true" />
+        <dataField fieldName="Bank_Name" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Card_Equpiment2" columns="20" hidden="true" />
+        <dataField fieldName="Card_No2" columns="50" hidden="true" />
+        <dataField fieldName="Card_Amount2" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Bank_Name2" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No2" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date2" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Dose" columns="15" hidden="true" />
+        <dataField fieldName="Units" columns="50" hidden="true" />
+        <dataField fieldName="Start_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="No_Days" columns="15" hidden="true" />
+        <dataField fieldName="Drug_Instruction" columns="50" hidden="true" />
+        <dataField fieldName="PackageYN" columns="15" hidden="true" />
+        <dataField fieldName="PaidYN" columns="15" hidden="true" />
+        <dataField fieldName="PayStatus" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="30">
+          <headerText>Ordered Doctor</headerText>
+        </dataField>
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Bill_Status" columns="15" hidden="true" />
+        <dataField fieldName="PackageID" columns="15" hidden="true" />
+        <dataField fieldName="PackageCode" hidden="true" />
+        <dataField fieldName="Specimen" columns="50" />
+        <dataField fieldName="Container_Name" columns="30" />
+        <dataField fieldName="Code" columns="50" hidden="true" />
+        <dataField fieldName="LabStatus" columns="50" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="LabStatus" test="$row.LabStatus=='Sample Collected'" />
+        <expression type="ClientScript" result="SampleSended" test="$row.LabStatus== 'Sample Sended'&#xD;&#xA;" />
+        <expression type="ClientScript" result="SampleReceive" test="$row.LabStatus=='Sample Received'" />
+      </styles>
+    </view>
+    <view id="SampleRejected" type="Grid" commandId="command1" label="Sample Rejected" sortExpression="SampleID DESC" showInSelector="false" filter="LabStatus ='Sample Rejected'" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" tag="item-aside" hidden="true" />
+        <dataField fieldName="SampleID" columns="20" />
+        <dataField fieldName="PatientDetails" rows="5" />
+        <dataField fieldName="OrderDetails" rows="5" />
+        <dataField fieldName="Order_No_VC" columns="50" hidden="true" />
+        <dataField fieldName="Visit_No" columns="50" hidden="true" />
+        <dataField fieldName="Visit_Type" columns="50" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="LineID" columns="15" hidden="true" />
+        <dataField fieldName="Line_Type" columns="50" hidden="true" />
+        <dataField fieldName="Transaction_Date" columns="10" tag="calendar-disabled" hidden="true" />
+        <dataField fieldName="Order_No" columns="15" hidden="true" />
+        <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+        <dataField fieldName="Services_Item_Code" columns="50" hidden="true" />
+        <dataField fieldName="Service_Description" rows="5" hidden="true" />
+        <dataField fieldName="Service_Category" columns="50" hidden="true" />
+        <dataField fieldName="Qty" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="UOM" columns="10" hidden="true" />
+        <dataField fieldName="Unit_Price" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Total" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Tax_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Net" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="HospitalName" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="Department" columns="50" hidden="true" />
+        <dataField fieldName="PatientID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorName" columns="30">
+          <headerText>Consulting Doctor</headerText>
+        </dataField>
+        <dataField fieldName="Patient_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Max_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Patient_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Net_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Net_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Payment_Method" columns="30" hidden="true" />
+        <dataField fieldName="Card_Equpiment" columns="20" hidden="true" />
+        <dataField fieldName="Card_No" columns="50" hidden="true" />
+        <dataField fieldName="Cash_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Card_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+        <dataField fieldName="ApprovalStatus" columns="50" hidden="true" />
+        <dataField fieldName="Bank_Name" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Card_Equpiment2" columns="20" hidden="true" />
+        <dataField fieldName="Card_No2" columns="50" hidden="true" />
+        <dataField fieldName="Card_Amount2" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Bank_Name2" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No2" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date2" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Dose" columns="15" hidden="true" />
+        <dataField fieldName="Units" columns="50" hidden="true" />
+        <dataField fieldName="Start_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="No_Days" columns="15" hidden="true" />
+        <dataField fieldName="Drug_Instruction" columns="50" hidden="true" />
+        <dataField fieldName="PackageYN" columns="15" hidden="true" />
+        <dataField fieldName="PaidYN" columns="15" hidden="true" />
+        <dataField fieldName="PayStatus" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="30">
+          <headerText>Ordered Doctor</headerText>
+        </dataField>
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Bill_Status" columns="15" hidden="true" />
+        <dataField fieldName="PackageID" columns="15" hidden="true" />
+        <dataField fieldName="PackageCode" hidden="true" />
+        <dataField fieldName="Specimen" columns="50" />
+        <dataField fieldName="Container_Name" columns="30" />
+        <dataField fieldName="Code" columns="50" hidden="true" />
+        <dataField fieldName="LabStatus" columns="50" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="SampleRejected" test="$row.LabStatus=='Sample Rejected'" />
+      </styles>
+    </view>
+    <view id="PerformTest" type="Grid" commandId="command1" label="Sample Accepted" sortExpression="SampleID DESC" showInSelector="false" filter="LabStatus ='Sample Accepted'" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" tag="item-aside" hidden="true" />
+        <dataField fieldName="SampleID" columns="10" textMode="Static" />
+        <dataField fieldName="PatientDetails" textMode="Static" columns="30" />
+        <dataField fieldName="OrderDetails" textMode="Static" columns="30" />
+        <dataField fieldName="Order_No_VC" columns="50" hidden="true" />
+        <dataField fieldName="Visit_No" columns="50" hidden="true" />
+        <dataField fieldName="Visit_Type" columns="50" hidden="true" />
+        <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+        <dataField fieldName="LineID" columns="15" hidden="true" />
+        <dataField fieldName="Line_Type" columns="50" hidden="true" />
+        <dataField fieldName="Transaction_Date" columns="10" tag="calendar-disabled" hidden="true" />
+        <dataField fieldName="Order_No" columns="15" hidden="true" />
+        <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+        <dataField fieldName="Services_Item_Code" columns="50" hidden="true" />
+        <dataField fieldName="Service_Description" columns="30" textMode="Static">
+          <headerText>Investigation</headerText>
+        </dataField>
+        <dataField fieldName="Service_Category" columns="50" hidden="true" />
+        <dataField fieldName="Qty" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="UOM" columns="10" hidden="true" />
+        <dataField fieldName="Unit_Price" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Total" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Tax_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Line_Net" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="HID" columns="15" hidden="true" />
+        <dataField fieldName="HospitalName" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="Department" columns="50" hidden="true" />
+        <dataField fieldName="PatientID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorID" columns="15" hidden="true" />
+        <dataField fieldName="DoctorName" columns="30" textMode="Static">
+          <headerText>Consulting Doctor</headerText>
+        </dataField>
+        <dataField fieldName="Patient_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Max_Amt" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_Co_Pay" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Patient_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Patient_Net_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Total_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Sponsor_VAT_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Net_Sponsor_Payable" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Payment_Method" columns="30" hidden="true" />
+        <dataField fieldName="Card_Equpiment" columns="20" hidden="true" />
+        <dataField fieldName="Card_No" columns="50" hidden="true" />
+        <dataField fieldName="Cash_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Card_Amount" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+        <dataField fieldName="ApprovalStatus" columns="50" hidden="true" />
+        <dataField fieldName="Bank_Name" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Card_Equpiment2" columns="20" hidden="true" />
+        <dataField fieldName="Card_No2" columns="50" hidden="true" />
+        <dataField fieldName="Card_Amount2" dataFormatString="c" columns="15" hidden="true" />
+        <dataField fieldName="Bank_Name2" columns="50" hidden="true" />
+        <dataField fieldName="Receipt_No2" columns="50" hidden="true" />
+        <dataField fieldName="Expiry_Date2" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Dose" columns="15" hidden="true" />
+        <dataField fieldName="Units" columns="50" hidden="true" />
+        <dataField fieldName="Start_Date" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="No_Days" columns="15" hidden="true" />
+        <dataField fieldName="Drug_Instruction" columns="50" hidden="true" />
+        <dataField fieldName="PackageYN" columns="15" hidden="true" />
+        <dataField fieldName="PaidYN" columns="15" hidden="true" />
+        <dataField fieldName="PayStatus" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="30">
+          <headerText>Ordered Doctor</headerText>
+        </dataField>
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" tag="calendar-disabled" />
+        <dataField fieldName="Bill_Status" columns="15" hidden="true" />
+        <dataField fieldName="PackageID" columns="15" hidden="true" />
+        <dataField fieldName="PackageCode" hidden="true" />
+        <dataField fieldName="Specimen" columns="50" hidden="true" />
+        <dataField fieldName="Container_Name" columns="30" textMode="Static" />
+        <dataField fieldName="ResultType" columns="20" textMode="Static" />
+        <dataField fieldName="Numeric_Field" columns="15">
+          <readOnly>
+            <expression test="[ResultType]=='Alphanumeric' || [ResultStatus]=='Result Certify'" type="ClientScript" />
+          </readOnly>
+        </dataField>
+        <dataField fieldName="Alpha_Numeric" columns="20">
+          <readOnly>
+            <expression test="[ResultType]=='Numeric' || [ResultStatus]=='Result Certify'" type="ClientScript" />
+          </readOnly>
+        </dataField>
+        <dataField fieldName="ResultValidation" columns="20" textMode="Static" />
+        <dataField fieldName="ResultStatus" columns="30" textMode="Static" />
+        <dataField fieldName="Code" columns="50" hidden="true" />
+        <dataField fieldName="LabStatus" columns="50" textMode="Static" />
+        <dataField fieldName="Status_Remarks" columns="50" />
+        <dataField fieldName="Internal_Comments" columns="50" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="SampleAccepted" test="$row.LabStatus=='Sample Accepted'" />
+        <expression type="ClientScript" result="High" test="$row.ResultValidation=='👍High'" />
+        <expression type="ClientScript" result="Low" test="$row.ResultValidation=='👎Low'" />
+        <expression type="ClientScript" result="Normal" test="$row.ResultValidation=='🙌 Normal'" />
+        <expression type="ClientScript" result="ResultPending" test="$row.ResultStatus=='Result Pending'" />
+        <expression type="ClientScript" result="ResultCertify" test="$row.ResultStatus=='Result Certify'" />
+        <expression type="ClientScript" result="ResultRectify" test="$row.ResultStatus=='Result Rectify'" />
+      </styles>
+    </view>
+    <view id="PerformTestForm" type="Form" commandId="command1" label="Review Sample Collection">
+      <headerText />
+      <categories>
+        <category id="c1" headerText="Lab Sample Collection" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="LabPerformResults" columns="15" />
+            <dataField fieldName="SampleID" columns="15" hidden="true" />
+            <dataField fieldName="DocID" columns="15" hidden="true" />
+            <dataField fieldName="Visit_No" columns="50" hidden="true" />
+            <dataField fieldName="Visit_Type" columns="50" hidden="true" />
+            <dataField fieldName="Doc_Type_ID" columns="15" hidden="true" />
+            <dataField fieldName="LineID" columns="15" hidden="true" />
+            <dataField fieldName="Line_Type" columns="50" hidden="true" />
+            <dataField fieldName="Transaction_Date" columns="10" hidden="true" />
+            <dataField fieldName="Order_No" columns="15" hidden="true" />
+            <dataField fieldName="Order_No_VC" columns="50" hidden="true" />
+            <dataField fieldName="Generic_Name" columns="50" hidden="true" />
+            <dataField fieldName="Services_Item_Code" columns="50" hidden="true" />
+            <dataField fieldName="Service_Description" rows="5" hidden="true" />
+            <dataField fieldName="Service_Category" columns="50" hidden="true" />
+            <dataField fieldName="Qty" columns="15" hidden="true" />
+            <dataField fieldName="UOM" columns="10" hidden="true" />
+            <dataField fieldName="Unit_Price" columns="15" hidden="true" />
+            <dataField fieldName="Line_Total" columns="15" hidden="true" />
+            <dataField fieldName="Line_Tax_Amt" columns="15" hidden="true" />
+            <dataField fieldName="Line_Net" columns="15" hidden="true" />
+            <dataField fieldName="HID" columns="15" hidden="true" />
+            <dataField fieldName="HospitalName" rows="5" hidden="true" />
+            <dataField fieldName="StoreID" columns="15" hidden="true" />
+            <dataField fieldName="Department" columns="50" hidden="true" />
+            <dataField fieldName="PatientID" columns="15" hidden="true" />
+            <dataField fieldName="DoctorID" columns="15" hidden="true" />
+            <dataField fieldName="DoctorName" rows="5" hidden="true" />
+            <dataField fieldName="Patient_Co_Pay" columns="15" hidden="true" />
+            <dataField fieldName="Patient_Max_Amt" columns="15" hidden="true" />
+            <dataField fieldName="Sponsor_Co_Pay" columns="15" hidden="true" />
+            <dataField fieldName="Total_Patient_Payable" columns="15" hidden="true" />
+            <dataField fieldName="Patient_VAT_Payable" columns="15" hidden="true" />
+            <dataField fieldName="Patient_Net_Payable" columns="15" hidden="true" />
+            <dataField fieldName="Total_Sponsor_Payable" columns="15" hidden="true" />
+            <dataField fieldName="Sponsor_VAT_Payable" columns="15" hidden="true" />
+            <dataField fieldName="Net_Sponsor_Payable" columns="15" hidden="true" />
+            <dataField fieldName="Payment_Method" columns="30" hidden="true" />
+            <dataField fieldName="Card_Equpiment" columns="20" hidden="true" />
+            <dataField fieldName="Card_No" columns="50" hidden="true" />
+            <dataField fieldName="Cash_Amount" columns="15" hidden="true" />
+            <dataField fieldName="Card_Amount" columns="15" hidden="true" />
+            <dataField fieldName="IsApprovedYN" columns="15" hidden="true" />
+            <dataField fieldName="ApprovalStatus" columns="50" hidden="true" />
+            <dataField fieldName="Bank_Name" columns="50" hidden="true" />
+            <dataField fieldName="Receipt_No" columns="50" hidden="true" />
+            <dataField fieldName="Expiry_Date" columns="10" hidden="true" />
+            <dataField fieldName="Card_Equpiment2" columns="20" hidden="true" />
+            <dataField fieldName="Card_No2" columns="50" hidden="true" />
+            <dataField fieldName="Card_Amount2" columns="15" hidden="true" />
+            <dataField fieldName="Bank_Name2" columns="50" hidden="true" />
+            <dataField fieldName="Receipt_No2" columns="50" hidden="true" />
+            <dataField fieldName="Expiry_Date2" columns="10" hidden="true" />
+            <dataField fieldName="Dose" columns="15" hidden="true" />
+            <dataField fieldName="Units" columns="50" hidden="true" />
+            <dataField fieldName="Start_Date" columns="10" hidden="true" />
+            <dataField fieldName="No_Days" columns="15" hidden="true" />
+            <dataField fieldName="Drug_Instruction" columns="50" hidden="true" />
+            <dataField fieldName="PackageYN" columns="15" hidden="true" />
+            <dataField fieldName="PaidYN" columns="15" hidden="true" />
+            <dataField fieldName="PayStatus" columns="15" hidden="true" />
+            <dataField fieldName="CreatedBy" rows="5" hidden="true" />
+            <dataField fieldName="CreatedDateTime" columns="10" hidden="true" />
+            <dataField fieldName="UpdatedBy" rows="5" hidden="true" />
+            <dataField fieldName="UpdatedDateTime" columns="10" hidden="true" />
+            <dataField fieldName="Bill_Status" columns="15" hidden="true" />
+            <dataField fieldName="PackageID" columns="15" hidden="true" />
+            <dataField fieldName="PackageCode" rows="5" hidden="true" />
+            <dataField fieldName="Specimen" columns="50" hidden="true" />
+            <dataField fieldName="LabStatus" columns="50" hidden="true" />
+            <dataField fieldName="Container_Name" rows="5" hidden="true" />
+            <dataField fieldName="Code" columns="50" hidden="true" />
+            <dataField fieldName="PatientDetails" rows="5" hidden="true" />
+            <dataField fieldName="OrderDetails" rows="5" hidden="true" />
+            <dataField fieldName="Numeric_Field" columns="15" hidden="true" />
+            <dataField fieldName="Alpha_Numeric" rows="5" hidden="true" />
+            <dataField fieldName="ResultType" columns="50" hidden="true" />
+            <dataField fieldName="Status_Remarks" rows="5" hidden="true" />
+            <dataField fieldName="Internal_Comments" rows="5" hidden="true" />
+            <dataField fieldName="ResultStatus" rows="5" hidden="true" />
+            <dataField fieldName="ResultValidation" rows="5" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action commandName="Select" id="a106" whenView="SampleCollect|SampleAccept" />
+      <action id="a1" commandName="Select" commandArgument="PerformTestForm" whenView="PerformTest" headerText="Perform Result" whenClientScript="[ResultType]=='Parameter'" />
+      <action commandName="Edit" id="a105" whenClientScript="[ResultType]!='Parameter'" />
+      <action commandName="SQL" headerText="Send Sample" id="a100" whenClientScript="[LabStatus]=='Sample Collected'" whenView="SampleCollect" cssClass="material-icon-send">
+        <data><![CDATA[UPDATE [LAB].[LabSampleCollection]
+  SET 
+      LabStatus = 'Sample Received'
+WHERE SampleID = @SampleID;]]></data>
+      </action>
+      <action commandName="SQL" headerText="Accept Sample" id="a102" whenClientScript="[LabStatus]=='Sample Received'" whenView="SampleAccept" cssClass="material-icon-check_circle_outline">
+        <data><![CDATA[UPDATE [LAB].[LabSampleCollection]
+  SET 
+      LabStatus = 'Sample Accepted'
+WHERE SampleID = @SampleID;
+DECLARE @ProdID BIGINT;
+SELECT @ProdID = ProdID
+FROM Product_Master
+WHERE ProdCode = @Services_Item_Code;
+INSERT INTO [LAB].[LabParameterResults]
+([Parameter], 
+ Services_Item_Code, 
+ Service_Description, 
+ SampleID
+)
+       SELECT LP.Parameter_Name, 
+              @Services_Item_Code, 
+              @Service_Description, 
+              @SampleID
+       FROM LAB.LabSampleCollection LSC
+            INNER JOIN LAB.Lab_Parameters LP ON LSC.Services_Item_Code = LP.[ProdCode]
+       WHERE SampleID = @SampleID
+             AND DocID = @DocID;
+
+/**/
+
+UPDATE LPR
+  SET 
+      LPR.ResultType = LP.Result_Type
+FROM LAB.LabParameterResults LPR
+     INNER JOIN LAB.Lab_Parameters LP ON LPR.Services_Item_Code = LP.[ProdCode]
+                                         AND LPR.Parameter = LP.Parameter_Name
+WHERE LPR.SampleID = @SampleID]]></data>
+      </action>
+      <action commandName="SQL" headerText="Reject Sample" id="a103" whenClientScript="[LabStatus]=='Sample Received'" whenView="SampleAccept" cssClass="material-icon-dangerous">
+        <data><![CDATA[UPDATE [LAB].[LabSampleCollection]
+  SET 
+      LabStatus = 'Sample Rejected'
+WHERE SampleID = @SampleID;]]></data>
+      </action>
+      <action commandName="ReportAsPdf" headerText="Generate" id="a104" whenView="SampleCollect|SendSample" />
+      <action commandName="SQL" headerText="Re-Call to Sample Collection" id="a101" whenView="SampleRejected" cssClass="material-icon-replay">
+        <data><![CDATA[UPDATE [LAB].[LabSampleCollection]
+  SET 
+      LabStatus = 'Sample Collected'
+WHERE SampleID = @SampleID;]]></data>
+      </action>
+      <action commandName="SQL" headerText="Result Certify" whenView="PerformTest" whenClientScript="[ResultStatus]=='Result Pending' || [ResultStatus]=='Result Rectify' " id="a107">
+        <data><![CDATA[UPDATE [LAB].LabSampleCollection
+  SET 
+      ResultStatus = 'Result Certify'
+WHERE SampleID = @SampleID;]]></data>
+      </action>
+      <action commandName="SQL" headerText="Result Rectify" whenView="PerformTest" whenClientScript="[ResultStatus]=='Result Certify'" id="a108">
+        <data><![CDATA[UPDATE [LAB].LabSampleCollection
+  SET 
+      ResultStatus = 'Result Rectify'
+WHERE SampleID = @SampleID;]]></data>
+      </action>
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" roles="xxx" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Select" type="Sql" phase="Execute" view="SampleCollect|SendSample|SampleAccept|SampleRejected|PerformTest"><![CDATA[SELECT @PatientDetails=MrNumVC + ' , ' + '<p style="color:red; font-weight: bold; ">' + PatientName + '</p>' + ' , ' + Gender + ' , ' + Nationality + ' , ' + CAST(Age AS NVARCHAR)
+FROM Patient_Master PM
+WHERE PM.PatientID = @PatientID]]></rule>
+    <rule id="r101" commandName="Update" type="Sql" phase="Before" view="PerformTest"><![CDATA[DECLARE @Low_Ref NUMERIC(18, 0), @Upper_Ref NUMERIC(18, 0)
+SELECT @Low_Ref = Lower_Ref, 
+       @Upper_Ref = Upper_Ref
+FROM lab.LabSampleCollection LSC INNER JOIN LAB.Lab_Results LS ON LSC.ProdID=LS.ProdID
+WHERE SampleID = @SampleID
+--AND =@ValID
+IF @Numeric_Field < @Low_Ref
+    BEGIN
+        SET @ResultValidation = N'👎Low';
+    END;
+IF @Numeric_Field > @Upper_Ref 
+    BEGIN
+        SET @ResultValidation = N'👍High';
+    END;
+IF @Numeric_Field BETWEEN @Low_Ref  AND @Upper_Ref 
+    BEGIN
+        SET @ResultValidation = N'🙌 Normal';
+    END;]]></rule>
+  </businessRules>
+</dataController>

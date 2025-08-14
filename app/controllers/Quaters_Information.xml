@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Quaters_Information" conflictDetection="overwriteChanges" label="Quaters_Information" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Quaters_Information" custom="true">
+      <text><![CDATA[SELECT * FROM Quaters_Information]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="EmpID" type="Int32" label="Emp#" showInSummary="true" />
+    <field name="QtType" type="String" label="Qt Type" length="50" showInSummary="true" />
+    <field name="Leaves" type="Int64" label="Leaves" showInSummary="true" />
+    <field name="WFH" type="Int64" label="Wfh" showInSummary="true" />
+    <field name="QuaterId" type="Int64" allowNulls="false" isPrimaryKey="true" label="Quater#" readOnly="true" />
+    <field name="StartDate" type="DateTime" label="Start Date" allowNulls="false" />
+    <field name="EndDate" type="DateTime" label="End Date" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="Q1" type="Grid" commandId="command1" label="Quaters Information" filter="QtType='Quater1'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="QtType" columns="20" hidden="true" />
+        <dataField fieldName="StartDate" columns="20" />
+        <dataField fieldName="EndDate" columns="20" />
+        <dataField fieldName="Leaves" columns="20" />
+        <dataField fieldName="WFH" columns="20" />
+      </dataFields>
+    </view>
+    <view id="Q1Create" type="Form" commandId="command1" label="New Quaters Information">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="QtType" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="Leaves" columns="15" />
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Review Quaters Information">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="QtType" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="Leaves" columns="15" />
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Q2Create" type="Form" commandId="command1" label="New Quaters Information">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="QtType" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="Leaves" columns="15" />
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Q2" type="Grid" commandId="command1" label="Quaters Information" filter="QtType='Quater2'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="QtType" columns="20" />
+        <dataField fieldName="StartDate" columns="20" />
+        <dataField fieldName="EndDate" columns="20" />
+        <dataField fieldName="Leaves" columns="20" />
+        <dataField fieldName="WFH" columns="20" />
+      </dataFields>
+    </view>
+    <view id="Q3Create" type="Form" commandId="command1" label="New Quaters Information">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="QtType" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="Leaves" columns="15" />
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Q3" type="Grid" commandId="command1" label="Quaters Information" filter="QtType='Quater3'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="QtType" columns="20" />
+        <dataField fieldName="StartDate" columns="20" />
+        <dataField fieldName="EndDate" columns="20" />
+        <dataField fieldName="Leaves" columns="20" />
+        <dataField fieldName="WFH" columns="20" />
+      </dataFields>
+    </view>
+    <view id="Q4Create" type="Form" commandId="command1" label="New Quaters Information">
+      <headerText />
+      <categories>
+        <category id="c1" flow="NewColumn">
+          <description />
+          <dataFields>
+            <dataField fieldName="EmpID" columns="15" hidden="true" />
+            <dataField fieldName="QtType" columns="50" hidden="true" />
+            <dataField fieldName="StartDate" columns="10" />
+            <dataField fieldName="EndDate" columns="10" />
+            <dataField fieldName="Leaves" columns="15" />
+            <dataField fieldName="WFH" columns="15" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="Q4" type="Grid" commandId="command1" label="Quaters Information" filter="QtType='Quater4'" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="EmpID" columns="15" hidden="true" />
+        <dataField fieldName="QtType" columns="20" />
+        <dataField fieldName="StartDate" columns="20" />
+        <dataField fieldName="EndDate" columns="20" />
+        <dataField fieldName="Leaves" columns="20" />
+        <dataField fieldName="WFH" columns="20" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" />
+      <action id="a3" commandName="Delete" roles="Administration" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" roles="Administration" />
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="Q1Create" cssClass="NewIcon" whenView="Q1" roles="Administration" />
+      <action id="a100" commandName="New" commandArgument="Q2Create" cssClass="NewIcon" whenView="Q2" roles="Administration" />
+      <action id="a101" commandName="New" commandArgument="Q3Create" cssClass="NewIcon" whenView="Q3" roles="Administration" />
+      <action id="a102" commandName="New" commandArgument="Q4Create" cssClass="NewIcon" whenView="Q4" roles="Administration" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action id="a1" whenKeySelected="true" commandName="Edit" commandArgument="editForm1" cssClass="EditIcon" whenView="Q1" roles="Administration" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="New" type="Sql" phase="Execute" view="Q1Create"><![CDATA[SET @QtType='Quater1']]></rule>
+    <rule id="r101" commandName="New" type="Sql" phase="Execute" view="Q2Create"><![CDATA[SET @QtType='Quater2']]></rule>
+    <rule id="r102" commandName="New" type="Sql" phase="Execute" view="Q3Create"><![CDATA[SET @QtType='Quater3']]></rule>
+    <rule id="r103" commandName="New" type="Sql" phase="Execute" view="Q4Create"><![CDATA[SET @QtType='Quater4']]></rule>
+  </businessRules>
+</dataController>

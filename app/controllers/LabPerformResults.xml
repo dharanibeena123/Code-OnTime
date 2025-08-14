@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="LabPerformResults" conflictDetection="overwriteChanges" label="LabPerformResults" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="LAB.[LabParameterResults]" custom="true">
+      <text><![CDATA[SELECT * FROM LAB.[LabParameterResults]]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="TestID" type="Int64" allowNulls="false" isPrimaryKey="true" label="Test#" readOnly="true" />
+    <field name="Parameter" type="String" label="Parameter" length="50" showInSummary="true" />
+    <field name="NumericResult" type="Decimal" label="Numeric Result" showInSummary="true" />
+    <field name="AlphaNumericResult" type="String" label="Alpha Numeric Result" length="50" showInSummary="true" contextFields="ProdID=ProdID">
+      <items style="DropDownList" dataController="Alphanumeric_Results" dataView="grid1" dataTextField="Result" dataValueField="Result" />
+    </field>
+    <field name="Remarks" type="String" label="Remarks" length="50" showInSummary="true" />
+    <field name="SampleID" type="Int64" label="Sample#" showInSummary="true" />
+    <field name="Services_Item_Code" type="String" label="Services Item Code" length="50" />
+    <field name="Service_Description" type="String" label="Service Description" length="50" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="ProdID" type="Int64" label="Prod ID" computed="true" isVirtual="true">
+      <formula>SELECT ProdID
+FROM DBO.Product_Master
+WHERE ProdCode=Services_Item_Code</formula>
+    </field>
+    <field name="ResultValidation" type="String" label="Result Validation" length="150" />
+    <field name="ResultType" type="String" label="Result Type" length="150">
+      <formula />
+    </field>
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="Perform Test" showInSelector="false" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing&#xD;&#xA;view-style-calendar-disabled&#xD;&#xA;reading-pane-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Parameter" columns="50" textMode="Static" />
+        <dataField fieldName="NumericResult" columns="15">
+          <readOnly>
+            <expression test="[ResultType]=='Alphanumeric' || [Master.ResultStatus]=='Result Certify'" type="ClientScript" />
+          </readOnly>
+        </dataField>
+        <dataField fieldName="AlphaNumericResult" columns="50" tag="lookup-details-hidden">
+          <readOnly>
+            <expression test="[ResultType]=='Numeric' || [Master.ResultStatus]=='Result Certify'" type="ClientScript" />
+          </readOnly>
+        </dataField>
+        <dataField fieldName="ResultValidation" columns="20" textMode="Static" />
+        <dataField fieldName="Remarks" columns="50" />
+        <dataField fieldName="ResultType" rows="5" hidden="true" />
+        <dataField fieldName="SampleID" columns="15" hidden="true" />
+        <dataField fieldName="Services_Item_Code" columns="50" hidden="true" />
+        <dataField fieldName="Service_Description" columns="50" hidden="true" />
+        <dataField fieldName="CreatedBy" hidden="true" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="UpdatedBy" hidden="true" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="10" hidden="true" />
+        <dataField fieldName="ProdID" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="High" test="$row.ResultValidation=='👍High'" />
+        <expression type="ClientScript" result="Low" test="$row.ResultValidation=='👎Low'" />
+        <expression type="ClientScript" result="Normal" test="$row.ResultValidation=='🙌 Normal'" />
+      </styles>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Edit" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r101" commandName="Update" type="Sql" phase="Before"><![CDATA[DECLARE @Low_Ref NUMERIC(18, 0), @Upper_Ref NUMERIC(18, 0)
+SELECT @Low_Ref = Lower_Ref, 
+       @Upper_Ref = Upper_Ref
+FROM lab.LabSampleCollection LSC INNER JOIN LAB.Lab_Results LS ON LSC.ProdID=LS.ProdID
+WHERE SampleID = @SampleID
+
+--AND =@ValID
+IF @NumericResult < @Low_Ref
+    BEGIN
+        SET @ResultValidation = N'👎Low';
+    END;
+IF @NumericResult > @Upper_Ref 
+    BEGIN
+        SET @ResultValidation = N'👍High';
+    END;
+IF @NumericResult BETWEEN @Low_Ref  AND @Upper_Ref 
+    BEGIN
+        SET @ResultValidation = N'🙌 Normal';
+    END;]]></rule>
+  </businessRules>
+</dataController>
